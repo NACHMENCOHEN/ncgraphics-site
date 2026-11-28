@@ -349,6 +349,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 @media (prefers-reduced-motion:reduce){.story{height:auto}.story .pin{position:relative;height:auto;padding:80px 0}}
 
 @media (min-width:1600px){.hero h1{font-size:clamp(74px,5vw,96px)}.lede{font-size:20px;max-width:62ch}h2{font-size:clamp(58px,3.6vw,70px)}.cards,.secg,.steps,.packs,.webs{gap:26px}.card,.pack{padding:40px 36px}}
+.offer{background:linear-gradient(90deg,#a8842f,#e3c475,#a8842f);color:#0a0f1e;font:600 14px/1.4 Sora,Arial,sans-serif;text-align:center;padding:9px 16px}
+.offer a{color:#0a0f1e;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-inline-start:8px;white-space:nowrap}
+.offer-note{display:inline-flex;align-items:center;gap:10px;margin:0 auto 28px;padding:10px 18px;border:1px solid rgba(217,184,102,.45);border-radius:999px;background:rgba(217,184,102,.08);color:#e9d394;font-size:15px}
+.offer-note b{color:#f3dc93}
+.offer-wrap{text-align:center}
 </style>
 </head>
 <body>
@@ -365,6 +370,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 </defs></svg>
+
+<div class="offer" data-offer role="note">This week only: <b>15% off any website</b>, enquire by Fri 4 Dec.<a href="https://wa.me/447586259995?text=Hi%20NC%20Graphics%2C%20I%27d%20like%20to%20claim%20the%2015%25%20off%20website%20offer.">Claim on WhatsApp →</a></div>
 
 <nav aria-label="Main">
   <div class="wrap in">
@@ -522,6 +529,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 <section id="pricing">
   <div class="wrap">
     <div class="head c rv"><span class="eyebrow">Pricing</span><h2>Clear prices. <span class="acc">No surprises.</span></h2><p class="lede">Starting prices to help you plan. Every project gets its own fixed quote after our first conversation.</p></div>
+    <div class="offer-wrap" data-offer><a class="offer-note" href="https://wa.me/447586259995?text=Hi%20NC%20Graphics%2C%20I%27d%20like%20to%20claim%20the%2015%25%20off%20website%20offer." style="text-decoration:none"><span>🎉</span><span><b>15% off</b> any website package when you get in touch by Friday 4 December.</span></a></div>
     <div class="packs">
       <div class="pack rv"><h3>Essentials</h3><div><div class="from">From</div><div class="price">£1,590</div></div><ul><li>Up to 5 pages</li><li>Mobile-friendly design</li><li>Contact &amp; WhatsApp links</li><li>Domain guidance</li><li>Basic SEO</li></ul><a class="btn btn-g" href="https://wa.me/447586259995">Get a quote</a></div>
       <div class="pack lead rv"><h3>Business Presence</h3><div><div class="from">From</div><div class="price">£2,500</div></div><ul><li>Everything in Essentials</li><li>Custom sections</li><li>Booking or enquiry flow</li><li>Business email</li><li>Basic admin</li></ul><a class="btn btn-p" href="https://wa.me/447586259995">Get a quote</a></div>
@@ -660,6 +668,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   [].forEach.call(m.querySelectorAll('a'),function(a){a.addEventListener('click',function(){set(false);});});
   addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 })();
+</script>
+<script>/* 15% offer: hidden automatically after Friday 4 December 2026 (London) */
+if(Date.now()>=Date.UTC(2026,11,5,0,0,0)){document.querySelectorAll('[data-offer]').forEach(function(e){e.remove()})}
 </script>
 </body>
 </html>
