@@ -367,6 +367,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 </defs></svg>
 
 
+<div class="cw-bar" data-cw role="note">🕎 Chanukah Wheel: spin once to win <b>up to 15% off</b> a new website.<button type="button" data-cw-open>Spin now →</button></div>
 <nav aria-label="Main">
   <div class="wrap in">
     <a class="logo" href="#top" aria-label="NC Graphics home"><img src="img/nc-logo.svg" alt="NC Graphics – Design &amp; Digital" width="990" height="232"></a>
@@ -523,6 +524,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 <section id="pricing">
   <div class="wrap">
     <div class="head c rv"><span class="eyebrow">Pricing</span><h2>Clear prices. <span class="acc">No surprises.</span></h2><p class="lede">Starting prices to help you plan. Every project gets its own fixed quote after our first conversation.</p></div>
+    <div class="cw-wrapn" data-cw><button type="button" class="cw-note" data-cw-open><span>🕎</span><span><b>Chanukah Wheel:</b> spin to win 5%, 10% or 15% off any website package.</span></button></div>
     <div class="packs">
       <div class="pack rv"><h3>Essentials</h3><div><div class="from">From</div><div class="price">£1,590</div></div><ul><li>Up to 5 pages</li><li>Mobile-friendly design</li><li>Contact &amp; WhatsApp links</li><li>Domain guidance</li><li>Basic SEO</li></ul><a class="btn btn-g" href="https://wa.me/447586259995">Get a quote</a></div>
       <div class="pack lead rv"><h3>Business Presence</h3><div><div class="from">From</div><div class="price">£2,500</div></div><ul><li>Everything in Essentials</li><li>Custom sections</li><li>Booking or enquiry flow</li><li>Business email</li><li>Basic admin</li></ul><a class="btn btn-p" href="https://wa.me/447586259995">Get a quote</a></div>
@@ -662,5 +664,87 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 })();
 </script>
+<!-- CHANUKAH WHEEL -->
+<style>
+.cw-bar{background:linear-gradient(90deg,#a8842f,#e3c475,#a8842f);color:#0a0f1e;font:600 14px/1.4 Sora,Arial,sans-serif;text-align:center;padding:9px 16px}
+.cw-bar button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-inline-start:8px;white-space:nowrap}
+.cw-note{display:inline-flex;align-items:center;gap:10px;margin:0 auto 28px;padding:10px 18px;border:1px solid rgba(217,184,102,.45);border-radius:999px;background:rgba(217,184,102,.08);color:#e9d394;font-size:15px;cursor:pointer;font-family:inherit}
+.cw-note b{color:#f3dc93}.cw-wrapn{text-align:center}
+.cw-m{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,7,16,.82);backdrop-filter:blur(6px)}
+.cw-m.on{display:flex}
+.cw-box{position:relative;width:min(460px,100%);max-height:96vh;overflow:auto;background:radial-gradient(120% 80% at 50% 0%,#1a2347,#0a0f1e 70%);border:1px solid rgba(217,184,102,.4);border-radius:22px;padding:28px 22px 24px;text-align:center;color:#eef2ff;font-family:Sora,Arial,sans-serif;box-shadow:0 40px 90px -30px #000}
+.cw-x{all:unset;position:absolute;top:12px;right:16px;font-size:26px;line-height:1;color:#9aa6c8;cursor:pointer}
+.cw-box h3{margin:0 0 4px;font-size:26px;color:#f3dc93}
+.cw-box p.s{margin:0 0 18px;color:#aab4d4;font-size:14px}
+.cw-w{position:relative;width:min(330px,80vw);aspect-ratio:1;margin:0 auto}
+.cw-w svg.wh{width:100%;height:100%;transition:transform 5.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 14px 28px rgba(0,0,0,.6))}
+.cw-pin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:34px;height:42px;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.cw-hub{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9b866 45%,#8a6a22);display:flex;align-items:center;justify-content:center;font:800 15px Sora,Arial;color:#0a0f1e;box-shadow:0 0 0 4px #0a0f1e,0 0 0 6px #d9b866}
+.cw-go{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#b8923a,#f0d283,#b8923a);color:#0a0f1e;font:800 17px Sora,Arial;cursor:pointer}
+.cw-go:disabled{opacity:.6;cursor:default}
+.cw-r{display:none;margin-top:18px;padding:18px;border-radius:14px;border:1px dashed rgba(217,184,102,.6);background:rgba(217,184,102,.07)}
+.cw-r.on{display:block}
+.cw-r .big{font-size:40px;font-weight:800;color:#f3dc93;line-height:1.1}
+.cw-r .code{display:inline-block;margin:10px 0 6px;padding:6px 14px;border-radius:8px;background:#0a0f1e;border:1px solid rgba(217,184,102,.5);font:700 18px ui-monospace,Menlo,monospace;letter-spacing:2px;color:#fff}
+.cw-r .t{font-size:13px;color:#aab4d4;line-height:1.55}
+.cw-r a.mail{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:10px;background:#d9b866;color:#0a0f1e;font-weight:800;text-decoration:none}
+.cw-fine{margin-top:14px;font-size:11px;color:#6f7aa0;line-height:1.5}
+</style>
+<div class="cw-m" id="cwM" role="dialog" aria-modal="true" aria-labelledby="cwT">
+ <div class="cw-box">
+  <button class="cw-x" id="cwX" aria-label="Close">×</button>
+  <h3 id="cwT">🕎 Chanukah Wheel</h3>
+  <p class="s">Spin once and win up to <b style="color:#f3dc93">15% off</b> a new website.</p>
+  <div class="cw-w">
+   <svg class="cw-pin" viewBox="0 0 34 42"><path d="M17 42 2 14A15 15 0 1 1 32 14Z" fill="#f3dc93" stroke="#0a0f1e" stroke-width="2"/><circle cx="17" cy="14" r="5" fill="#0a0f1e"/></svg>
+   <svg class="wh" id="cwW" viewBox="-100 -100 200 200"></svg>
+   <div class="cw-hub">NC</div>
+  </div>
+  <button class="cw-go" id="cwGo">Spin the wheel</button>
+  <div class="cw-r" id="cwR" aria-live="polite"></div>
+  <p class="cw-fine">One spin per person. Valid on new website orders enquired by 12 December 2026. Screenshot your result and email it to us to claim.</p>
+ </div>
+</div>
+<script>
+(function(){
+var END=Date.UTC(2026,11,13,0,0,0);
+if(Date.now()>=END){document.querySelectorAll('[data-cw]').forEach(function(e){e.remove()});var m=document.getElementById('cwM');m&&m.remove();return}
+var SUPA='https://idvtjblsebcgqqljsvhr.supabase.co',KEY='sb_publishable_iUzbDRUpPXhoB63c-v5prA_TaHTNIhj',MAIL='ncgraphics2023@gmail.com';
+var SEG=[5,0,10,0,15,5,0,10],N=SEG.length,A=360/N;
+var C={5:'#d9b866',10:'#f0d283',15:'#fff1bf',0:'#141c3c'};
+var w=document.getElementById('cwW'),h='';
+function pt(a,r){a=(a-90)*Math.PI/180;return [ (r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)]}
+h+='<circle r="99" fill="#0a0f1e" stroke="#d9b866" stroke-width="2"/>';
+SEG.forEach(function(v,i){var a0=i*A-A/2,a1=a0+A,p0=pt(a0,94),p1=pt(a1,94);
+ h+='<path d="M0 0L'+p0+'A94 94 0 0 1 '+p1+'Z" fill="'+C[v]+'" stroke="#0a0f1e" stroke-width="1.2"/>';
+ var tc=v?'#0a0f1e':'#e9d394';
+ h+='<g transform="rotate('+(i*A)+')"><text y="-62" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="'+(v?17:9.5)+'" fill="'+tc+'">'+(v?v+'%':'TRY')+'</text>'+(v?'<text y="-48" text-anchor="middle" font-family="Sora,Arial" font-weight="700" font-size="7" fill="#0a0f1e">OFF</text>':'<text y="-51" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="9.5" fill="#e9d394">AGAIN</text>')+'</g>'});
+for(var i=0;i<24;i++){var p=pt(i*15,97);h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.6" fill="#fff6d6"/>'}
+w.innerHTML=h;
+var M=document.getElementById('cwM'),go=document.getElementById('cwGo'),R=document.getElementById('cwR'),rot=0;
+function dev(){try{var d=localStorage.getItem('cw_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('cw_dev',d)}return d}catch(e){return 'x'+Math.random()}}
+function show(r){var when=new Date(r.at||Date.now()).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
+ if(r.prize>0){var sub=encodeURIComponent('Chanukah Wheel: '+r.prize+'% off ('+r.code+')'),body=encodeURIComponent('Hi NC Graphics,\n\nI won '+r.prize+'% off a website on the Chanukah Wheel.\nCode: '+r.code+'\n\nMy screenshot is attached.\n\nName:\nPhone:\n');
+  R.innerHTML='<div class="big">🎉 '+r.prize+'% OFF</div><div class="code">'+r.code+'</div><div class="t">Won '+when+'<br><b>Take a screenshot</b> of this and email it to <b>'+MAIL+'</b> to claim your discount.</div><a class="mail" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">Email us your screenshot</a>';}
+ else R.innerHTML='<div class="big" style="font-size:28px">Not this time</div><div class="t">Thanks for spinning, and Chanukah Sameach! 🕎<br>Keep an eye out, there is always a next time.</div>';
+ R.classList.add('on');go.disabled=true;go.textContent='Already spun';setTimeout(function(){R.scrollIntoView({behavior:'smooth',block:'nearest'})},50);}
+function saved(){try{return JSON.parse(localStorage.getItem('cw_res')||'null')}catch(e){return null}}
+function open(){M.classList.add('on');var s=saved();if(s){show(s);var i=SEG.indexOf(s.prize);rot=-i*A;w.style.transition='none';w.style.transform='rotate('+rot+'deg)'}}
+document.querySelectorAll('[data-cw-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open()})});
+document.getElementById('cwX').onclick=function(){M.classList.remove('on')};
+M.addEventListener('click',function(e){if(e.target===M)M.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')M.classList.remove('on')});
+go.onclick=function(){if(saved())return;go.disabled=true;go.textContent='Spinning…';
+ fetch(SUPA+'/rest/v1/rpc/chanukah_spin',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_device:dev()})})
+ .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){
+  if(r.closed){R.innerHTML='<div class="t">The Chanukah Wheel has closed. Thank you!</div>';R.classList.add('on');go.textContent='Closed';return}
+  var opts=[];SEG.forEach(function(v,i){if(v===r.prize)opts.push(i)});var i=opts[Math.floor(Math.random()*opts.length)];
+  var jitter=(Math.random()-.5)*A*.6;rot=rot-(rot%360)+360*6+(360-i*A)+jitter;w.style.transition='';w.style.transform='rotate('+rot+'deg)';
+  setTimeout(function(){try{localStorage.setItem('cw_res',JSON.stringify(r))}catch(e){}show(r)},5400);
+ }).catch(function(){go.disabled=false;go.textContent='Spin the wheel';R.innerHTML='<div class="t">Something went wrong, please try again in a moment.</div>';R.classList.add('on')});
+};
+})();
+</script>
+<!-- /CHANUKAH WHEEL -->
 </body>
 </html>
