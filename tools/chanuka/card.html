@@ -16,7 +16,7 @@ body{background:#05070f;position:relative;color:#fff;font-family:Heebo,sans-seri
 .frame2{position:absolute;inset:56px;border:1px solid rgba(214,180,104,.22)}
 .eyebrow{position:absolute;top:130px;left:0;right:0;text-align:center;font-family:Heebo;font-weight:700;font-size:40px;letter-spacing:.06em;color:#e3c374}
 .eyebrow small{display:block;font-weight:400;font-size:30px;color:rgba(255,255,255,.6);letter-spacing:.02em;margin-top:10px}
-svg.m{position:absolute;top:235px;left:106px;width:868px;height:781px}
+svg.m{overflow:visible;position:absolute;top:235px;left:106px;width:868px;height:781px}
 .title{position:absolute;top:1045px;left:0;right:0;text-align:center;font-family:Frank;font-weight:900;font-size:150px;line-height:1;
  background:linear-gradient(180deg,#fff3c9 0%,#f0cf78 40%,#c79a3c 75%,#9c7426 100%);-webkit-background-clip:text;color:transparent}
 .orn{position:absolute;top:1225px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}
@@ -93,6 +93,6 @@ for(let i=0;i<N;i++) candle(pos[i],CY,92);
 candle(CX,SY,92);
 const ORD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי','שמיני'];
 const HD=['כ״ה כסלו','כ״ו כסלו','כ״ז כסלו','כ״ח כסלו','כ״ט כסלו','ל׳ כסלו','א׳ טבת','ב׳ טבת'];
-document.getElementById('eb').innerHTML=(N==8?'זאת חנוכה · נר שמיני':`נר ${ORD[N-1]} של חנוכה`)+`<small>${HD[N-1]} תשפ״ז · ${N==1?'נר אחד':N+' נרות'}</small>`;
+document.getElementById('eb').innerHTML=(N==8?'זאת חנוכה · נר שמיני':`נר ${ORD[N-1]} של חנוכה`)+`<small>${HD[N-1]} תשפ״ז</small>`;
 document.getElementById('wish').innerHTML=N==1?'יהי רצון שאור הנר יאיר את דרככם<br>ויוסיף הצלחה ושפע בכל יום מחדש.':`כמו שבכל ערב מוסיפים נר –<br>כך תלך ותגדל ההצלחה שלכם, <b>מוסיף והולך</b>.`;
 </script></body></html>
