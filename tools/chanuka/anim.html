@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Frank;font-weight:400;src:url(/home/claude/chanuka/node_modules/@fontsource/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-400-normal.woff2)}
+@font-face{font-family:Frank;font-weight:700;src:url(/home/claude/chanuka/node_modules/@fontsource/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-700-normal.woff2)}
+@font-face{font-family:Frank;font-weight:900;src:url(/home/claude/chanuka/node_modules/@fontsource/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-900-normal.woff2)}
+@font-face{font-family:Heebo;font-weight:300;src:url(/home/claude/chanuka/node_modules/@fontsource/heebo/files/heebo-hebrew-300-normal.woff2)}
+@font-face{font-family:Heebo;font-weight:400;src:url(/home/claude/chanuka/node_modules/@fontsource/heebo/files/heebo-hebrew-400-normal.woff2)}
+@font-face{font-family:Heebo;font-weight:700;src:url(/home/claude/chanuka/node_modules/@fontsource/heebo/files/heebo-hebrew-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:#05070f;position:relative;color:#fff;font-family:Heebo,sans-serif}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(620px 520px at 50% 640px,rgba(255,170,60,.22),transparent 70%),
+ radial-gradient(900px 700px at 50% 1500px,rgba(201,165,92,.10),transparent 70%),
+ linear-gradient(180deg,#070a16 0%,#0b1022 55%,#06080f 100%)}
+.frame{position:absolute;inset:44px;border:1.5px solid rgba(214,180,104,.5)}
+.frame2{position:absolute;inset:56px;border:1px solid rgba(214,180,104,.22)}
+.eyebrow{position:absolute;top:130px;left:0;right:0;text-align:center;font-family:Heebo;font-weight:700;font-size:40px;letter-spacing:.06em;color:#e3c374}
+.eyebrow small{display:block;font-weight:400;font-size:30px;color:rgba(255,255,255,.6);letter-spacing:.02em;margin-top:10px}
+svg.m{position:absolute;top:235px;left:106px;width:868px;height:781px}
+.title{position:absolute;top:1045px;left:0;right:0;text-align:center;font-family:Frank;font-weight:900;font-size:150px;line-height:1;
+ background:linear-gradient(180deg,#fff3c9 0%,#f0cf78 40%,#c79a3c 75%,#9c7426 100%);-webkit-background-clip:text;color:transparent}
+.orn{position:absolute;top:1225px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}
+.orn i{display:block;width:150px;height:1.5px;background:linear-gradient(90deg,transparent,#d6b468)}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:12px;height:12px;background:#d6b468;transform:rotate(45deg)}
+.body{position:absolute;top:1270px;left:100px;right:100px;text-align:center;font-family:Frank;font-weight:400;font-size:42px;line-height:1.55;color:#f4efe3}
+.body b{font-weight:700;color:#f0d385}
+.foot{position:absolute;bottom:120px;left:0;right:0;text-align:center}
+.foot img{height:60px}
+.foot div{font-family:Heebo;font-weight:300;font-size:28px;color:rgba(255,255,255,.65);margin-top:14px;letter-spacing:.02em}
+
+.clipbox{position:absolute;left:60px;top:250px;width:960px;height:540px;border:2px solid #d6b468;border-radius:6px;box-shadow:0 0 0 8px rgba(214,180,104,.12),0 20px 60px rgba(0,0,0,.6);display:none}
+body.clip .clipbox{display:block}
+body.clip .eyebrow{top:110px}
+body.clip svg.m{top:830px;left:215px;width:650px;height:585px}
+body.clip .title{top:1420px;font-size:124px}
+body.clip .orn{top:1570px}
+body.clip .body{top:1600px;left:70px;right:70px;font-size:36px;line-height:1.5}
+body.clip .foot{bottom:92px}
+body.clip .foot img{height:50px}
+body.clip .foot div{font-size:24px;margin-top:10px}
+body.clip .bg{background:radial-gradient(520px 420px at 50% 1050px,rgba(255,170,60,.2),transparent 70%),linear-gradient(180deg,#070a16 0%,#0b1022 55%,#06080f 100%)}
+#all{position:absolute;inset:0}
+</style></head><body><div id="all">
+<div class="bg"></div><div class="clipbox"></div><div class="frame"></div><div class="frame2"></div>
+<div class="eyebrow" id="eb"></div>
+<svg class="m" viewBox="0 0 1000 900" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0" stop-color="#7a5a1c"/><stop offset=".18" stop-color="#d9b25a"/><stop offset=".35" stop-color="#fff0b8"/>
+   <stop offset=".5" stop-color="#e6bf62"/><stop offset=".7" stop-color="#a97c2a"/><stop offset=".86" stop-color="#f2d382"/><stop offset="1" stop-color="#6e5018"/>
+  </linearGradient>
+  <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#fff0b8"/><stop offset=".3" stop-color="#e2ba5c"/><stop offset=".7" stop-color="#a77a28"/><stop offset="1" stop-color="#5e4414"/>
+  </linearGradient>
+  <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0" stop-color="#d9d2c2"/><stop offset=".45" stop-color="#fffdf6"/><stop offset="1" stop-color="#c8bfae"/>
+  </linearGradient>
+  <radialGradient id="flame" cx=".5" cy=".72" r=".6">
+   <stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe27a"/><stop offset=".7" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+   <stop offset="0" stop-color="#ffc766" stop-opacity=".55"/><stop offset=".5" stop-color="#ff9a2e" stop-opacity=".18"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+ </defs>
+ <g id="men" filter="url(#sh)"></g>
+ <g id="cand"></g>
+</svg>
+<div class="title">חנוכה שמח</div>
+<div class="orn"><i></i><b></b><i></i></div>
+<div class="body">לכל לקוחותינו היקרים, שבחרו <b>בחוכמה</b><br>לבנות איתנו את האתר והמערכות שלהם –<br>תודה על האמון!<br><span id="wish"></span></div>
+<div class="foot"><img src="/home/claude/ncgraphics-site/img/nc-logo.svg"><div>בניית אתרים · מערכות ניהול · עיצוב גרפי</div></div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+const men=document.getElementById('men'),cand=document.getElementById('cand');
+const CX=500,CY=330,R=[95,185,275,365];
+// arms
+R.forEach(r=>{
+ el('path',{d:`M ${CX-r} ${CY} A ${r} ${r} 0 0 0 ${CX+r} ${CY}`,fill:'none',stroke:'url(#gold)','stroke-width':22,'stroke-linecap':'round'},men);
+ // decorative knops on arms
+ [0.25,0.5,0.75].forEach(f=>{const a=Math.PI*(1-f);const x=CX+r*Math.cos(a),y=CY+r*Math.sin(a);el('circle',{cx:x,cy:y,r:13,fill:'url(#goldV)'},men)});
+});
+// stem
+el('rect',{x:CX-19,y:CY-110,width:38,height:540,rx:12,fill:'url(#gold)'},men);
+[CY+95,CY+185,CY+275,CY+365].forEach(y=>el('ellipse',{cx:CX,cy:y,rx:30,ry:14,fill:'url(#goldV)'},men));
+// base
+el('path',{d:`M ${CX-40} ${CY+430} L ${CX+40} ${CY+430} L ${CX+150} ${CY+505} L ${CX-150} ${CY+505} Z`,fill:'url(#gold)'},men);
+el('rect',{x:CX-200,y:CY+500,width:400,height:34,rx:10,fill:'url(#goldV)'},men);
+el('rect',{x:CX-235,y:CY+530,width:470,height:26,rx:10,fill:'url(#gold)'},men);
+// cups
+const pos=[CX+365,CX+275,CX+185,CX+95,CX-95,CX-185,CX-275,CX-365]; // right to left as viewed
+function cup(x,y,w=58){el('path',{d:`M ${x-w/2} ${y-26} L ${x+w/2} ${y-26} L ${x+w/2-10} ${y+6} Q ${x} ${y+20} ${x-w/2+10} ${y+6} Z`,fill:'url(#gold)'},men);
+ el('rect',{x:x-w/2-6,y:y-34,width:w+12,height:12,rx:6,fill:'url(#goldV)'},men)}
+pos.forEach(x=>cup(x,CY));
+const SY=CY-120; cup(CX,SY,64);
+const FL=[];function candle(x,y,h){ const g=el('g',{},cand); const halo=el('circle',{cx:x,cy:y-h-40,r:110,fill:'url(#halo)'},g);
+ el('rect',{x:x-13,y:y-34-h,width:26,height:h,rx:6,fill:'url(#wax)'},cand);const fg=el('g',{},cand);
+ el('line',{x1:x,y1:y-34-h,x2:x,y2:y-46-h,stroke:'#2a1d0e','stroke-width':3,'stroke-linecap':'round'},cand);cand.appendChild(fg);
+ el('path',{d:`M ${x} ${y-h-118} C ${x+20} ${y-h-86} ${x+18} ${y-h-56} ${x} ${y-h-44} C ${x-18} ${y-h-56} ${x-20} ${y-h-86} ${x} ${y-h-118} Z`,fill:'url(#flame)',filter:'url(#soft)'},fg);
+ el('ellipse',{cx:x,cy:y-h-58,rx:5,ry:10,fill:'#fff',opacity:.95},fg);FL.push({fg,halo,x,y:y-h-46});}
+const Q=new URLSearchParams(location.search);const N=+(Q.get('n')||1);if(Q.get('clip')=='1')document.body.classList.add('clip');
+for(let i=0;i<N;i++) candle(pos[i],CY,92);
+candle(CX,SY,92);
+const ORD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי','שמיני'];
+const HD=['כ״ה כסלו','כ״ו כסלו','כ״ז כסלו','כ״ח כסלו','כ״ט כסלו','ל׳ כסלו','א׳ טבת','ב׳ טבת'];
+document.getElementById('eb').innerHTML=(N==8?'זאת חנוכה · נר שמיני':`נר ${ORD[N-1]} של חנוכה`)+`<small>${HD[N-1]} תשפ״ז · ${N==1?'נר אחד':N+' נרות'}</small>`;
+const WISH=N==1?'יהי רצון שאור הנר יאיר את דרככם<br>ויוסיף הצלחה ושפע בכל יום מחדש.':`כמו שבכל ערב מוסיפים נר –<br>כך תלך ותגדל ההצלחה שלכם, <b>מוסיף והולך</b>.`;document.getElementById('wish').innerHTML=WISH;if(Q.get('clip')=='1'){document.querySelector('.body').innerHTML='לכל לקוחותינו היקרים, שבחרו <b>בחוכמה</b> – תודה על האמון!<br>'+(N==1?'שאור הנר יאיר את דרככם בהצלחה ושפע.':'כמו הנרות – ההצלחה שלכם <b>מוסיף והולך</b>.');}
+
+// FL order: candles pushed i=0..N-1 (rightmost first), then shamash last
+const SH=FL[FL.length-1], CS=FL.slice(0,FL.length-1);
+const ign=new Map(); ign.set(SH,0.9); for(let i=N-1,k=0;i>=0;i--,k++) ign.set(CS[i],1.5+k*0.38);
+const lastIgn=1.5+(N-1)*0.38;
+const fx=document.querySelectorAll('.title,.orn,.body');
+window.render=function(t){
+ document.getElementById('all').style.opacity=Math.min(1,t/0.6);
+ for(const f of FL){const a=ign.get(f);const k=Math.max(0,Math.min(1,(t-a)/0.45));
+  const e=k<1?(1-Math.pow(1-k,3)):1; const ph=f.x*0.013;
+  const fl=1+0.07*Math.sin(t*11+ph)+0.04*Math.sin(t*23.7+ph*2.1);
+  const sw=2.5*Math.sin(t*7.3+ph)+1.5*Math.sin(t*15.1+ph);
+  const sc=e*fl*(k<1?1+0.25*Math.sin(k*Math.PI):1);
+  f.fg.setAttribute('transform',`translate(${f.x} ${f.y}) rotate(${sw}) scale(${sc*0.92+0.08*e} ${sc}) translate(${-f.x} ${-f.y})`);
+  f.fg.style.opacity=e; f.halo.style.opacity=e*(0.85+0.15*Math.sin(t*9+ph));}
+ const tk=Math.max(0,Math.min(1,(t-(lastIgn+0.5))/0.8));
+ fx.forEach((d,i)=>{const kk=Math.max(0,Math.min(1,(t-(lastIgn+0.3+i*0.25))/0.8));d.style.opacity=kk;d.style.transform=`translateY(${(1-kk)*30}px)`;});
+};
+</script></div></body></html>
