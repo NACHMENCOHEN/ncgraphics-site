@@ -367,7 +367,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 </defs></svg>
 
 
-<div class="cw-bar" data-cw role="note">🕎 Chanukah Wheel: spin once to win <b>up to 15% off</b> a new website.<button type="button" data-cw-open>Spin now →</button></div>
+<div class="cw-bar" data-cw role="note">🕎 Chanukah Wheel: spin to win <b>1% to 15% off</b> a new website. Winners get a bonus spin!<button type="button" data-cw-open>Spin now →</button></div>
 <nav aria-label="Main">
   <div class="wrap in">
     <a class="logo" href="#top" aria-label="NC Graphics home"><img src="img/nc-logo.svg" alt="NC Graphics – Design &amp; Digital" width="990" height="232"></a>
@@ -524,7 +524,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 <section id="pricing">
   <div class="wrap">
     <div class="head c rv"><span class="eyebrow">Pricing</span><h2>Clear prices. <span class="acc">No surprises.</span></h2><p class="lede">Starting prices to help you plan. Every project gets its own fixed quote after our first conversation.</p></div>
-    <div class="cw-wrapn" data-cw><button type="button" class="cw-note" data-cw-open><span>🕎</span><span><b>Chanukah Wheel:</b> spin to win 5%, 10% or 15% off any website package.</span></button></div>
+    <div class="cw-wrapn" data-cw><button type="button" class="cw-note" data-cw-open><span>🕎</span><span><b>Chanukah Wheel:</b> spin to win 1% to 15% off any website package. Winners get a bonus spin!</span></button></div>
     <div class="packs">
       <div class="pack rv"><h3>Essentials</h3><div><div class="from">From</div><div class="price">£1,590</div></div><ul><li>Up to 5 pages</li><li>Mobile-friendly design</li><li>Contact &amp; WhatsApp links</li><li>Domain guidance</li><li>Basic SEO</li></ul><a class="btn btn-g" href="https://wa.me/447586259995">Get a quote</a></div>
       <div class="pack lead rv"><h3>Business Presence</h3><div><div class="from">From</div><div class="price">£2,500</div></div><ul><li>Everything in Essentials</li><li>Custom sections</li><li>Booking or enquiry flow</li><li>Business email</li><li>Basic admin</li></ul><a class="btn btn-p" href="https://wa.me/447586259995">Get a quote</a></div>
@@ -694,7 +694,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
  <div class="cw-box">
   <button class="cw-x" id="cwX" aria-label="Close">×</button>
   <h3 id="cwT">🕎 Chanukah Wheel</h3>
-  <p class="s">Spin once and win up to <b style="color:#f3dc93">15% off</b> a new website.</p>
+  <p class="s">Spin to win up to <b style="color:#f3dc93">15% off</b> a new website. Winners get a bonus spin!</p>
   <div class="cw-w">
    <svg class="cw-pin" viewBox="0 0 34 42"><path d="M17 42 2 14A15 15 0 1 1 32 14Z" fill="#f3dc93" stroke="#0a0f1e" stroke-width="2"/><circle cx="17" cy="14" r="5" fill="#0a0f1e"/></svg>
    <svg class="wh" id="cwW" viewBox="-100 -100 200 200"></svg>
@@ -710,39 +710,50 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 var END=Date.UTC(2026,11,13,0,0,0);
 if(Date.now()>=END){document.querySelectorAll('[data-cw]').forEach(function(e){e.remove()});var m=document.getElementById('cwM');m&&m.remove();return}
 var SUPA='https://idvtjblsebcgqqljsvhr.supabase.co',KEY='sb_publishable_iUzbDRUpPXhoB63c-v5prA_TaHTNIhj',MAIL='ncgraphics2023@gmail.com';
-var SEG=[5,0,10,0,15,5,0,10],N=SEG.length,A=360/N;
-var C={5:'#d9b866',10:'#f0d283',15:'#fff1bf',0:'#141c3c'};
+var SEG=[5,1,10,0,3,7,15,2,6,0,9,4,8],N=SEG.length,A=360/N;
 var w=document.getElementById('cwW'),h='';
 function pt(a,r){a=(a-90)*Math.PI/180;return [ (r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)]}
+function col(v,i){if(!v)return '#141c3c';if(v===15)return '#fff1bf';return i%2?'#d9b866':'#f0d283'}
 h+='<circle r="99" fill="#0a0f1e" stroke="#d9b866" stroke-width="2"/>';
 SEG.forEach(function(v,i){var a0=i*A-A/2,a1=a0+A,p0=pt(a0,94),p1=pt(a1,94);
- h+='<path d="M0 0L'+p0+'A94 94 0 0 1 '+p1+'Z" fill="'+C[v]+'" stroke="#0a0f1e" stroke-width="1.2"/>';
- var tc=v?'#0a0f1e':'#e9d394';
- h+='<g transform="rotate('+(i*A)+')"><text y="-62" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="'+(v?17:9.5)+'" fill="'+tc+'">'+(v?v+'%':'TRY')+'</text>'+(v?'<text y="-48" text-anchor="middle" font-family="Sora,Arial" font-weight="700" font-size="7" fill="#0a0f1e">OFF</text>':'<text y="-51" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="9.5" fill="#e9d394">AGAIN</text>')+'</g>'});
-for(var i=0;i<24;i++){var p=pt(i*15,97);h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.6" fill="#fff6d6"/>'}
+ h+='<path d="M0 0L'+p0+'A94 94 0 0 1 '+p1+'Z" fill="'+col(v,i)+'" stroke="#0a0f1e" stroke-width="1.2"/>';
+ h+='<g transform="rotate('+(i*A)+')">'+(v?'<text y="-66" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="'+(v>9?13:14)+'" fill="#0a0f1e">'+v+'%</text><text y="-55" text-anchor="middle" font-family="Sora,Arial" font-weight="700" font-size="6" fill="#0a0f1e">OFF</text>':'<text y="-68" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="7.5" fill="#e9d394">TRY</text><text y="-59" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="7.5" fill="#e9d394">AGAIN</text>')+'</g>'});
+for(var i=0;i<26;i++){var p=pt(i*360/26,97);h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.5" fill="#fff6d6"/>'}
 w.innerHTML=h;
 var M=document.getElementById('cwM'),go=document.getElementById('cwGo'),R=document.getElementById('cwR'),rot=0;
 function dev(){try{var d=localStorage.getItem('cw_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('cw_dev',d)}return d}catch(e){return 'x'+Math.random()}}
-function show(r){var when=new Date(r.at||Date.now()).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
- if(r.prize>0){var sub=encodeURIComponent('Chanukah Wheel: '+r.prize+'% off ('+r.code+')'),body=encodeURIComponent('Hi NC Graphics,\n\nI won '+r.prize+'% off a website on the Chanukah Wheel.\nCode: '+r.code+'\n\nMy screenshot is attached.\n\nName:\nPhone:\n');
-  R.innerHTML='<div class="big">🎉 '+r.prize+'% OFF</div><div class="code">'+r.code+'</div><div class="t">Won '+when+'<br><b>Take a screenshot</b> of this and email it to <b>'+MAIL+'</b> to claim your discount.</div><a class="mail" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">Email us your screenshot</a>';}
- else R.innerHTML='<div class="big" style="font-size:28px">Not this time</div><div class="t">Thanks for spinning, and Chanukah Sameach! 🕎<br>Keep an eye out, there is always a next time.</div>';
- R.classList.add('on');go.disabled=true;go.textContent='Already spun';setTimeout(function(){R.scrollIntoView({behavior:'smooth',block:'nearest'})},50);}
+function save(r){try{localStorage.setItem('cw_res',JSON.stringify(r))}catch(e){}}
 function saved(){try{return JSON.parse(localStorage.getItem('cw_res')||'null')}catch(e){return null}}
-function open(){M.classList.add('on');var s=saved();if(s){show(s);var i=SEG.indexOf(s.prize);rot=-i*A;w.style.transition='none';w.style.transform='rotate('+rot+'deg)'}}
+function call(fn){return fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_device:dev()})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function spinTo(v,cb){var opts=[];SEG.forEach(function(x,i){if(x===v)opts.push(i)});var i=opts[Math.floor(Math.random()*opts.length)];
+ var jitter=(Math.random()-.5)*A*.5;rot=rot-(((rot%360)+360)%360)+360*6+(360-i*A)+jitter;w.style.transition='';w.style.transform='rotate('+rot+'deg)';setTimeout(cb,5400)}
+function park(v){var i=SEG.indexOf(v);if(i<0)return;rot=-i*A;w.style.transition='none';w.style.transform='rotate('+rot+'deg)'}
+function show(r){var when=new Date(r.at||Date.now()).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
+ go.disabled=true;go.textContent='Already spun';go.onclick=null;
+ if(r.prize>0){var tot=r.prize+(r.bonus||0);
+  if(!r.bonus){R.innerHTML='<div class="big">🎉 '+r.prize+'% OFF</div><div class="t" style="margin-top:8px">Winners get a <b style="color:#f3dc93">bonus spin</b>! Spin again to add more to your discount.</div>';
+   go.disabled=false;go.textContent='🎁 Spin your bonus';go.onclick=bonus;}
+  else{var sub=encodeURIComponent('Chanukah Wheel: '+tot+'% off ('+r.code+')'),body=encodeURIComponent('Hi NC Graphics,\n\nI won '+tot+'% off a website on the Chanukah Wheel ('+r.prize+'% + '+r.bonus+'% bonus).\nCode: '+r.code+'\n\nMy screenshot is attached.\n\nName:\nPhone:\n');
+   R.innerHTML='<div class="t" style="margin-bottom:4px">'+r.prize+'% + '+r.bonus+'% bonus</div><div class="big">🎉 '+tot+'% OFF</div><div class="code">'+r.code+'</div><div class="t">Won '+when+'<br><b>Take a screenshot</b> of this and email it to <b>'+MAIL+'</b> to claim your discount.</div><a class="mail" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">Email us your screenshot</a>';}}
+ else R.innerHTML='<div class="big" style="font-size:28px">Not this time</div><div class="t">Thanks for spinning, and Chanukah Sameach! 🕎<br>Keep an eye out, there is always a next time.</div>';
+ R.classList.add('on');setTimeout(function(){R.scrollIntoView({behavior:'smooth',block:'nearest'})},50);}
+function fail(){go.disabled=false;R.innerHTML='<div class="t">Something went wrong, please try again in a moment.</div>';R.classList.add('on')}
+function bonus(){go.disabled=true;go.textContent='Spinning…';
+ call('chanukah_bonus').then(function(r){if(r.closed){R.innerHTML='<div class="t">The Chanukah Wheel has closed. Thank you!</div>';return}
+  spinTo(3,function(){save(r);show(r)})}).catch(function(){fail();go.textContent='🎁 Spin your bonus'})}
+function first(){if(saved())return;go.disabled=true;go.textContent='Spinning…';
+ call('chanukah_spin').then(function(r){
+  if(r.closed){R.innerHTML='<div class="t">The Chanukah Wheel has closed. Thank you!</div>';R.classList.add('on');go.textContent='Closed';return}
+  if(r.prize===undefined)throw 0;
+  if(r.n&&saved()===null&&r.bonus>0){park(3);save(r);show(r);return}
+  spinTo(r.prize,function(){save(r);show(r)});
+ }).catch(function(){fail();go.textContent='Spin the wheel'});}
+function open(){M.classList.add('on');var s=saved();if(s){park(s.bonus?3:s.prize);show(s)}else{go.onclick=first}}
 document.querySelectorAll('[data-cw-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open()})});
 document.getElementById('cwX').onclick=function(){M.classList.remove('on')};
 M.addEventListener('click',function(e){if(e.target===M)M.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')M.classList.remove('on')});
-go.onclick=function(){if(saved())return;go.disabled=true;go.textContent='Spinning…';
- fetch(SUPA+'/rest/v1/rpc/chanukah_spin',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_device:dev()})})
- .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){
-  if(r.closed){R.innerHTML='<div class="t">The Chanukah Wheel has closed. Thank you!</div>';R.classList.add('on');go.textContent='Closed';return}
-  var opts=[];SEG.forEach(function(v,i){if(v===r.prize)opts.push(i)});var i=opts[Math.floor(Math.random()*opts.length)];
-  var jitter=(Math.random()-.5)*A*.6;rot=rot-(rot%360)+360*6+(360-i*A)+jitter;w.style.transition='';w.style.transform='rotate('+rot+'deg)';
-  setTimeout(function(){try{localStorage.setItem('cw_res',JSON.stringify(r))}catch(e){}show(r)},5400);
- }).catch(function(){go.disabled=false;go.textContent='Spin the wheel';R.innerHTML='<div class="t">Something went wrong, please try again in a moment.</div>';R.classList.add('on')});
-};
+go.onclick=first;
 })();
 </script>
 <!-- /CHANUKAH WHEEL -->
