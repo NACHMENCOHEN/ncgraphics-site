@@ -731,19 +731,20 @@ var EM='',E=document.getElementById('cwE'),Em=document.getElementById('cwEm'),Er
 function spinTo(v,cb){var opts=[];SEG.forEach(function(x,i){if(x===v)opts.push(i)});var i=opts[Math.floor(Math.random()*opts.length)];
  var jitter=(Math.random()-.5)*A*.5;rot=rot-(((rot%360)+360)%360)+360*6+(360-i*A)+jitter;w.style.transition='';w.style.transform='rotate('+rot+'deg)';setTimeout(cb,5400)}
 function park(v){var i=SEG.indexOf(v);if(i<0)return;rot=-i*A;w.style.transition='none';w.style.transform='rotate('+rot+'deg)'}
+function mail(r){if(!(r.prize>0)||!r.email)return;try{fetch(SUPA+'/functions/v1/wheel-mail',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:r.email})}).catch(function(){})}catch(e){}}
 function show(r){Em.style.display='none';if(r.email)EM=r.email;var when=new Date(r.at||Date.now()).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
  go.disabled=true;go.textContent='Already spun';go.onclick=null;
  if(r.prize>0){var tot=r.prize+(r.bonus||0);
   if(!r.bonus){R.innerHTML='<div class="big">🎉 '+r.prize+'% OFF</div><div class="t" style="margin-top:8px">Winners get a <b style="color:#f3dc93">bonus spin</b>! Spin again to add more to your discount.</div>';
    go.disabled=false;go.textContent='🎁 Spin your bonus';go.onclick=bonus;}
   else{var sub=encodeURIComponent('Chanukah Wheel: '+tot+'% off ('+r.code+')'),body=encodeURIComponent('Hi NC Graphics,\n\nI won '+tot+'% off a website on the Chanukah Wheel ('+r.prize+'% + '+r.bonus+'% bonus).\nCode: '+r.code+'\nEmail used: '+(r.email||'')+'\n\nMy screenshot is attached.\n\nName:\nPhone:\n');
-   R.innerHTML='<div class="t" style="margin-bottom:4px">'+r.prize+'% + '+r.bonus+'% bonus</div><div class="big">🎉 '+tot+'% OFF</div><div class="code">'+r.code+'</div><div class="t">Won '+when+(r.email?' · '+r.email:'')+'<br><b>Take a screenshot</b> of this and email it to <b>'+MAIL+'</b> to claim your discount.</div><a class="mail" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">Email us your screenshot</a>';}}
+   R.innerHTML='<div class="t" style="margin-bottom:4px">'+r.prize+'% + '+r.bonus+'% bonus</div><div class="big">🎉 '+tot+'% OFF</div><div class="code">'+r.code+'</div><div class="t">Won '+when+(r.email?' · '+r.email:'')+'<br>'+(r.email?'We have emailed your discount to <b>'+r.email+'</b>.<br>':'')+'You can also <b>take a screenshot</b> and email it to <b>'+MAIL+'</b>.</div><a class="mail" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">Email us your screenshot</a>';}}
  else R.innerHTML='<div class="big" style="font-size:28px">Not this time</div><div class="t">Thanks for spinning, and Chanukah Sameach! 🕎<br>Keep an eye out, there is always a next time.</div>';
  R.classList.add('on');setTimeout(function(){R.scrollIntoView({behavior:'smooth',block:'nearest'})},50);}
 function fail(){go.disabled=false;R.innerHTML='<div class="t">Something went wrong, please try again in a moment.</div>';R.classList.add('on')}
 function bonus(){go.disabled=true;go.textContent='Spinning…';
  call('chanukah_bonus').then(function(r){if(r.closed){R.innerHTML='<div class="t">The Chanukah Wheel has closed. Thank you!</div>';return}
-  spinTo(3,function(){save(r);show(r)})}).catch(function(){fail();go.textContent='🎁 Spin your bonus'})}
+  spinTo(3,function(){save(r);show(r);mail(r)})}).catch(function(){fail();go.textContent='🎁 Spin your bonus'})}
 function first(){if(saved())return;Er.textContent='';
  EM=(E.value||'').trim().toLowerCase();
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(EM)){Er.textContent='Please enter a valid email address.';E.focus();return}
@@ -754,7 +755,7 @@ function first(){if(saved())return;Er.textContent='';
   if(r.error==='device'){go.textContent='Already spun';Er.textContent='This device has already spun the wheel.';return}
   if(r.prize===undefined)throw 0;
   if(r.again){park(r.bonus?3:r.prize);save(r);show(r);R.insertAdjacentHTML('afterbegin','<div class="t" style="margin-bottom:8px">This email has already spun. Here is your result:</div>');return}
-  spinTo(r.prize,function(){save(r);show(r)});
+  spinTo(r.prize,function(){save(r);show(r);mail(r)});
  }).catch(function(){fail();go.textContent='Spin the wheel'});}
 function open(){M.classList.add('on');var s=saved();if(s){park(s.bonus?3:s.prize);show(s)}else{go.onclick=first;setTimeout(function(){E.focus()},200)}}
 E.addEventListener('keydown',function(e){if(e.key==='Enter')first()});
