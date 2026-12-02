@@ -680,7 +680,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 .cw-w svg.wh{width:100%;height:100%;transition:transform 5.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 14px 28px rgba(0,0,0,.6))}
 .cw-pin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:34px;height:42px;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
 .cw-hub{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9b866 45%,#8a6a22);display:flex;align-items:center;justify-content:center;font:800 15px Sora,Arial;color:#0a0f1e;box-shadow:0 0 0 4px #0a0f1e,0 0 0 6px #d9b866}
-.cw-go{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#b8923a,#f0d283,#b8923a);color:#0a0f1e;font:800 17px Sora,Arial;cursor:pointer}
+.cw-em{margin-top:18px}.cw-em input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(217,184,102,.45);background:#0a0f1e;color:#fff;font:500 16px Sora,Arial;text-align:center;outline:none}.cw-em input:focus{border-color:#f0d283;box-shadow:0 0 0 3px rgba(217,184,102,.2)}.cw-err{min-height:16px;margin-top:6px;font-size:12.5px;color:#ff9b8a}
+.cw-go{margin-top:10px;width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#b8923a,#f0d283,#b8923a);color:#0a0f1e;font:800 17px Sora,Arial;cursor:pointer}
 .cw-go:disabled{opacity:.6;cursor:default}
 .cw-r{display:none;margin-top:18px;padding:18px;border-radius:14px;border:1px dashed rgba(217,184,102,.6);background:rgba(217,184,102,.07)}
 .cw-r.on{display:block}
@@ -700,9 +701,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
    <svg class="wh" id="cwW" viewBox="-100 -100 200 200"></svg>
    <div class="cw-hub">NC</div>
   </div>
+  <div class="cw-em" id="cwEm"><input id="cwE" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email to spin" aria-label="Your email"><div class="cw-err" id="cwErr"></div></div>
   <button class="cw-go" id="cwGo">Spin the wheel</button>
   <div class="cw-r" id="cwR" aria-live="polite"></div>
-  <p class="cw-fine">One spin per person. Valid on new website orders enquired by 12 December 2026. Screenshot your result and email it to us to claim.</p>
+  <p class="cw-fine">One spin per email address. We only use your email to contact you about your discount. Valid on new website orders enquired by 12 December 2026. Screenshot your result and email it to us to claim.</p>
  </div>
 </div>
 <script>
@@ -724,31 +726,38 @@ var M=document.getElementById('cwM'),go=document.getElementById('cwGo'),R=docume
 function dev(){try{var d=localStorage.getItem('cw_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('cw_dev',d)}return d}catch(e){return 'x'+Math.random()}}
 function save(r){try{localStorage.setItem('cw_res',JSON.stringify(r))}catch(e){}}
 function saved(){try{return JSON.parse(localStorage.getItem('cw_res')||'null')}catch(e){return null}}
-function call(fn){return fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_device:dev()})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function call(fn){return fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_email:EM,p_device:dev()})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+var EM='',E=document.getElementById('cwE'),Em=document.getElementById('cwEm'),Er=document.getElementById('cwErr');
 function spinTo(v,cb){var opts=[];SEG.forEach(function(x,i){if(x===v)opts.push(i)});var i=opts[Math.floor(Math.random()*opts.length)];
  var jitter=(Math.random()-.5)*A*.5;rot=rot-(((rot%360)+360)%360)+360*6+(360-i*A)+jitter;w.style.transition='';w.style.transform='rotate('+rot+'deg)';setTimeout(cb,5400)}
 function park(v){var i=SEG.indexOf(v);if(i<0)return;rot=-i*A;w.style.transition='none';w.style.transform='rotate('+rot+'deg)'}
-function show(r){var when=new Date(r.at||Date.now()).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
+function show(r){Em.style.display='none';if(r.email)EM=r.email;var when=new Date(r.at||Date.now()).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
  go.disabled=true;go.textContent='Already spun';go.onclick=null;
  if(r.prize>0){var tot=r.prize+(r.bonus||0);
   if(!r.bonus){R.innerHTML='<div class="big">🎉 '+r.prize+'% OFF</div><div class="t" style="margin-top:8px">Winners get a <b style="color:#f3dc93">bonus spin</b>! Spin again to add more to your discount.</div>';
    go.disabled=false;go.textContent='🎁 Spin your bonus';go.onclick=bonus;}
-  else{var sub=encodeURIComponent('Chanukah Wheel: '+tot+'% off ('+r.code+')'),body=encodeURIComponent('Hi NC Graphics,\n\nI won '+tot+'% off a website on the Chanukah Wheel ('+r.prize+'% + '+r.bonus+'% bonus).\nCode: '+r.code+'\n\nMy screenshot is attached.\n\nName:\nPhone:\n');
-   R.innerHTML='<div class="t" style="margin-bottom:4px">'+r.prize+'% + '+r.bonus+'% bonus</div><div class="big">🎉 '+tot+'% OFF</div><div class="code">'+r.code+'</div><div class="t">Won '+when+'<br><b>Take a screenshot</b> of this and email it to <b>'+MAIL+'</b> to claim your discount.</div><a class="mail" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">Email us your screenshot</a>';}}
+  else{var sub=encodeURIComponent('Chanukah Wheel: '+tot+'% off ('+r.code+')'),body=encodeURIComponent('Hi NC Graphics,\n\nI won '+tot+'% off a website on the Chanukah Wheel ('+r.prize+'% + '+r.bonus+'% bonus).\nCode: '+r.code+'\nEmail used: '+(r.email||'')+'\n\nMy screenshot is attached.\n\nName:\nPhone:\n');
+   R.innerHTML='<div class="t" style="margin-bottom:4px">'+r.prize+'% + '+r.bonus+'% bonus</div><div class="big">🎉 '+tot+'% OFF</div><div class="code">'+r.code+'</div><div class="t">Won '+when+(r.email?' · '+r.email:'')+'<br><b>Take a screenshot</b> of this and email it to <b>'+MAIL+'</b> to claim your discount.</div><a class="mail" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">Email us your screenshot</a>';}}
  else R.innerHTML='<div class="big" style="font-size:28px">Not this time</div><div class="t">Thanks for spinning, and Chanukah Sameach! 🕎<br>Keep an eye out, there is always a next time.</div>';
  R.classList.add('on');setTimeout(function(){R.scrollIntoView({behavior:'smooth',block:'nearest'})},50);}
 function fail(){go.disabled=false;R.innerHTML='<div class="t">Something went wrong, please try again in a moment.</div>';R.classList.add('on')}
 function bonus(){go.disabled=true;go.textContent='Spinning…';
  call('chanukah_bonus').then(function(r){if(r.closed){R.innerHTML='<div class="t">The Chanukah Wheel has closed. Thank you!</div>';return}
   spinTo(3,function(){save(r);show(r)})}).catch(function(){fail();go.textContent='🎁 Spin your bonus'})}
-function first(){if(saved())return;go.disabled=true;go.textContent='Spinning…';
+function first(){if(saved())return;Er.textContent='';
+ EM=(E.value||'').trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(EM)){Er.textContent='Please enter a valid email address.';E.focus();return}
+ go.disabled=true;go.textContent='Spinning…';
  call('chanukah_spin').then(function(r){
   if(r.closed){R.innerHTML='<div class="t">The Chanukah Wheel has closed. Thank you!</div>';R.classList.add('on');go.textContent='Closed';return}
+  if(r.error==='email'){go.disabled=false;go.textContent='Spin the wheel';Er.textContent='Please enter a valid email address.';return}
+  if(r.error==='device'){go.textContent='Already spun';Er.textContent='This device has already spun the wheel.';return}
   if(r.prize===undefined)throw 0;
-  if(r.n&&saved()===null&&r.bonus>0){park(3);save(r);show(r);return}
+  if(r.again){park(r.bonus?3:r.prize);save(r);show(r);R.insertAdjacentHTML('afterbegin','<div class="t" style="margin-bottom:8px">This email has already spun. Here is your result:</div>');return}
   spinTo(r.prize,function(){save(r);show(r)});
  }).catch(function(){fail();go.textContent='Spin the wheel'});}
-function open(){M.classList.add('on');var s=saved();if(s){park(s.bonus?3:s.prize);show(s)}else{go.onclick=first}}
+function open(){M.classList.add('on');var s=saved();if(s){park(s.bonus?3:s.prize);show(s)}else{go.onclick=first;setTimeout(function(){E.focus()},200)}}
+E.addEventListener('keydown',function(e){if(e.key==='Enter')first()});
 document.querySelectorAll('[data-cw-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open()})});
 document.getElementById('cwX').onclick=function(){M.classList.remove('on')};
 M.addEventListener('click',function(e){if(e.target===M)M.classList.remove('on')});
