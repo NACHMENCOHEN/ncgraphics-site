@@ -392,6 +392,22 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 .faq summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--acc);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 22px 20px;font-size:15.5px;line-height:1.7}
+
+/* lead form */
+.lead{display:flex;flex-direction:column;gap:12px;background:rgba(6,19,23,.55);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,28px)}
+.lead h3{font-family:var(--display);font-size:20px;color:var(--white);margin-bottom:2px}
+.lead label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--soft)}
+.lead input,.lead select,.lead textarea{font:inherit;font-size:15px;font-weight:500;color:var(--white);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;transition:border-color .2s}
+.lead textarea{resize:vertical;min-height:84px}
+.lead input:focus,.lead select:focus,.lead textarea:focus{border-color:var(--acc)}
+.lead .lf2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead button{margin-top:4px}
+.lead button[disabled]{opacity:.6;cursor:wait}
+.lmsg{font-size:14px;min-height:1em;margin:0}
+.lmsg.ok{color:var(--ok)}.lmsg.err{color:#ff8a80}
+@media (max-width:900px){.cbox{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.lead .lf2{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Websites start from £1,590 for up to five pages, business websites from £2,500, and bespoke websites and management systems from £4,000. Every project gets a fixed quote after our first conversation."}}, {"@type": "Question", "name": "What does the £30 a month cover?", "acceptedAnswer": {"@type": "Answer", "text": "Maintenance and support: keeping your website or system running, fixing problems and helping your team. New features after the build are quoted in advance and only built once you approve."}}, {"@type": "Question", "name": "Can you move our data from Access or Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our systems are designed to replace old Access databases and Excel sheets, so your existing records come with you."}}, {"@type": "Question", "name": "Is our data secure?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Systems are private by default, run on HTTPS, and only people with a login can see them. Access rules decide who sees what, so staff only see what they need."}}, {"@type": "Question", "name": "Will the system look and work the way we need?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every institution gets its own setup and its own design, shaped around how you already work."}}, {"@type": "Question", "name": "Hebrew or English?", "acceptedAnswer": {"@type": "Answer", "text": "Both. We build in English, in Hebrew with full right-to-left support and the Hebrew calendar, or in both languages."}}, {"@type": "Question", "name": "Can we try a system before we decide?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the live demo of the cheder, beis medrash or school finance system and click around. All names and numbers in the demos are examples."}}, {"@type": "Question", "name": "Can we add features later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any addition is priced in advance, so there are no surprises, and it is built only after you approve the quote."}}, {"@type": "Question", "name": "How do we start?", "acceptedAnswer": {"@type": "Answer", "text": "Send us a message on WhatsApp or by email and tell us what you need. We will come back with a plan and a fixed quote."}}]}</script>
 </head>
@@ -574,9 +590,19 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 <section class="contact" id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="cbox rv">
-      <div><span class="eyebrow">Let's talk</span><h2 style="margin-top:18px">Ready to start your project?</h2><p class="lede" style="margin-top:14px">Tell us what you need. We'll come back with a clear plan and a fixed quote.</p>
-        <div class="cdet"><a href="tel:+447435952083">+44 7435 952083</a><a href="mailto:ncgraphics2023@gmail.com">ncgraphics2023@gmail.com</a><span>@ncgraphics.design</span></div></div>
-      <div class="cta"><a class="btn btn-p" href="https://wa.me/447435952083">WhatsApp us <span class="ar">→</span></a><a class="btn btn-g" href="mailto:ncgraphics2023@gmail.com">Send an email</a><a class="btn btn-g" href="https://instagram.com/ncgraphics.design">Instagram</a></div>
+      <div><span class="eyebrow">Let's talk</span><h2 style="margin-top:18px">Ready to start your project?</h2><p class="lede" style="margin-top:14px">Leave your details and we'll get back to you with a clear plan and a fixed quote. Or message us directly:</p>
+        <div class="cdet"><a href="tel:+447435952083">+44 7435 952083</a><a href="mailto:ncgraphics2023@gmail.com">ncgraphics2023@gmail.com</a><span>@ncgraphics.design</span></div>
+        <div class="cta" style="margin-top:22px;flex-direction:row;flex-wrap:wrap"><a class="btn btn-g" style="width:auto" href="https://wa.me/447435952083" target="_blank" rel="noopener">WhatsApp us <span class="ar">→</span></a><a class="btn btn-g" style="width:auto" href="https://instagram.com/ncgraphics.design" target="_blank" rel="noopener">Instagram</a></div></div>
+      <form class="lead" id="leadForm" novalidate>
+        <h3>Leave your details</h3>
+        <div class="lf2"><label>Name *<input name="name" required autocomplete="name" maxlength="100"></label><label>Organisation<input name="org" autocomplete="organization" maxlength="150"></label></div>
+        <div class="lf2"><label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="150"></label></div>
+        <label>I'm interested in<select name="need"><option>A new website</option><option>Cheder management system</option><option>Beis Medrash finance system</option><option>School finance system</option><option>A custom system</option><option>Logo &amp; graphic design</option><option>Something else</option></select></label>
+        <label>Message<textarea name="message" rows="3" maxlength="3000" placeholder="Tell us a little about what you need"></textarea></label>
+        <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <button class="btn btn-p" type="submit">Send my details <span class="ar">→</span></button>
+        <p class="lmsg" id="leadMsg" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -700,6 +726,18 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   [].forEach.call(m.querySelectorAll('a'),function(a){a.addEventListener('click',function(){set(false);});});
   addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 })();
+</script>
+<script>
+(function(){var f=document.getElementById('leadForm');if(!f)return;var m=document.getElementById('leadMsg'),b=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+ m.className='lmsg';if(!d.name){m.className='lmsg err';m.textContent='Please add your name.';f.name.focus();return}
+ if(!d.phone&&!d.email){m.className='lmsg err';m.textContent='Please add a phone number or an email so we can get back to you.';f.phone.focus();return}
+ b.disabled=true;m.textContent='Sending…';
+ fetch('https://idvtjblsebcgqqljsvhr.supabase.co/functions/v1/contact-mail',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_iUzbDRUpPXhoB63c-v5prA_TaHTNIhj'},body:JSON.stringify(d)})
+ .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j;})})
+ .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thank you! Your details were sent. We will get back to you soon.'})
+ .catch(function(){m.className='lmsg err';m.innerHTML='Sorry, that did not go through. Please <a href="https://wa.me/447435952083" target="_blank" rel="noopener" style="color:inherit">message us on WhatsApp</a>.'})
+ .finally(function(){b.disabled=false});});})();
 </script>
 </body>
 </html>
