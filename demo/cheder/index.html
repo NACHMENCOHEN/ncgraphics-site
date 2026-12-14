@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הדגמה: מערכת ניהול חיידר · NC Graphics</title>
+<meta name="description" content="הדגמה חיה של מערכת ניהול החיידר של NC Graphics: תלמידים, מבחנים, נוכחות, התנהגות ודוחות להורים. נתונים לדוגמה בלבד.">
+<meta name="robots" content="index,follow"><link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+</head><body>
+<script>
+const FIRST=['יעקב','משה','אברהם','יוסף','שמואל','דוד','אהרן','מנחם','חיים','יצחק','נחמן','שלמה','מרדכי','ישראל','בנימין','אליעזר'];
+const LAST=['גרין','וייס','שוורץ','קליין','פרידמן','רוזנברג','לוי','כהן','ברגר','הופמן','שטרן','גולד'];
+const CLASSES=['גן א','גן ב','כיתה א','כיתה ב','כיתה ג','כיתה ד','כיתה ה','כיתה ו','כיתה ז','כיתה ח'];
+const name=(i)=>FIRST[(i*7)%FIRST.length]+' '+LAST[(i*5+3)%LAST.length];
+const mark=(i,j=0)=>60+((i*37+j*53)%41);
+const grade=(m)=>m>=95?'<span class="tag t-ok">מצוין</span>':m>=85?'<span class="tag t-blue">טוב מאוד</span>':m>=75?'<span class="tag t-warn">טוב</span>':'<span class="tag t-bad">טעון שיפור</span>';
+const STUD=Array.from({length:14},(_,i)=>[name(i),CLASSES[2+(i%8)],'ר׳ '+FIRST[(i*3+5)%FIRST.length]+' '+LAST[(i*5+3)%LAST.length],'<span dir="ltr">07•••• ••'+(10+i*7%89)+'</span>',i%9===4?'<span class="tag t-warn">מעקב</span>':'<span class="tag t-ok">פעיל</span>']);
+const SUBJ=['חומש רש״י','משניות','גמרא','הלכה','קריאה','דינים'];
+const cardHtml=(r,i)=>`<div class="kv"><div><small>כיתה</small><b>${r[1]}</b></div><div><small>הורה</small><b>${r[2]}</b></div><div><small>נוכחות החודש</small><b>${92+i%7}%</b></div><div><small>ממוצע מבחנים</small><b>${mark(i)}</b></div></div>
+ <div class="card"><h3>מבחנים אחרונים</h3><div class="tw"><table><thead><tr><th>מקצוע</th><th>פרשה / נושא</th><th>ציון</th><th></th></tr></thead><tbody>${SUBJ.slice(0,4).map((s,j)=>`<tr><td>${s}</td><td>${['וישב','מקץ','ויגש','ויחי'][j]}</td><td class="num">${mark(i,j)}</td><td>${grade(mark(i,j))}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h3>התנהגות</h3><div class="bd list"><div class="it"><span class="dot" style="background:var(--ok)"></span><div><b>עזר לחבר בלימוד</b><br><small>מלמד הכיתה · לפני 3 ימים</small></div></div><div class="it"><span class="dot" style="background:var(--warn)"></span><div><b>איחור לתפילה</b><br><small>מזכירות · לפני שבוע</small></div></div></div></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn a" data-open="report">📄 דוח להורים</button><button class="btn g x">✏️ עריכת פרטים</button><button class="btn g x">➕ הוספת הערה</button></div>`;
+window.DEMO={lang:'he',title:'מערכת ניהול חיידר',inst:'תלמוד תורה לדוגמה',mark:'ת',back:'/cheder-management-system/',
+nav:[{id:'home',label:'ראשי',icon:'🏠'},{id:'students',label:'תלמידים',icon:'👦'},{id:'tests',label:'מבחנים',icon:'📝'},{id:'att',label:'נוכחות',icon:'🕘'},{id:'beh',label:'התנהגות',icon:'⭐'},{id:'notes',label:'הערות ומקרים',icon:'💬'},{id:'cal',label:'לוח שנה',icon:'📅'},{id:'charts',label:'גרפים',icon:'📊'},{id:'reports',label:'דו״חות',icon:'📄'},{sec:'הנהלה'},{id:'admin',label:'ניהול ומשתמשים',icon:'⚙️'}],
+screens:{
+home:{title:'שלום, מנהל',sub:'סיכום של כל החיידר במבט אחד',intro:['רואים מיד כמה תלמידים, מה הנוכחות היום, וממוצעי המבחנים לפי כיתה.','לחיצה על כל קיצור דרך פותחת את הדף המתאים.','כל חיידר מקבל עיצוב אישי, בצבעים ובסמל שלו.'],blocks:[
+ {type:'stats',items:[['👦','#1f3b5c','תלמידים פעילים','97','11 כיתות'],['📈','#c9a227','ממוצע מבחנים','81','697 מבחנים השנה'],['🕘','#dc2626','איחורים בתקופה','53','ירידה של 12%'],['✅','#16a34a','נוכחות היום','94%','6 חסרים']]},
+ {type:'html',html:'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-go="att">🕘 רישום נוכחות היום</button><button class="btn g" data-go="tests">📝 הזנת מבחנים לפי פרשה</button><button class="btn g" data-go="beh">⭐ הזנת התנהגות</button><button class="btn g" data-go="reports">📄 דוחות להורים</button></div>'},
+ {type:'two',blocks:[{type:'bars',title:'ממוצע מבחנים לפי כיתה',items:CLASSES.slice(2).map((c,i)=>[c,mark(i+3),100,['#16a34a','#65a30d','#d97706','#dc2626'][mark(i+3)>=90?0:mark(i+3)>=82?1:mark(i+3)>=72?2:3]])},
+  {type:'pie',title:'התנהגות כללית',items:[['מצוין',699,'#1f3b5c'],['טוב מאוד',193,'#c9a227'],['טוב',74,'#0ea5e9'],['טעון שיפור',17,'#dc2626']]}]}]},
+students:{title:'תלמידים',sub:'כל התלמידים, לפי כיתות',intro:['רשימת כל התלמידים עם הכיתה וההורים. לוחצים על תלמיד ונפתח הכרטיס שלו.','בכרטיס: ציונים, נוכחות, התנהגות, הערות, ודוח מוכן להורים.','מעבר שנה: מקדמים את כל הכיתות בלחיצה אחת.'],blocks:[
+ {type:'table',title:'רשימת תלמידים',note:'לחצו על תלמיד',tools:{selects:[['כל הכיתות',...CLASSES]],btns:[['➕ תלמיד חדש'],['⬆️ ייבוא מאקסל','g']]},cols:['שם התלמיד','כיתה','הורה','טלפון','מצב'],rows:STUD,detail:'student'}]},
+tests:{title:'מבחנים',sub:'הזנת ציונים לפי פרשה, מקצוע וכיתה',intro:['בוחרים כיתה, מקצוע ופרשה, ומזינים לכל תלמיד ציון בטבלה אחת.','הציון הופך לבד ל"מצוין / טוב מאוד / טוב".','הציונים נכנסים מיד לכרטיס התלמיד, לגרפים ולדוח להורים.'],blocks:[
+ {type:'form',title:'מבחן חדש',fields:[['כיתה','select',CLASSES.slice(2)],['מקצוע','select',SUBJ],['פרשה / נושא','text','מקץ'],['תאריך','text','ב׳ טבת תשפ״ז']],btn:'פתח טבלת ציונים'},
+ {type:'table',title:'כיתה ד · חומש רש״י · פרשת וישב',cols:['תלמיד','ציון','הערכה','הערה'],rows:STUD.slice(0,8).map((r,i)=>[r[0],`<b class="num">${mark(i,2)}</b>`,grade(mark(i,2)),i%4===1?'שיפור יפה':''])}]},
+att:{title:'נוכחות',sub:'רישום יומי בלחיצה',intro:['כל בוקר המלמד מסמן מי הגיע, מי חסר ומי איחר.','המערכת סופרת לבד איחורים וחיסורים לכל תלמיד ולכל כיתה.','אפשר לשלוח להורים הודעה על חיסור.'],blocks:[
+ {type:'stats',items:[['✅','#16a34a','נוכחים','91'],['❌','#dc2626','חסרים','6'],['⏰','#d97706','איחורים היום','4']]},
+ {type:'table',title:'כיתה ד · היום',tools:{btns:[['שמור נוכחות']]},cols:['תלמיד','מצב','שעת הגעה','הערה'],rows:STUD.slice(0,8).map((r,i)=>[r[0],i===2?'<span class="tag t-bad">חסר</span>':i===5?'<span class="tag t-warn">איחור</span>':'<span class="tag t-ok">נוכח</span>',i===2?'—':i===5?'8:24':'8:0'+(i%9),i===2?'חולה, ההורים עדכנו':''])}]},
+beh:{title:'התנהגות',sub:'נקודות טובות ונקודות לשיפור',intro:['מלמדים מוסיפים אירוע חיובי או שלילי לתלמיד, בקטגוריות קבועות.','ההנהלה רואה תמונה כללית לפי כיתה ולפי תחום.'],blocks:[
+ {type:'two',blocks:[{type:'list',title:'אירועים אחרונים',items:[['var(--ok)','יעקב גרין · כיתה ג','עזר לחבר בלימוד · היום'],['var(--ok)','משה שוורץ · כיתה ה','הצטיין בחזרה על המשניות · אתמול'],['var(--warn)','דוד קליין · כיתה ד','איחור לתפילה · אתמול'],['var(--ok)','שמואל לוי · כיתה ב','סדר וניקיון בכיתה · לפני יומיים'],['var(--bad)','אהרן ברגר · כיתה ז','הפרעה בשיעור · לפני 3 ימים']]},
+  {type:'bars',title:'התנהגות לפי תחום (ממוצע)',items:[['תפילה',88,100,'#1f3b5c'],['לימוד',91,100,'#16a34a'],['חברה',85,100,'#c9a227'],['סדר',79,100,'#d97706'],['דרך ארץ',93,100,'#0ea5e9']]}]}]},
+notes:{title:'הערות ומקרים',sub:'כל מה שקרה, במקום אחד',intro:['תיעוד שיחות עם הורים, מקרים מיוחדים ומעקב.','רק מי שמורשה רואה הערות פרטיות.'],blocks:[
+ {type:'list',title:'הערות אחרונות',items:[['#1f3b5c','שיחה עם הורי יוסף פרידמן','סוכם על חיזוק בקריאה פעמיים בשבוע · מנהל'],['#c9a227','מעקב: בנימין הופמן','שיפור ניכר בנוכחות החודש · מזכירות'],['#dc2626','מקרה בהפסקה · כיתה ו','טופל מול ההורים · מנהל'],['#16a34a','ישראל רוזנברג','מועמד להצטיינות בסוף הזמן · מלמד']]}]},
+cal:{title:'לוח שנה',sub:'טבת תשפ״ז · לוח עברי',intro:['לוח שנה עברי עם חגים, מבחנים, אסיפות הורים וחופשות.','כל אירוע אפשר לשייך לכיתה מסוימת או לכל החיידר.'],blocks:[
+ {type:'cal',title:'חודש טבת',start:5,days:29,label:(d)=>['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ז׳','ח׳','ט׳','י׳','י״א','י״ב','י״ג','י״ד','ט״ו','ט״ז','י״ז','י״ח','י״ט','כ׳','כ״א','כ״ב','כ״ג','כ״ד','כ״ה','כ״ו','כ״ז','כ״ח','כ״ט'][d-1],events:{1:[['ראש חודש · חנוכה','t-blue']],2:[['זאת חנוכה','t-blue']],6:[['מבחן חומש · ד-ה','t-warn']],10:[['עשרה בטבת','t-gray']],14:[['אסיפת הורים','t-ok']],20:[['מבחן משניות','t-warn']],27:[['טיול כיתות ז-ח','t-ok']]}}]},
+charts:{title:'גרפים',sub:'מגמות לאורך השנה',intro:['ממוצעים לפי מקצוע, כיתה ותקופה, בלי לחשב כלום ביד.','רואים מיד איפה צריך חיזוק.'],blocks:[
+ {type:'two',blocks:[{type:'bars',title:'ממוצע לפי מקצוע',items:SUBJ.map((s,i)=>[s,mark(i+5),100,'#1f3b5c'])},{type:'bars',title:'איחורים לפי כיתה',items:CLASSES.slice(2).map((c,i)=>[c,(i*7)%13+2,15,'#dc2626'])}]}]},
+reports:{title:'דו״חות',sub:'דוחות להורים ולהנהלה, מוכנים להדפסה',intro:['דוח לכל תלמיד: ציונים, נוכחות והתנהגות, בעיצוב של החיידר.','מדפיסים כיתה שלמה בבת אחת, או שולחים להורים במייל.'],blocks:[
+ {type:'table',title:'דוחות זמינים',cols:['דוח','למי','תקופה',''],rows:[['דוח תלמיד להורים','הורים','זמן חורף','<button class="btn a" data-open="report">צפייה</button>'],['ריכוז ציונים לכיתה','מלמד / מנהל','חודש טבת','<button class="btn g" data-open="classrep">צפייה</button>'],['נוכחות ואיחורים','הנהלה','השבוע','<button class="btn g x">PDF</button>'],['תלמידים במעקב','הנהלה','הכול','<button class="btn g x">PDF</button>']]}]},
+admin:{title:'ניהול ומשתמשים',sub:'מי רואה מה',intro:['לכל משתמש הרשאות משלו: מנהל, מזכירות, מלמד.','מלמד רואה רק את הכיתה שלו.'],blocks:[
+ {type:'table',title:'משתמשים',tools:{btns:[['➕ משתמש חדש']]},cols:['שם','תפקיד','גישה','כניסה אחרונה'],rows:[['הנהלה','מנהל','הכול','היום'],['מזכירות','מזכירה','תלמידים, נוכחות, דוחות','היום'],['מלמד כיתה ג','מלמד','כיתה ג בלבד','אתמול'],['מלמד כיתה ד','מלמד','כיתה ד בלבד','היום']]},
+ {type:'form',title:'הגדרות החיידר',fields:[['שם החיידר','text','תלמוד תורה לדוגמה'],['שנת לימודים','select',['תשפ״ז','תשפ״ו']],['צבע ראשי','select',['כחול כהה','בורדו','ירוק']]],btn:'שמור'}]}},
+details:{
+ student:(r,i)=>[`👦 ${r[0]} <span class="tag t-gray">${r[1]}</span>`,cardHtml(r,i)],
+ report:()=>['📄 דוח תלמיד להורים',`<div class="report"><div class="rh"><b>תלמוד תורה לדוגמה</b><span>זמן חורף תשפ״ז</span></div><p><b>התלמיד:</b> יעקב גרין · כיתה ג</p><br><table><thead><tr><th>מקצוע</th><th>ממוצע</th><th>הערכה</th></tr></thead><tbody>${SUBJ.map((s,j)=>`<tr><td>${s}</td><td class="num">${mark(1,j)}</td><td>${grade(mark(1,j))}</td></tr>`).join('')}</tbody></table><br><div class="kv"><div><small>נוכחות</small><b>96%</b></div><div><small>איחורים</small><b>3</b></div><div><small>התנהגות</small><b>מצוין</b></div></div><br><p><b>דברי המלמד:</b> תלמיד מתמיד ושמח, מתקדם יפה מאוד בגמרא.</p></div><div style="display:flex;gap:10px"><button class="btn x">🖨️ הדפסה</button><button class="btn g x">✉️ שליחה להורים</button></div>`],
+ classrep:()=>['📄 ריכוז ציונים · כיתה ד',`<div class="tw"><table><thead><tr><th>תלמיד</th>${SUBJ.slice(0,4).map(s=>`<th>${s}</th>`).join('')}<th>ממוצע</th></tr></thead><tbody>${STUD.slice(0,8).map((r,i)=>`<tr><td>${r[0]}</td>${[0,1,2,3].map(j=>`<td class="num">${mark(i,j)}</td>`).join('')}<td><b class="num">${Math.round([0,1,2,3].reduce((a,j)=>a+mark(i,j),0)/4)}</b></td></tr>`).join('')}</tbody></table></div>`]}};
+</script>
+<script src="../demo.js"></script>
+</body></html>
