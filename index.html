@@ -397,10 +397,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 .lead{display:flex;flex-direction:column;gap:12px;background:rgba(6,19,23,.55);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,28px)}
 .lead h3{font-family:var(--display);font-size:20px;color:var(--white);margin-bottom:2px}
 .lead label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--soft)}
-.lead input,.lead select,.lead textarea{font:inherit;font-size:15px;font-weight:500;color:var(--white);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;transition:border-color .2s}
+.lead input,.lead select,.lead textarea{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:15px;font-weight:500;color:var(--white);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;transition:border-color .2s}
 .lead textarea{resize:vertical;min-height:84px}
 .lead input:focus,.lead select:focus,.lead textarea:focus{border-color:var(--acc)}
-.lead .lf2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lead .lf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.lead label{min-width:0}
 .lead .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .lead button{margin-top:4px}
 .lead button[disabled]{opacity:.6;cursor:wait}
