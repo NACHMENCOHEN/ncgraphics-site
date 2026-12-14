@@ -4,7 +4,7 @@
 <meta name="description" content="Live demo of the NC Graphics school finance system: families, fees, payment splitting, payroll, donations and reports. Example data only.">
 <meta name="robots" content="index,follow"><link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../demo.css?v=2">
 </head><body>
 <script>
 const FAM=['Green','Weiss','Schwartz','Klein','Friedman','Rosenberg','Levy','Cohen','Berger','Hoffman','Stern','Gold'];
@@ -52,5 +52,5 @@ log:{title:'Activity log',sub:'Every change, by whom and when',intro:['A full re
  {type:'list',title:'Today',items:[['var(--blue)','Office · recorded payment £600','Green family · 10:14'],['var(--warn)','Principal · changed fee','Transport £240 → £250 · 09:02'],['var(--ok)','Office · emailed 42 statements','08:45']]}]}},
 details:{fam:(r,i)=>famCard(i),statement:()=>['📄 Family statement',`<div class="report"><div class="rh"><b>Example Girls' School</b><span>Statement · Autumn term 2026</span></div><p><b>The Green family</b></p><br><table><thead><tr><th>Date</th><th>Details</th><th>Charge</th><th>Paid</th><th>Balance</th></tr></thead><tbody><tr><td>1 Sep</td><td>Tuition · autumn term (2 children)</td><td>${gbp(2400)}</td><td></td><td>${gbp(2400)}</td></tr><tr><td>1 Sep</td><td>Transport · route 2</td><td>${gbp(250)}</td><td></td><td>${gbp(2650)}</td></tr><tr><td>1 Nov</td><td>Standing order</td><td></td><td>${gbp(600)}</td><td>${gbp(2050)}</td></tr><tr><td>1 Dec</td><td>Standing order</td><td></td><td>${gbp(600)}</td><td><b>${gbp(1450)}</b></td></tr></tbody></table></div><div style="display:flex;gap:10px"><button class="btn x">🖨️ Print / PDF</button><button class="btn g x">✉️ Email to parents</button></div>`]}};
 </script>
-<script src="../demo.js"></script>
+<script src="../demo.js?v=2"></script>
 </body></html>

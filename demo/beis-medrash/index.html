@@ -4,7 +4,7 @@
 <meta name="description" content="הדגמה חיה של מערכת הכספים לבית מדרש של NC Graphics: עליות, חובות מתפללים, קופה, הוצאות, ספקים, שמחות ודוחות. נתונים לדוגמה בלבד.">
 <meta name="robots" content="index,follow"><link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../demo.css?v=2">
 </head><body>
 <script>
 const FIRST=['יעקב','משה','אברהם','יוסף','שמואל','דוד','אהרן','מנחם','חיים','יצחק','שלמה','מרדכי','ישראל','בנימין'];
@@ -60,5 +60,5 @@ set:{title:'הגדרות',sub:'קטגוריות, אחוזים ומשתמשים',
 details:{member:(r,i)=>{const k=MEM.findIndex(m=>m[0]===r[0]);return card(MEM[k],k)},
  statement:()=>['📄 דוח למתפלל',`<div class="report"><div class="rh"><b>בית המדרש לדוגמה</b><span>דוח חשבון · עד ב׳ טבת תשפ״ז</span></div><table><thead><tr><th>תאריך</th><th>פרטים</th><th>חיוב</th><th>תשלום</th><th>יתרה</th></tr></thead><tbody><tr><td>י״ח כסלו</td><td>קידושא רבה</td><td>${gbp(250)}</td><td></td><td>${gbp(1092)}</td></tr><tr><td>כ״ה כסלו</td><td>שלישי</td><td>${gbp(118)}</td><td></td><td>${gbp(1210)}</td></tr><tr><td>כ״ח כסלו</td><td>תשלום</td><td></td><td>${gbp(400)}</td><td>${gbp(810)}</td></tr><tr><td>א׳ טבת</td><td>דמי חבר</td><td>${gbp(30)}</td><td></td><td>${gbp(840)}</td></tr><tr><td>ב׳ טבת</td><td>מפטיר</td><td>${gbp(180)}</td><td></td><td><b>${gbp(1020)}</b></td></tr></tbody></table></div><div style="display:flex;gap:10px"><button class="btn x">🖨️ הדפסה / PDF</button><button class="btn g x">✉️ שליחה במייל</button><button class="btn g x">💬 וואטסאפ</button></div>`]}};
 </script>
-<script src="../demo.js"></script>
+<script src="../demo.js?v=2"></script>
 </body></html>

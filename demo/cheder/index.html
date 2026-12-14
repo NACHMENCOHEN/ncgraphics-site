@@ -4,7 +4,7 @@
 <meta name="description" content="הדגמה חיה של מערכת ניהול החיידר של NC Graphics: תלמידים, מבחנים, נוכחות, התנהגות ודוחות להורים. נתונים לדוגמה בלבד.">
 <meta name="robots" content="index,follow"><link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../demo.css?v=2">
 </head><body>
 <script>
 const FIRST=['יעקב','משה','אברהם','יוסף','שמואל','דוד','אהרן','מנחם','חיים','יצחק','נחמן','שלמה','מרדכי','ישראל','בנימין','אליעזר'];
@@ -54,5 +54,5 @@ details:{
  report:()=>['📄 דוח תלמיד להורים',`<div class="report"><div class="rh"><b>תלמוד תורה לדוגמה</b><span>זמן חורף תשפ״ז</span></div><p><b>התלמיד:</b> יעקב גרין · כיתה ג</p><br><table><thead><tr><th>מקצוע</th><th>ממוצע</th><th>הערכה</th></tr></thead><tbody>${SUBJ.map((s,j)=>`<tr><td>${s}</td><td class="num">${mark(1,j)}</td><td>${grade(mark(1,j))}</td></tr>`).join('')}</tbody></table><br><div class="kv"><div><small>נוכחות</small><b>96%</b></div><div><small>איחורים</small><b>3</b></div><div><small>התנהגות</small><b>מצוין</b></div></div><br><p><b>דברי המלמד:</b> תלמיד מתמיד ושמח, מתקדם יפה מאוד בגמרא.</p></div><div style="display:flex;gap:10px"><button class="btn x">🖨️ הדפסה</button><button class="btn g x">✉️ שליחה להורים</button></div>`],
  classrep:()=>['📄 ריכוז ציונים · כיתה ד',`<div class="tw"><table><thead><tr><th>תלמיד</th>${SUBJ.slice(0,4).map(s=>`<th>${s}</th>`).join('')}<th>ממוצע</th></tr></thead><tbody>${STUD.slice(0,8).map((r,i)=>`<tr><td>${r[0]}</td>${[0,1,2,3].map(j=>`<td class="num">${mark(i,j)}</td>`).join('')}<td><b class="num">${Math.round([0,1,2,3].reduce((a,j)=>a+mark(i,j),0)/4)}</b></td></tr>`).join('')}</tbody></table></div>`]}};
 </script>
-<script src="../demo.js"></script>
+<script src="../demo.js?v=2"></script>
 </body></html>
