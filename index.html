@@ -735,7 +735,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData
  b.disabled=true;m.textContent='Sending…';
  fetch('https://idvtjblsebcgqqljsvhr.supabase.co/functions/v1/contact-mail',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_iUzbDRUpPXhoB63c-v5prA_TaHTNIhj'},body:JSON.stringify(d)})
  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j;})})
- .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thank you! Your details were sent. We will get back to you soon.'})
+ .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thank you! Your details were sent. We will get back to you within 3 business days.'})
  .catch(function(){m.className='lmsg err';m.innerHTML='Sorry, that did not go through. Please <a href="https://wa.me/447435952083" target="_blank" rel="noopener" style="color:inherit">message us on WhatsApp</a>.'})
  .finally(function(){b.disabled=false});});})();
 </script>

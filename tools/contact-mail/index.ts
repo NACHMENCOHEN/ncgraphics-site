@@ -49,6 +49,29 @@ ${msg ? `<tr><td style="padding:6px 28px 14px"><div style="background:#061317;bo
       from: `"NC Graphics website" <${user}>`, to: user, ...(email ? { replyTo: `"${name.replace(/"/g, "")}" <${email}>` } : {}),
       subject: `New enquiry: ${name}${need ? ` · ${need}` : ""}`, text, html,
     });
+    if (email) {
+      // confirmation to the visitor
+      const first = esc(name.split(" ")[0]);
+      const chtml = `<!doctype html><html><body style="margin:0;background:#061317;font-family:Arial,Helvetica,sans-serif;color:#e6f2f2">
+<table width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center">
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#0e242b;border:1px solid #1d4a52;border-radius:16px">
+<tr><td style="padding:30px 30px 8px"><div style="color:#2BB3B8;font-size:12px;letter-spacing:3px">NC GRAPHICS</div>
+<h1 style="margin:12px 0 0;font-size:24px;color:#fff">Thank you, ${first}!</h1></td></tr>
+<tr><td style="padding:10px 30px 6px;font-size:15.5px;line-height:1.7;color:#d6e8e8">We've received your message${need ? ` about <b style="color:#fff">${esc(need.toLowerCase())}</b>` : ""}.<br>
+We'll get back to you <b style="color:#fff">within 3 business days</b> with a clear plan and a fixed quote.</td></tr>
+<tr><td style="padding:10px 30px 6px;font-size:15px;line-height:1.7;color:#d6e8e8" dir="rtl" align="right">תודה! קיבלנו את הפנייה שלך, ונחזור אליך <b style="color:#fff">תוך 3 ימי עסקים</b>.</td></tr>
+<tr><td style="padding:16px 30px 6px;font-size:14px;color:#86a7a8">Need us sooner? WhatsApp <a href="https://wa.me/447435952083" style="color:#2BB3B8">+44 7435 952083</a></td></tr>
+<tr><td style="padding:16px 30px 30px"><a href="https://ncgraphics.site" style="display:inline-block;padding:12px 20px;background:#EE4A3F;color:#fff;border-radius:10px;font-weight:bold;text-decoration:none">ncgraphics.site</a></td></tr>
+</table><p style="color:#5f7f80;font-size:12px;margin-top:14px">NC Graphics · Websites, systems &amp; design · London</p></td></tr></table></body></html>`;
+      try {
+        await tx.sendMail({
+          from: `"NC Graphics" <${user}>`, to: email, replyTo: user,
+          subject: "We've received your message – NC Graphics",
+          text: `Thank you, ${name.split(" ")[0]}!\n\nWe've received your message${need ? ` about ${need.toLowerCase()}` : ""}. We'll get back to you within 3 business days with a clear plan and a fixed quote.\n\nתודה! קיבלנו את הפנייה שלך, ונחזור אליך תוך 3 ימי עסקים.\n\nNeed us sooner? WhatsApp +44 7435 952083\n\nNC Graphics · ncgraphics.site`,
+          html: chtml,
+        });
+      } catch (e) { console.error("confirm", e); }
+    }
   } catch (e) { console.error(e); return json({ error: "send" }, 502); }
   return json({ ok: true });
 });
