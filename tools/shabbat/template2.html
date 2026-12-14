@@ -90,7 +90,7 @@ document.getElementById('date').innerHTML='שבת קודש פרשת '+D.parsha+'
   let h='<div class="hd"><div></div>'+P.map(c=>`<div class="city">${c.city}</div>`).join('')+'</div>';
   D.zrows.forEach((lb,ri)=>{h+=`<div class="zr"><div class="lb">${lb}</div>`+P.map(c=>`<div class="v${ri==0||ri>=6?' hi':''}">${c.vals[ri]}</div>`).join('')+'</div>';});
   el.innerHTML=h;});
-const msg='<span><b>שבת שלום ומבורך</b> מצוות NC Graphics</span><span>◆</span><span>בניית אתרים ומערכות ניהול לחדרים, בתי כנסת ובתי ספר</span><span>◆</span><span>ncgraphics.site · <span dir="ltr">+44 7586 259995</span></span><span>◆</span>';
+const msg='<span><b>שבת שלום ומבורך</b> מצוות NC Graphics</span><span>◆</span><span>בניית אתרים ומערכות ניהול לחדרים, בתי כנסת ובתי ספר</span><span>◆</span><span>ncgraphics.site · <span dir="ltr">+44 7435 952083</span></span><span>◆</span>';
 const tt=document.getElementById('tt');tt.innerHTML=(msg).repeat(3);
 let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const SP=[];
 for(let i=0;i<260;i++){const s=document.createElement('div');s.className='sp';const o={el:s,x:rnd()*1080,y:rnd()*1320,sz:5+rnd()*rnd()*34,p:rnd()*7,v:6+rnd()*22};s.style.width=s.style.height=o.sz+'px';document.getElementById('spark').appendChild(s);SP.push(o);}

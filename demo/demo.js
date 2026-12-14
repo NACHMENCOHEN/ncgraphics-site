@@ -10,15 +10,15 @@
   document.documentElement.lang = D.lang; document.documentElement.dir = he ? 'rtl' : 'ltr';
   document.title = D.title + ' · ' + L.demo + ' · NC Graphics';
 
-  const mail = 'mailto:ncgraphics2023@gmail.com?subject=' + encodeURIComponent(he ? `אני רוצה ${D.title}` : `I want a ${D.title.toLowerCase()}`) + '&body=' + encodeURIComponent(he
-    ? `שלום נחמן,\n\nראיתי את ההדגמה של ${D.title} באתר, ואני מעוניין במערכת כזו.\n\nשם המוסד:\nטלפון:\nמה חשוב לי במערכת:\n\nתודה`
-    : `Hi Nachman,\n\nI saw the demo of the ${D.title.toLowerCase()} on your website and I'm interested in a system like this.\n\nOrganisation name:\nPhone:\nWhat matters most to us:\n\nThanks`);
+  const wa = 'https://wa.me/447435952083?text=' + encodeURIComponent(he
+    ? `שלום נחמן, ראיתי באתר את ההדגמה של *${D.title}* ואני רוצה מערכת כזו.\n\nשם המוסד:\nעיר:\nמה חשוב לי במערכת:`
+    : `Hi Nachman, I saw the demo of the *${D.title}* on your website and I'd like a system like this.\n\nOrganisation name:\nCity:\nWhat matters most to us:`);
   const nav = D.nav.map((n) => n.sec ? `<div class="sec">${n.sec}</div>` : `<button data-go="${n.id}"><i>${n.icon || '•'}</i>${n.label}</button>`).join('');
   document.body.innerHTML = `<div class="app">
    <aside class="nav" id="nav"><div class="brand"><span class="logo">${D.mark || 'NC'}</span><span><b>${D.inst}</b><small>${D.title}</small></span></div>${nav}
     <div class="foot">NC Graphics · ${L.demo}</div></aside>
    <div class="main">
-    <div class="demo-bar"><b>${L.demo}</b><span>${L.bar}</span><span class="sp"></span><a class="o" href="${D.back || '/'}">${L.back}</a><a href="${mail}">${L.want}</a></div>
+    <div class="demo-bar"><b>${L.demo}</b><span>${L.bar}</span><span class="sp"></span><a class="o" href="${D.back || '/'}">${L.back}</a><a href="${wa}" target="_blank" rel="noopener">${L.want}</a></div>
     <div class="top"><button class="menu" id="menuBtn">${L.menu}</button><div><h1 id="pt"></h1><div class="sub" id="ps"></div></div></div>
     <div class="content" id="ct"></div>
    </div></div>
