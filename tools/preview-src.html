@@ -85,6 +85,25 @@ section{padding:clamp(80px,10vw,140px) 0}
 .co li{font-size:12.5px;line-height:1.35;color:var(--ink2)}
 .co li b{color:var(--ink);margin-right:5px}
 @media (max-width:900px){.mapw{display:flex;flex-direction:column;gap:10px}.mapw .co{position:static;width:auto!important}.wmap .ld{display:none}}
+
+/* globe */
+.globe-sec{overflow:hidden;background:radial-gradient(900px 600px at 50% 60%,rgba(43,179,184,.16),transparent 70%),var(--ink)}
+.globe-wrap{position:relative;height:clamp(420px,62vw,720px);margin:0 auto;cursor:grab}
+.globe-wrap:active{cursor:grabbing}
+#globe{position:absolute;inset:0}
+.glab{pointer-events:none;transform:translate(-50%,-100%);margin-top:-12px;background:rgba(13,31,36,.88);border:1px solid rgba(243,241,236,.25);border-radius:12px;padding:8px 12px;color:var(--paper);font-family:var(--sans);white-space:nowrap;backdrop-filter:blur(4px)}
+.glab .t{display:flex;align-items:baseline;gap:8px}
+.glab b{font-family:var(--serif);font-weight:400;font-size:20px}
+.glab i{font-style:normal;font-weight:800;font-size:12px;background:var(--coral);color:#fff;border-radius:999px;padding:1px 8px}
+.glab.hq i{background:var(--teal2);color:var(--ink)}
+.glab small{display:none}
+.glab.mtl{transform:translate(-100%,-100%);margin:-8px 0 0 -8px}.glab.ny{transform:translate(-100%,0);margin:10px 0 0 -10px}.glab.il{transform:translate(0,-50%);margin:0 0 0 14px}
+.gsum small{display:block;font-size:12.5px;color:rgba(243,241,236,.5);margin-top:4px}
+.gsum{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(243,241,236,.15);margin-top:20px}
+.gsum div{padding:22px 0 0}
+.gsum b{display:block;font-family:var(--serif);font-weight:400;font-size:48px;line-height:1}
+.gsum span{font-size:14px;color:rgba(243,241,236,.65);font-weight:600}
+@media (max-width:700px){.glab small{display:none}.gsum{grid-template-columns:1fr 1fr}}
 /* services list */
 .svc{border-top:1px solid var(--ink)}
 .svc a.r{display:grid;grid-template-columns:90px 1.1fr 1.4fr 56px;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);transition:padding .25s}
@@ -225,9 +244,11 @@ __LD__
 </div></div>
 </section>
 
-<section id="map"><div class="w">
- <div class="head rv"><div><div class="label">Where it's used</div><h2 style="margin-top:16px">London, New York,<br>Montreal <em>and Israel.</em></h2></div><p>Every one of these institutions was set up from London, and that's where the support comes from too.</p></div>
- <div class="mapw rv">__MAP__</div>
+<section id="map" class="dark globe-sec"><div class="w">
+ <div class="head rv"><div><div class="label">Where it's used</div><h2 style="margin-top:16px">London, New York,<br>Montreal <em>and Israel.</em></h2></div><p>Every one of these institutions was set up from London, and that's where the support comes from too. Drag the globe to turn it.</p></div>
+ <div class="globe-wrap rv"><div id="globe" aria-label="Globe showing where NC Graphics systems are used: London 11, New York 8, Montreal 1, Israel 14"></div>
+  <noscript><p>London 11 · New York 8 · Montreal 1 · Israel 14</p></noscript></div>
+ <div class="gsum rv"><div><b>11</b><span>London</span><small>7 chadarim · 2 schools · 2 batei medrash</small></div><div><b>8</b><span>New York</span><small>Williamsburg 6 · Borough Park 2</small></div><div><b>1</b><span>Montreal</span><small>1 cheder</small></div><div><b>14</b><span>Israel</span><small>Bnei Brak 6 · Jerusalem 5 · Ashdod 3</small></div></div>
 </div></section>
 
 <section id="services" style="padding-top:0"><div class="w">
@@ -329,5 +350,35 @@ f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData
  .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thanks, got it. I\'ll get back to you within 3 business days.'})
  .catch(function(){m.className='lmsg err';m.innerHTML='Sorry, that did not go through. Please <a href="https://wa.me/447435952083" target="_blank" rel="noopener" style="text-decoration:underline">message us on WhatsApp</a>.'})
  .finally(function(){b.disabled=false})});})();
+</script>
+<script>
+(function(){
+ var el=document.getElementById('globe'); if(!el) return;
+ var started=false;
+ function start(){ if(started) return; started=true;
+  var sc=document.createElement('script'); sc.src='vendor/globe.gl.min.js'; sc.onload=init; document.head.appendChild(sc); }
+ new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ start(); o.disconnect(); } },{rootMargin:'400px'}).observe(el);
+ function init(){
+  var cities=[
+   {n:'London',c:'11',lat:51.5074,lng:-0.1278,hq:1,sub:'7 chadarim · 2 schools · 2 batei medrash'},
+   {n:'New York',k:'ny',c:'8',lat:40.7081,lng:-73.9571,sub:'Williamsburg 6 · Borough Park 2'},
+   {n:'Montreal',k:'mtl',c:'1',lat:45.5019,lng:-73.5674,sub:'1 cheder'},
+   {n:'Israel',k:'il',c:'14',lat:31.7683,lng:35.2137,sub:'Bnei Brak 6 · Jerusalem 5 · Ashdod 3'}];
+  var pts=[[51.5074,-0.1278,1],[40.7081,-73.9571],[40.6340,-73.9900],[45.5019,-73.5674],[32.0809,34.8338],[31.7683,35.2137],[31.8014,34.6435]].map(function(p){return{lat:p[0],lng:p[1],hq:!!p[2]}});
+  var arcs=cities.slice(1).map(function(c){return{startLat:51.5074,startLng:-0.1278,endLat:c.lat,endLng:c.lng}});
+  var g=Globe({animateIn:true})(el)
+   .backgroundColor('rgba(0,0,0,0)')
+   .globeImageUrl('img/earth.jpg')
+   .showAtmosphere(true).atmosphereColor('#2BB3B8').atmosphereAltitude(0.17)
+   .pointsData(pts).pointAltitude(0.012).pointRadius(function(d){return d.hq?0.8:0.6}).pointColor(function(d){return d.hq?'#2BB3B8':'#EE4A3F'})
+   .ringsData(pts).ringColor(function(d){var c=d.hq?'43,179,184':'238,74,63';return function(t){return 'rgba('+c+','+(1-t)+')'}}).ringMaxRadius(3.2).ringPropagationSpeed(1.6).ringRepeatPeriod(1400)
+   .arcsData(arcs).arcColor(function(){return['rgba(43,179,184,.9)','rgba(238,74,63,.9)']}).arcStroke(0.9).arcDashLength(0.35).arcDashGap(0.18).arcDashAnimateTime(2600).arcAltitudeAutoScale(0.35)
+   .htmlElementsData(cities).htmlAltitude(0.02).htmlElementVisibilityModifier(function(el,v){el.style.opacity=v?1:0;el.style.transition='opacity .4s'}).htmlElement(function(d){var e=document.createElement('div');e.className='glab'+(d.hq?' hq':'')+(d.k?' '+d.k:'');e.innerHTML='<div class="t"><b>'+d.n+'</b><i>'+d.c+'</i></div><small>'+d.sub+'</small>';return e});
+  var ctl=g.controls(); ctl.autoRotate=true; ctl.autoRotateSpeed=0.55; ctl.enableZoom=false;
+  g.pointOfView({lat:40,lng:-30,altitude:2.15},0);
+  function size(){g.width(el.clientWidth).height(el.clientHeight)} size(); addEventListener('resize',size);
+  el.addEventListener('pointerdown',function(){ctl.autoRotate=false}); el.addEventListener('pointerup',function(){setTimeout(function(){ctl.autoRotate=true},2500)});
+ }
+})();
 </script>
 </body></html>
