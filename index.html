@@ -34,710 +34,430 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png?v=4">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=4">
-<meta name="theme-color" content="#061317">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  /* Layout idea: a dark control room. Real product screens float on a faint grid; one electric-cyan accent, a touch of gold only on the brand seal. */
-  --bg:#061317;
-  --bg2:#0a1c22;
-  --card:#0e242b;
-  --card2:#123039;
-  --line:rgba(140,210,212,.14);
-  --text:#c6dcdc;
-  --soft:#86a7a8;
-  --white:#f4fbfb;
-  --acc:#2BB3B8;
-  --acc2:#14808A;
-  --gold:#d9b866;
-  --ok:#3fd69a;
-  --display:"Sora","Segoe UI",Arial,sans-serif;
-  --body:"Manrope","Segoe UI",Arial,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg);overflow-x:clip}
-body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit}
-img{max-width:100%;display:block}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1720px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-h1,h2,h3{font-family:var(--display);color:var(--white);letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,58px);font-weight:700}
-h3{font-size:22px;font-weight:600}
-.acc{color:var(--acc)}
-.grad{background:linear-gradient(90deg,#3cc9c9,#2BB3B8 55%,#1e9aa3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);padding:7px 14px;border:1px solid rgba(43,179,184,.35);border-radius:999px;background:rgba(43,179,184,.06)}
-.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
-.lede{color:var(--text);font-size:clamp(17px,1.4vw,19px);max-width:58ch}
-section{padding:clamp(84px,10vw,130px) 0;position:relative}
-.head{display:flex;flex-direction:column;gap:18px;max-width:760px;margin-bottom:clamp(40px,5vw,60px)}
-.head.c{margin-left:auto;margin-right:auto;text-align:center;align-items:center}
-.head.c .eyebrow{align-self:center}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font-family:var(--body);font-size:15.5px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s;cursor:pointer;border:0}
-.btn:hover{transform:translateY(-2px)}
-.btn-p{background:linear-gradient(135deg,#EE4A3F,#d8362c);color:#fff;box-shadow:0 10px 30px -10px rgba(238,74,63,.7)}
-.btn-p:hover{box-shadow:0 16px 40px -10px rgba(43,179,184,.9)}
-.btn-g{background:rgba(255,255,255,.04);color:var(--white);border:1px solid var(--line)}
-.btn-g:hover{border-color:rgba(43,179,184,.5);background:rgba(43,179,184,.08)}
-.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
-
-/* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(6,19,23,.96);;border-bottom:1px solid var(--line)}
-nav .in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
-.logo img{height:56px;width:auto}
-footer .logo img{height:40px}
-@media (max-width:560px){.logo img{height:46px}}
-.logo b{display:block;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.06em;line-height:1}
-.logo small{display:block;font-size:10.5px;letter-spacing:.24em;color:var(--soft);margin-top:4px;font-weight:600}
-.links{display:flex;align-items:center;gap:30px;list-style:none}
-.links a{text-decoration:none;font-size:15px;font-weight:600;color:var(--text);transition:color .2s}
-.links a:hover{color:var(--white)}
-.links .btn{min-height:42px;padding:0 18px;font-size:14.5px}
-.burger{display:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:transparent;position:relative;cursor:pointer}
-.burger i{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--white);transition:transform .3s,top .3s,opacity .2s}
-.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:28px}
-.open .burger i:nth-child(1){top:22px;transform:rotate(45deg)}.open .burger i:nth-child(2){opacity:0}.open .burger i:nth-child(3){top:22px;transform:rotate(-45deg)}
-.mmenu{display:none}
-@media (max-width:980px){
-  .links{display:none}.burger{display:block}
-  .mmenu{display:flex;flex-direction:column;gap:6px;position:fixed;inset:74px 0 0 0;z-index:45;background:var(--bg);padding:24px 24px 40px;transform:translateY(-110%);transition:transform .4s cubic-bezier(.7,0,.2,1);visibility:hidden}
-  .open .mmenu{transform:none;visibility:visible}
-  .mmenu a{font-family:var(--display);font-size:26px;font-weight:600;color:var(--white);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
-  .mmenu .btn{margin-top:22px;font-family:var(--body);font-size:16px;border-bottom:0}
-  .open{overflow:hidden}
-}
-
-/* background grid + glows */
-.bgfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.bgfx::before{content:"";position:absolute;inset:-2px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(ellipse 70% 60% at 60% 40%,#000 20%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 60% 40%,#000 20%,transparent 75%);opacity:.55}
-.glow{position:absolute;border-radius:50%;opacity:.55}
-.g1{width:900px;height:900px;background:radial-gradient(circle,rgba(20,128,138,.55),rgba(20,128,138,0) 65%);top:-380px;right:-320px}
-.g2{width:700px;height:700px;background:radial-gradient(circle,rgba(238,74,63,.35),rgba(238,74,63,0) 65%);top:10%;left:-420px}
-@keyframes drift{to{transform:translate(-60px,40px)}}
-
-/* hero */
-.hero{padding:clamp(56px,7vw,96px) 0 clamp(70px,8vw,110px);overflow:hidden}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(30px,5vw,70px);align-items:center}
-.hero h1{font-size:clamp(42px,5.6vw,74px);font-weight:800;margin:22px 0 20px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
-.trust div{display:flex;flex-direction:column}
-.trust b{font-family:var(--display);font-size:30px;color:var(--white);line-height:1.1}
-.trust div>span{font-size:13.5px;color:var(--soft);font-weight:600}
-.stage{position:relative;aspect-ratio:1.12;perspective:1100px}
-.scr{position:absolute;border-radius:14px;overflow:hidden;background:#0b2228;border:1px solid rgba(140,210,212,.22);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.scr .bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:#0f2a31;border-bottom:1px solid var(--line);font-size:11px;color:var(--soft)}
-.scr .bar i{width:8px;height:8px;border-radius:50%;background:#1d4a52}
-.scr .bar em{font-style:normal;margin-left:8px}
-.scr img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.s1{width:82%;right:0;top:4%;transform:rotateY(-20deg) rotateX(6deg);z-index:2}
-.s2{width:62%;left:0;bottom:2%;transform:rotateY(-14deg) rotateX(5deg) translateZ(90px);z-index:3}
-.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:12px;background:#121c3a;;border:1px solid rgba(140,210,212,.25);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);font-size:13.5px;font-weight:700;color:var(--white);white-space:nowrap;animation:bob 6s ease-in-out infinite}
-.chip .d{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(43,179,184,.14);color:var(--acc)}
-.chip small{display:block;font-size:11px;color:var(--soft);font-weight:600}
-.c1{top:-2%;left:6%}
-.c2{top:44%;right:-3%;animation-delay:-2s}
-.c2 .d{background:rgba(63,214,154,.15);color:var(--ok)}
-.c3{bottom:-3%;right:14%;animation-delay:-4s}
-@keyframes bob{50%{transform:translateY(-10px)}}
-@media (max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:620px;margin:20px auto 0;width:100%}}
-@media (max-width:560px){.chip{font-size:11.5px;padding:8px 11px}.chip .d{width:22px;height:22px}.c2{right:0}}
-
-/* trusted strip */
-.trusted{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
-.trusted p{text-align:center;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
-.tq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.tq .tr{display:flex;gap:56px;width:max-content;animation:mq 36s linear infinite;align-items:center}
-.tq span{font-family:var(--display);font-weight:600;font-size:20px;color:#9aa7c7;white-space:nowrap;opacity:.85}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.num{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:28px 26px;position:relative;overflow:hidden}
-.num::after{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc),transparent)}
-.num b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(44px,5vw,64px);color:var(--white);line-height:1}
-.num>span{font-size:15px;color:var(--soft);font-weight:600}
-@media (max-width:860px){.nums{grid-template-columns:1fr 1fr}}
-
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(43,179,184,.12),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{transform:translateY(-6px);border-color:rgba(43,179,184,.45);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.card:hover::before{opacity:1}
-.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(43,179,184,.1);border:1px solid rgba(43,179,184,.25);color:var(--acc)}
-.ic svg{width:26px;height:26px}
-.card p{font-size:16px}
-.card ul{list-style:none;display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto;font-size:15px;color:var(--white)}
-.card li::before{content:"✓";color:var(--acc);font-weight:800;margin-right:10px}
-@media (max-width:960px){.cards{grid-template-columns:minmax(0,1fr)}}
-
-/* systems (private) */
-.sys{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,64px);align-items:center;padding:clamp(34px,4vw,50px) 0;border-top:1px solid var(--line)}
-.sys:first-of-type{border-top:0}
-.sys:nth-child(even) .shot{order:2}
-.shot{position:relative}
-.shot .scr{position:relative;transform:none}
-.shot .chip{animation-duration:7s}
-.shot .k1{top:-16px;left:-14px}.shot .k2{bottom:-16px;right:-12px;animation-delay:-3s}
-.sys .tag{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.sys h3{font-size:clamp(28px,3.2vw,40px);font-weight:700;margin:10px 0 14px}
-.sys p{font-size:16.5px}
-.big{display:flex;align-items:baseline;gap:12px;margin:22px 0 18px}
-.big b{font-family:var(--display);font-weight:800;font-size:56px;line-height:1;color:var(--white)}
-.big>span{font-size:15px;color:var(--soft);font-weight:600;max-width:20ch;line-height:1.4}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text)}
-.priv{margin-left:auto;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);display:flex;align-items:center;gap:6px;font-weight:700}
-.priv::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
-@media (max-width:900px){.sys{grid-template-columns:minmax(0,1fr)}.sys:nth-child(even) .shot{order:0}}
-
-/* websites grid */
-.webs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.web{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s}
-.web:hover{transform:translateY(-6px);border-color:rgba(43,179,184,.45)}
-.web .im{overflow:hidden;aspect-ratio:16/10}
-.web img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.web:hover img{transform:scale(1.05)}
-.web .t{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.web b{font-family:var(--display);color:var(--white);font-size:18px}
-.web small{display:block;color:var(--soft);font-size:13.5px}
-.web .go{color:var(--acc);font-weight:800;transition:transform .2s}.web:hover .go{transform:translate(3px,-3px)}
-@media (max-width:960px){.webs{grid-template-columns:minmax(0,1fr)}}
-
-/* logos we designed */
-.lrow{overflow:hidden;padding:10px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.lt{display:flex;gap:18px;width:max-content;animation:mq 46s linear infinite}
-.lt.r{animation-direction:reverse;animation-duration:52s}
-.lrow:hover .lt{animation-play-state:paused}
-.lg{flex:none;width:220px;height:180px;border-radius:16px;background:#f4f6fb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;transition:transform .3s}
-.lg:hover{transform:translateY(-6px) scale(1.02)}
-.lg img{max-width:78%;max-height:70%;object-fit:contain}
-.lg figcaption{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#4b5676}
-
-/* security */
-.secg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:flex;gap:16px;transition:border-color .3s,transform .3s}
-.sec:hover{border-color:rgba(63,214,154,.5);transform:translateY(-4px)}
-.sec .ic{flex:none;width:44px;height:44px;background:rgba(63,214,154,.1);border-color:rgba(63,214,154,.3);color:var(--ok)}
-.sec .ic svg{width:22px;height:22px}
-.sec h3{font-size:18px;margin-bottom:6px}
-.sec p{font-size:15px}
-@media (max-width:960px){.secg{grid-template-columns:minmax(0,1fr)}}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;position:relative;overflow:hidden}
-.step .n{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(43,179,184,.5);display:block;margin-bottom:14px}
-.step h3{margin-bottom:8px}.step p{font-size:16px}
-@media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
-
-/* pricing */
-.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.pack{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;gap:16px}
-.pack.lead{background:linear-gradient(180deg,#10284a,var(--card));border-color:rgba(43,179,184,.6);box-shadow:0 30px 70px -30px rgba(43,179,184,.45);position:relative}
-.pack.lead::before{content:"Popular for organisations";position:absolute;top:-13px;left:30px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:#04121c;padding:5px 12px;border-radius:999px}
-.pack .from{font-size:13px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
-.price{font-family:var(--display);font-weight:800;font-size:50px;color:var(--white);line-height:1}
-.pack ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15.5px;padding-top:18px;border-top:1px solid var(--line)}
-.pack li::before{content:"✓";color:var(--acc);font-weight:800;margin-right:10px}
-.pack .btn{margin-top:auto}
-.note{margin-top:22px;color:var(--soft);font-size:15px;text-align:center}
-@media (max-width:960px){.packs{grid-template-columns:minmax(0,1fr)}.pack.lead::before{display:none}}
-
-/* contact */
-.contact{padding-bottom:clamp(70px,8vw,110px)}
-.cbox{position:relative;overflow:hidden;border-radius:28px;border:1px solid rgba(43,179,184,.35);background:radial-gradient(600px circle at 20% 0%,rgba(43,179,184,.22),transparent 60%),radial-gradient(500px circle at 100% 100%,rgba(238,74,63,.25),transparent 60%),var(--card);padding:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-.cbox h2{font-size:clamp(32px,4.2vw,52px)}
-.cbox .cta{display:flex;flex-direction:column;gap:12px}
-.cbox .cta .btn{width:100%}
-.cdet{margin-top:20px;display:flex;flex-direction:column;gap:4px;color:var(--text);font-size:16px}
-.cdet a{text-decoration:none}.cdet a:hover{color:var(--acc)}
-@media (max-width:860px){.cbox{grid-template-columns:minmax(0,1fr)}}
-footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-
-/* reveal */
-.js .rv{opacity:0;transform:perspective(1100px) translateY(18px) rotateX(6deg);transform-origin:50% 100%;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
-@media (max-width:560px){body{font-size:16.5px}.trust{gap:20px}.trust b{font-size:26px}.big b{font-size:46px}}
-
-.tst{display:grid;grid-template-columns:minmax(0,1fr);max-width:900px}
-.quote{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(43,179,184,.3);border-radius:24px;padding:clamp(30px,4vw,48px);overflow:hidden}
-.quote::before{content:"\201C";position:absolute;top:-24px;left:24px;font-family:var(--display);font-size:180px;line-height:1;color:rgba(43,179,184,.14)}
-.quote .he{direction:rtl;text-align:right;font-size:clamp(20px,2.2vw,26px);color:var(--white);font-weight:600;line-height:1.6;position:relative}
-.quote .en{margin-top:16px;color:var(--text);font-size:16.5px;font-style:italic;position:relative}
-.quote .by{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-.quote .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(43,179,184,.12);border:1px solid rgba(43,179,184,.35);color:var(--acc);font-family:var(--display);font-weight:700}
-.quote .by b{display:block;color:var(--white);font-size:15.5px}.quote .by small{color:var(--soft);font-size:13.5px;font-weight:600}
-.stars{margin-left:auto;color:#f5c451;letter-spacing:2px;font-size:16px}
-
-.tst.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:none}
-.tst.two .quote{display:flex;flex-direction:column}.tst.two .quote .by{margin-top:auto}
-.quote .main{font-size:clamp(18px,1.6vw,21px);color:var(--white);font-weight:600;line-height:1.6;position:relative}
-.quote blockquote{margin-bottom:26px}
-.tst.two .quote .he{font-size:clamp(18px,1.7vw,22px)}
-@media (max-width:900px){.tst.two{grid-template-columns:minmax(0,1fr)}}
-
-@media (min-width:1101px){.tst.three{grid-template-columns:repeat(3,minmax(0,1fr))}.tst.three .quote .main,.tst.three .quote .he{font-size:18px}.tst.three .quote{padding:36px 32px}}
-@media (min-width:901px) and (max-width:1100px){.tst.three>:last-child{grid-column:1/-1}}
-
-@media (min-width:901px){.tst.two.odd>:last-child{grid-column:1/-1}}
-
-.deck{max-width:860px;margin:0 auto;position:relative}
-.dk-stage{position:relative;touch-action:pan-y;user-select:none}
-.dk-stage .quote{position:absolute;left:0;top:0;width:100%;opacity:0;pointer-events:none;transform:translateY(60px) scale(.86);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease;z-index:0}
-.dk-stage .quote.p0{opacity:1;pointer-events:auto;transform:none;z-index:3;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
-.dk-stage .quote.p1{opacity:.7;transform:translateY(30px) scale(.94);z-index:2}
-.dk-stage .quote.p2{opacity:.4;transform:translateY(58px) scale(.88);z-index:1}
-.dk-stage .quote.out-l{opacity:0;transform:translateX(-120px) rotate(-3deg);z-index:4}
-.dk-stage .quote.out-r{opacity:0;transform:translateX(120px) rotate(3deg);z-index:4}
-.dk-stage .quote .main,.dk-stage .quote .he{font-size:clamp(18px,1.9vw,22px)}
-.dk-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:26px}
-.dk-btn{width:56px;height:56px;border-radius:50%;border:1px solid rgba(43,179,184,.45);background:rgba(43,179,184,.08);color:var(--white);font-size:22px;cursor:pointer;transition:background-color .2s,transform .2s,border-color .2s}
-.dk-btn:hover{background:var(--acc);color:#04121c;transform:scale(1.06)}
-.dk-dots{display:flex;gap:8px}
-.dk-dots button{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:rgba(140,210,212,.3);cursor:pointer;transition:width .3s,background-color .3s}
-.dk-dots button[aria-current="true"]{width:28px;background:var(--acc)}
-@media (min-width:1000px){.dk-btn{position:absolute;top:calc(var(--dkh,300px)/2 - 28px)}#dkPrev{left:-96px}#dkNext{right:-96px}}
-.dk-stage .quote{display:flex;flex-direction:column}.dk-stage .quote .by{margin-top:auto}
-.dk-stage .quote.p1>*,.dk-stage .quote.p2>*{opacity:0}
-
-/* 3D layer */
-#wave{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease}
-#wave.on{opacity:1}
-.hero .bgfx::before{opacity:.25}
-.t3d{transform-style:preserve-3d}
-.t3d .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(500px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.10),transparent 45%);opacity:0;transition:opacity .3s;z-index:5}
-.t3d:hover .glare{opacity:1}
-.t3d.tilting{transition:transform .08s linear,border-color .3s,box-shadow .3s!important}
-.t3d .ic,.t3d h3,.t3d .price,.t3d .n,.num.t3d b{transform:translateZ(30px)}
-.stage .scr{transition:transform .25s ease-out}
-.s1{animation:float1 9s ease-in-out infinite}.s2{animation:float2 11s ease-in-out infinite}
-@keyframes float1{50%{translate:0 -12px}}@keyframes float2{50%{translate:0 10px}}
-.dk-stage{perspective:1400px}
-.dk-stage .quote.p1{transform:translateY(30px) translateZ(-60px) rotateX(6deg) scale(.96)!important}
-.dk-stage .quote.p2{transform:translateY(58px) translateZ(-120px) rotateX(10deg) scale(.92)!important}
-.dk-stage .quote.out-l{transform:translateX(-160px) rotateY(28deg) rotate(-3deg)!important}
-.dk-stage .quote.out-r{transform:translateX(160px) rotateY(-28deg) rotate(3deg)!important}
-
-/* scroll story */
-.story{position:relative;height:250vh;background:linear-gradient(180deg,var(--bg),#060a17 50%,var(--bg))}
-.story .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.story .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(43,179,184,.16),transparent 70%);pointer-events:none}
-.st-caps{position:absolute;top:clamp(84px,13vh,140px);left:0;right:0;text-align:center;padding:0 20px;z-index:5;height:150px}
-.st-cap{position:absolute;left:0;right:0;opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease}
-.st-cap.on{opacity:1;transform:none}
-.st-cap small{display:block;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
-.st-cap b{display:block;font-family:var(--display);font-weight:800;color:var(--white);font-size:clamp(30px,4.4vw,60px);line-height:1.05;letter-spacing:-.02em}
-.st-cap b span{background:linear-gradient(90deg,#3cc9c9,#2BB3B8 55%,#1e9aa3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.st-scene{position:relative;width:min(1100px,74vw);aspect-ratio:16/10;margin-top:clamp(120px,16vh,170px);perspective:1400px;transform-style:preserve-3d}
-.st-scr{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#0b2228;border:1px solid rgba(140,210,212,.28);box-shadow:0 40px 70px -30px rgba(0,0,0,.9);transform-origin:50% 60%;backface-visibility:hidden;will-change:transform,opacity;contain:paint}
-.st-scr .bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#0f2a31;border-bottom:1px solid var(--line);font-size:12px;color:var(--soft)}
-.st-scr .bar i{width:8px;height:8px;border-radius:50%;background:#1d4a52}.st-scr .bar em{font-style:normal;margin-left:8px}
-.st-scr img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.st-prog{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:160px;height:3px;border-radius:3px;background:rgba(140,210,212,.2);overflow:hidden}
-.st-prog i{display:block;height:100%;width:0;background:var(--acc)}
-@media (max-width:700px){.story{height:220vh}.st-scene{width:88vw;margin-top:150px}.st-caps{top:90px}}
-@media (prefers-reduced-motion:reduce){.story{height:auto}.story .pin{position:relative;height:auto;padding:80px 0}}
-
-@media (min-width:1600px){.hero h1{font-size:clamp(74px,5vw,96px)}.lede{font-size:20px;max-width:62ch}h2{font-size:clamp(58px,3.6vw,70px)}.cards,.secg,.steps,.packs,.webs{gap:26px}.card,.pack{padding:40px 36px}}
-
-/* where our systems run (map) */
-.mapw{position:relative;margin-top:34px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(70% 80% at 50% 40%,rgba(43,179,184,.10),transparent 70%),var(--card);padding:clamp(14px,3vw,34px)}
-.wmap{width:100%;height:auto;display:block}
-.wmap .land{fill:none;stroke:rgba(140,210,212,.22);stroke-width:4.6;stroke-linecap:round}
-.wmap .arc{fill:none;stroke:#EE4A3F;stroke-width:1.6;stroke-dasharray:5 6;opacity:.85;animation:arcd 1.6s linear infinite}
-.wmap .a2{animation-delay:-.8s}
-@keyframes arcd{to{stroke-dashoffset:-22}}
-.wmap .pc{fill:#EE4A3F;stroke:#061317;stroke-width:2}
-.wmap .hq .pc{fill:#2BB3B8}
-.wmap .pl{fill:none;stroke:#EE4A3F;stroke-width:2;transform-origin:center;animation:pls 2.2s ease-out infinite}
-.wmap .hq .pl{stroke:#2BB3B8}
-@keyframes pls{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.2);opacity:0}}
-.wmap text{font-family:var(--display);font-weight:700;font-size:15px;fill:var(--white)}
-.wmap text.s{font-family:var(--body);font-weight:600;font-size:11.5px;fill:var(--soft)}
-.mapstats{display:flex;gap:clamp(18px,4vw,48px);flex-wrap:wrap;justify-content:center;margin-top:22px}
-.mapstats div{text-align:center}
-.mapstats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,44px);color:var(--white);line-height:1}
-.mapstats span{font-size:14px;color:var(--soft);font-weight:600}
-@media (prefers-reduced-motion:reduce){.wmap .arc,.wmap .pl{animation:none}}
-.wmap .a3{animation-delay:-.4s}
-.wmap .ld{stroke:rgba(140,210,212,.45);stroke-width:1;stroke-dasharray:2 3}
-.mapw .co{position:absolute;background:rgba(6,19,23,.88);border:1px solid rgba(140,210,212,.3);border-radius:12px;padding:9px 12px;backdrop-filter:blur(4px);box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
-.mapw .co.hq{border-color:rgba(43,179,184,.7)}
-.co .ch{display:flex;align-items:baseline;gap:7px;margin-bottom:5px}
-.co .ch b{font-family:var(--display);font-size:15px;color:var(--white)}
-.co .ch small{font-size:11px;color:var(--soft);font-weight:600}
-.co .ch em{margin-left:auto;font-style:normal;font-family:var(--display);font-weight:800;font-size:13px;color:#fff;background:#EE4A3F;border-radius:999px;padding:1px 9px}
-.co.hq .ch em{background:var(--acc2)}
-.co ul{list-style:none;display:flex;flex-direction:column;gap:3px}
-.co li{font-size:12.5px;line-height:1.35;color:var(--text)}
-.co li b{color:var(--acc);font-family:var(--display);margin-right:5px}
-@media (max-width:900px){.mapw{display:flex;flex-direction:column;gap:10px}.mapw .co{position:static;width:auto!important}.wmap .ld{display:none}}
-.mapstats b span{font-size:inherit;color:inherit;font-weight:inherit}
-/* FAQ */
-.faq{max-width:860px;margin:34px auto 0;display:flex;flex-direction:column;gap:12px}
-.faq details{border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .2s}
-.faq details[open]{border-color:rgba(43,179,184,.45)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-family:var(--display);font-weight:700;font-size:17px;color:var(--white);display:flex;align-items:center;gap:14px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--acc);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 22px 20px;font-size:15.5px;line-height:1.7}
-
-/* lead form */
-.lead{display:flex;flex-direction:column;gap:12px;background:rgba(6,19,23,.55);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,28px)}
-.lead h3{font-family:var(--display);font-size:20px;color:var(--white);margin-bottom:2px}
-.lead label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--soft)}
-.lead input,.lead select,.lead textarea{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:15px;font-weight:500;color:var(--white);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none;transition:border-color .2s}
-.lead textarea{resize:vertical;min-height:84px}
-.lead input:focus,.lead select:focus,.lead textarea:focus{border-color:var(--acc)}
-.lead .lf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.lead label{min-width:0}
-.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.lead button{margin-top:4px}
-.lead button[disabled]{opacity:.6;cursor:wait}
-.lmsg{font-size:14px;min-height:1em;margin:0}
-.lmsg.ok{color:var(--ok)}.lmsg.err{color:#ff8a80}
-@media (max-width:900px){.cbox{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.lead .lf2{grid-template-columns:1fr}}
-</style>
+<meta name="theme-color" content="#f3f1ec">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Websites start from £1,590 for up to five pages, business websites from £2,500, and bespoke websites and management systems from £4,000. Every project gets a fixed quote after our first conversation."}}, {"@type": "Question", "name": "What does the £30 a month cover?", "acceptedAnswer": {"@type": "Answer", "text": "Maintenance and support: keeping your website or system running, fixing problems and helping your team. New features after the build are quoted in advance and only built once you approve."}}, {"@type": "Question", "name": "Can you move our data from Access or Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our systems are designed to replace old Access databases and Excel sheets, so your existing records come with you."}}, {"@type": "Question", "name": "Is our data secure?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Systems are private by default, run on HTTPS, and only people with a login can see them. Access rules decide who sees what, so staff only see what they need."}}, {"@type": "Question", "name": "Will the system look and work the way we need?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every institution gets its own setup and its own design, shaped around how you already work."}}, {"@type": "Question", "name": "Hebrew or English?", "acceptedAnswer": {"@type": "Answer", "text": "Both. We build in English, in Hebrew with full right-to-left support and the Hebrew calendar, or in both languages."}}, {"@type": "Question", "name": "Can we try a system before we decide?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the live demo of the cheder, beis medrash or school finance system and click around. All names and numbers in the demos are examples."}}, {"@type": "Question", "name": "Can we add features later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any addition is priced in advance, so there are no surprises, and it is built only after you approve the quote."}}, {"@type": "Question", "name": "How do we start?", "acceptedAnswer": {"@type": "Answer", "text": "Send us a message on WhatsApp or by email and tell us what you need. We will come back with a plan and a fixed quote."}}]}</script>
+
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--paper:#f3f1ec;--paper2:#e9e6df;--ink:#0d1f24;--ink2:#41545a;--soft:#7a8a8e;--line:rgba(13,31,36,.14);--teal:#14808A;--teal2:#2BB3B8;--coral:#EE4A3F;--serif:"Instrument Serif",Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.serif{font-family:var(--serif);font-weight:400}
+em,.it{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--coral)}
+.label{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(243,241,236,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.s{border-bottom-color:var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav img{height:34px}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:14.5px;font-weight:600}
+.nav ul a{color:var(--ink2);transition:color .15s}.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;transition:transform .15s,background .15s,color .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.b-ink{background:var(--ink);color:var(--paper)}.b-ink:hover{background:#000}
+.b-line{border:1.5px solid var(--ink)}.b-line:hover{background:var(--ink);color:var(--paper)}
+.b-coral{background:var(--coral);color:#fff}
+.arr{display:inline-block;transition:transform .2s}.btn:hover .arr{transform:translateX(3px)}
+/* hero */
+.hero{padding:clamp(60px,9vw,120px) 0 clamp(40px,6vw,70px)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9.2vw,138px);line-height:.92;letter-spacing:-.025em;max-width:1100px}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:44px;flex-wrap:wrap}
+.hero p{max-width:520px;font-size:19px;color:var(--ink2)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.shot{margin-top:clamp(50px,7vw,90px);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(13,31,36,.45);background:#fff}
+.shot .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfaf7}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#d9d6cf}
+.shot .bar span{margin-left:12px;font-size:12.5px;color:var(--soft);font-weight:600}
+.cap{display:flex;justify-content:space-between;gap:20px;margin-top:16px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.cap b{color:var(--ink);font-weight:700}
+/* numbers */
+.nums{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(60px,8vw,100px)}
+.nums .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div.n{padding:38px 26px;border-left:1px solid var(--line)}
+.nums div.n:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,84px);line-height:1}
+.nums span{font-size:14.5px;color:var(--ink2);font-weight:600}
+/* sections */
+section{padding:clamp(80px,10vw,140px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(40px,5vw,64px);flex-wrap:wrap}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:.95;letter-spacing:-.02em}
+.head p{max-width:400px;color:var(--ink2)}
+/* map (light) */
+.mapw{position:relative;border:1px solid var(--line);border-radius:20px;background:#fbfaf7;padding:clamp(14px,3vw,30px)}
+.wmap{width:100%;height:auto;display:block}
+.wmap .land{fill:none;stroke:rgba(13,31,36,.16);stroke-width:4.6;stroke-linecap:round}
+.wmap .arc{fill:none;stroke:var(--coral);stroke-width:1.6;stroke-dasharray:5 6;animation:arcd 1.6s linear infinite}
+.wmap .a2{animation-delay:-.8s}.wmap .a3{animation-delay:-.4s}
+@keyframes arcd{to{stroke-dashoffset:-22}}
+.wmap .ld{stroke:rgba(13,31,36,.3);stroke-width:1;stroke-dasharray:2 3}
+.wmap .pc{fill:var(--coral);stroke:#fbfaf7;stroke-width:2}.wmap .hq .pc{fill:var(--ink)}
+.wmap .pl{fill:none;stroke:var(--coral);stroke-width:2;transform-origin:center;animation:pls 2.2s ease-out infinite}.wmap .hq .pl{stroke:var(--ink)}
+@keyframes pls{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.2);opacity:0}}
+.mapw .co{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;box-shadow:0 14px 30px -18px rgba(13,31,36,.5)}
+.mapw .co.hq{border-color:var(--ink)}
+.co .ch{display:flex;align-items:baseline;gap:7px;margin-bottom:4px}
+.co .ch b{font-family:var(--serif);font-size:19px;font-weight:400}
+.co .ch small{font-size:11px;color:var(--soft);font-weight:600}
+.co .ch em{margin-left:auto;font-style:normal;font-family:var(--sans);font-weight:800;font-size:12px;color:#fff;background:var(--coral);border-radius:999px;padding:1px 9px}
+.co.hq .ch em{background:var(--ink)}
+.co ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.co li{font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.co li b{color:var(--ink);margin-right:5px}
+@media (max-width:900px){.mapw{display:flex;flex-direction:column;gap:10px}.mapw .co{position:static;width:auto!important}.wmap .ld{display:none}}
+
+/* globe */
+.globe-sec{overflow:hidden;background:radial-gradient(900px 600px at 50% 60%,rgba(43,179,184,.16),transparent 70%),var(--ink)}
+.globe-wrap{position:relative;height:clamp(420px,62vw,720px);margin:0 auto;cursor:grab}
+.globe-wrap:active{cursor:grabbing}
+#globe{position:absolute;inset:0}
+.glab{pointer-events:none;transform:translate(-50%,-100%);margin-top:-12px;background:rgba(13,31,36,.88);border:1px solid rgba(243,241,236,.25);border-radius:12px;padding:8px 12px;color:var(--paper);font-family:var(--sans);white-space:nowrap;backdrop-filter:blur(4px)}
+.glab .t{display:flex;align-items:baseline;gap:8px}
+.glab b{font-family:var(--serif);font-weight:400;font-size:20px}
+.glab i{font-style:normal;font-weight:800;font-size:12px;background:var(--coral);color:#fff;border-radius:999px;padding:1px 8px}
+.glab.hq i{background:var(--teal2);color:var(--ink)}
+.glab small{display:none}
+.glab.city{transform:translate(0,-50%);margin-left:14px;padding:9px 13px}
+.glab.city b{font-size:19px;display:block;line-height:1.1}
+.glab.city ul{list-style:none;margin:5px 0 0;padding:0;font-size:12.5px;line-height:1.45;color:rgba(243,241,236,.82)}
+.glab.city li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:7px;vertical-align:1px}
+.glab.city.hq li::before{background:var(--teal2)}
+.glab.city.l{transform:translate(-100%,-50%);margin:0 0 0 -14px}
+.glab.city.lu{transform:translate(-100%,-100%);margin:-6px 0 0 -12px}
+.glab.city.ru{transform:translate(0,-100%);margin:-6px 0 0 12px}
+.glab.city.ld{transform:translate(-100%,0);margin:6px 0 0 -12px}
+.glab{transition:opacity .4s}
+.gcredit{position:absolute;right:6px;bottom:4px;font-size:10px;color:rgba(243,241,236,.4)}
+.glab.mtl{transform:translate(-100%,-100%);margin:-8px 0 0 -8px}.glab.ny{transform:translate(-100%,0);margin:10px 0 0 -10px}.glab.il{transform:translate(0,-50%);margin:0 0 0 14px}
+.gsum small{display:block;font-size:12.5px;color:rgba(243,241,236,.5);margin-top:4px}
+.gsum{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(243,241,236,.15);margin-top:20px}
+.gsum div{padding:22px 0 0}
+.gsum b{display:block;font-family:var(--serif);font-weight:400;font-size:48px;line-height:1}
+.gsum span{font-size:14px;color:rgba(243,241,236,.65);font-weight:600}
+@media (max-width:700px){.glab small{display:none}.gsum{grid-template-columns:1fr 1fr}}
+/* services list */
+.svc{border-top:1px solid var(--ink)}
+.svc a.r{display:grid;grid-template-columns:90px 1.1fr 1.4fr 56px;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);transition:padding .25s}
+.svc a.r:hover{padding-left:12px}
+.svc .no{font-family:var(--serif);font-size:30px;color:var(--soft)}
+.svc h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1}
+.svc p{color:var(--ink2);font-size:16px}
+.svc .go{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:20px;transition:background .2s,color .2s}
+.svc a.r:hover .go{background:var(--ink);color:var(--paper)}
+/* systems (dark) */
+.dark{background:var(--ink);color:var(--paper)}
+.dark .label{color:rgba(243,241,236,.5)}
+.dark .head p{color:rgba(243,241,236,.7)}
+.sys{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,5vw,70px);align-items:center;padding:clamp(40px,5vw,60px) 0;border-top:1px solid rgba(243,241,236,.15)}
+.sys.flip{grid-template-columns:1.25fr 1fr}.sys.flip .img{order:-1}
+.sys .k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2)}
+.sys h3{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1;margin:12px 0 16px}
+.sys .cnt{font-family:var(--serif);font-size:22px;color:rgba(243,241,236,.85);margin-bottom:14px}
+.sys .cnt b{font-size:44px;color:var(--coral);font-weight:400;margin-right:6px}
+.sys p{color:rgba(243,241,236,.72)}
+.sys .tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.sys .tags span{font-size:13px;font-weight:600;padding:6px 13px;border:1px solid rgba(243,241,236,.25);border-radius:999px;color:rgba(243,241,236,.85)}
+.sys .img{border-radius:14px;overflow:hidden;border:1px solid rgba(243,241,236,.15);display:block;transition:transform .3s}
+.sys .img:hover{transform:scale(1.015)}
+.dark .b-line{border-color:var(--paper)}.dark .b-line:hover{background:var(--paper);color:var(--ink)}
+.dark .b-ink{background:var(--paper);color:var(--ink)}
+/* websites + logos */
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.site{display:block}
+.site .im{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.site .im img{transition:transform .5s}.site:hover .im img{transform:scale(1.03)}
+.site .t{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.site h3{font-family:var(--serif);font-weight:400;font-size:34px}
+.site span{font-size:14px;color:var(--soft);font-weight:600}
+.logos{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:70px;padding-top:34px;border-top:1px solid var(--line);flex-wrap:wrap}
+.logos img{height:46px;width:auto;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
+.logos img:hover{filter:none;opacity:1}
+.logos img.tall{height:78px}
+/* quotes */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
+.q blockquote{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);line-height:1.2}
+.q .by{margin-top:22px;font-size:14.5px;color:var(--ink2)}.q .by b{color:var(--ink)}
+/* process + security */
+.three{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.three > div{padding:34px 30px 10px 0}
+.three > div + div{padding-left:30px;border-left:1px solid var(--line)}
+.three .no{font-family:var(--serif);font-size:64px;line-height:1;color:var(--coral)}
+.three h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:14px 0 8px}
+.three p{color:var(--ink2);font-size:16px}
+.sec{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;border-top:1px solid var(--line)}
+.sec div{padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
+.sec b{display:block;font-size:16px}.sec span{font-size:15px;color:var(--ink2)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);border-radius:20px;overflow:hidden}
+.plan{padding:38px 34px;display:flex;flex-direction:column}
+.plan + .plan{border-left:1px solid var(--ink)}
+.plan.hi{background:var(--ink);color:var(--paper)}
+.plan h3{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.plan .from{font-size:13px;color:var(--soft);margin-top:22px;font-weight:600}
+.plan.hi .from{color:rgba(243,241,236,.55)}
+.plan .pr{font-family:var(--serif);font-size:72px;line-height:1}
+.plan ul{list-style:none;margin:26px 0 30px;display:flex;flex-direction:column;gap:10px;font-size:15.5px}
+.plan li:before{content:"—";margin-right:10px;color:var(--coral)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hi .b-line{border-color:var(--paper)}
+.pnote{margin-top:18px;font-size:14px;color:var(--soft)}
+/* faq */
+.faq{border-top:1px solid var(--ink);max-width:none!important;margin:0!important;gap:0!important;display:block!important}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:26px 0;font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);display:flex;align-items:center;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-family:var(--sans);font-size:26px;color:var(--coral);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 26px;max-width:760px;color:var(--ink2)}
+/* contact */
+.contact{background:var(--ink);color:var(--paper)}
+.contact .big{font-family:var(--serif);font-size:clamp(90px,16vw,230px);line-height:.85;letter-spacing:-.03em}
+.contact .big em{color:var(--coral)}
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,90px);margin-top:60px}
+.cinfo p{color:rgba(243,241,236,.72);font-size:18px;max-width:420px}
+.cinfo .lnk{display:flex;flex-direction:column;gap:12px;margin-top:34px;font-size:18px;font-weight:600}
+.cinfo .lnk a{border-bottom:1px solid rgba(243,241,236,.2);padding-bottom:12px;display:flex;justify-content:space-between}
+.cinfo .lnk a:hover{color:var(--teal2)}
+.lead{display:flex;flex-direction:column;gap:14px}
+.lead .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,241,236,.55);min-width:0}
+.lead input,.lead select,.lead textarea{width:100%;font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--paper);background:transparent;border:0;border-bottom:1.5px solid rgba(243,241,236,.3);padding:10px 0;outline:none;border-radius:0}
+.lead select option{color:var(--ink)}
+.lead textarea{resize:vertical;min-height:80px}
+.lead input:focus,.lead select:focus,.lead textarea:focus{border-bottom-color:var(--teal2)}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead button{align-self:flex-start;margin-top:10px;border:0;cursor:pointer;font-family:var(--sans)}
+.lead button[disabled]{opacity:.6;cursor:wait}
+.lmsg{font-size:15px;min-height:1em}.lmsg.ok{color:#7fe0b0}.lmsg.err{color:#ff9b94}
+footer{background:var(--ink);color:rgba(243,241,236,.55);border-top:1px solid rgba(243,241,236,.12);font-size:14px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:30px;padding-bottom:34px;flex-wrap:wrap}
+footer img{height:30px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a:hover{color:var(--paper)}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.wmap .arc,.wmap .pl{animation:none}}
+@media (max-width:900px){
+ .nav ul{display:none}
+ .nums .w{grid-template-columns:1fr 1fr}.nums div.n:nth-child(3){border-left:0;padding-left:0}.nums div.n{border-top:1px solid var(--line)}.nums div.n:nth-child(-n+2){border-top:0}
+ .svc a.r{grid-template-columns:50px 1fr 44px}.svc a.r p{grid-column:2/3}.svc .go{grid-row:1;grid-column:3;width:42px;height:42px}
+ .sys,.sys.flip{grid-template-columns:1fr}.sys.flip .img{order:0}
+ .sites,.quotes,.cgrid{grid-template-columns:1fr}
+ .three,.sec,.plans{grid-template-columns:1fr}.three>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+ .plan+.plan{border-left:0;border-top:1px solid var(--ink)}
+ .lead .two{grid-template-columns:1fr}
+}
+</style>
+
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="seal" viewBox="0 0 60 60"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc93"/><stop offset=".5" stop-color="#d9b866"/><stop offset="1" stop-color="#a8842f"/></linearGradient></defs><circle cx="30" cy="30" r="28.5" fill="none" stroke="url(#sg)" stroke-width="1.6"/><circle cx="30" cy="30" r="24.5" fill="none" stroke="url(#sg)" stroke-width=".7" stroke-dasharray="1.2 2.1"/><circle cx="30" cy="30" r="21" fill="none" stroke="url(#sg)" stroke-width=".8"/><text x="30" y="35.5" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-weight="700" font-size="15" fill="url(#sg)">NC</text></symbol>
-  <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 8h18M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-sys" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M17.5 14v7M14 17.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l3-1 11-11-2-2L5 17l-1 3zM14 6l2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 12h9M18 12v3M21 12v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.5 3.5 0 007 18z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-</defs></svg>
+<header class="nav" id="nav"><div class="w">
+ <a href="/"><img src="img/nc-logo-light.svg" alt="NC Graphics"></a>
+ <ul><li><a href="#services">Services</a></li><li><a href="#systems">Systems</a></li><li><a href="#work">Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+ <a class="btn b-ink" href="#contact">Get in touch</a>
+</div></header>
 
-
-<nav aria-label="Main">
-  <div class="wrap in">
-    <a class="logo" href="#top" aria-label="NC Graphics home"><img src="img/nc-logo.svg" alt="NC Graphics – Design &amp; Digital" width="990" height="232"></a>
-    <ul class="links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#systems">Systems</a></li>
-      <li><a href="#websites">Websites</a></li>
-      <li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li>
-      <li><a class="btn btn-p" href="https://wa.me/447435952083">Start a project</a></li>
-    </ul>
-    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
-  </div>
-</nav>
-<div class="mmenu" id="mmenu" aria-hidden="true">
-  <a href="#services">Services</a><a href="#systems">Systems</a><a href="#websites">Websites</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-  <a class="btn btn-p" href="https://wa.me/447435952083">Start a project on WhatsApp</a>
+<main>
+<section class="hero" style="padding-bottom:0"><div class="w">
+ <div class="label rv">NC Graphics · London</div>
+ <h1 class="rv" style="margin-top:22px">Management systems and websites for <em>chadarim, schools, shuls</em> and businesses.</h1>
+ <div class="row rv">
+  <p>I'm Nachman Cohen. I build the software that 21 chadarim, 8 batei medrash and 5 schools use every day, from parent reports to aliyos and fees. I also make websites and graphics for local businesses, in English or Hebrew.</p>
+  <div class="cta"><a class="btn b-ink" href="#contact">Get in touch <span class="arr">→</span></a><a class="btn b-line" href="/demo/cheder/">Open a live demo</a></div>
+ </div>
+ <a class="shot rv" href="/demo/cheder/" style="display:block"><div class="bar"><i></i><i></i><i></i><span>Cheder management system</span></div><img src="img/cheder.webp" alt="Cheder management system dashboard" loading="eager"></a>
+ <div class="cap rv"><span><b>This is the cheder system.</b> Students, tests, attendance and reports for parents.</span><span>Click it to try the demo →</span></div>
 </div>
-
-<header class="hero" id="top">
-  <div class="bgfx" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><canvas id="wave"></canvas></div>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Websites · Systems · Design</span>
-      <h1>Websites and systems that <span class="grad">run your organisation.</span></h1>
-      <p class="lede">A London web design studio. We design and build websites, management systems and brands for businesses, schools, chadarim and synagogues. Built around how you work, in English or Hebrew, and secure from day one.</p>
-      <div class="cta">
-        <a class="btn btn-p" href="https://wa.me/447435952083">Start a project <span class="ar">→</span></a>
-        <a class="btn btn-g" href="#systems">See our work</a>
-      </div>
-      <div class="trust">
-        <div><b><span class="count" data-to="34">34</span></b><span>institutions on our systems</span></div>
-        <div><b>EN · עב</b><span>English &amp; Hebrew</span></div>
-        <div><b>London</b><span>based studio</span></div>
-      </div>
-    </div>
-    <div class="stage" id="stage" aria-hidden="true">
-      <div class="scr s1"><div class="bar"><i></i><i></i><i></i><em>Finance system</em></div><img src="img/beismedrash.webp" width="1600" height="1000" alt=""></div>
-      <div class="scr s2"><div class="bar"><i></i><i></i><i></i><em>Cheder system</em></div><img src="img/cheder.webp" width="1600" height="1000" alt=""></div>
-      <div class="chip c1"><span class="d"><svg width="15" height="15"><use href="#i-check"/></svg></span><span>21 chadarim<small>already live</small></span></div>
-      <div class="chip c2"><span class="d"><svg width="15" height="15"><use href="#i-lock"/></svg></span><span>Secure login<small>private by default</small></span></div>
-      <div class="chip c3"><span class="d"><svg width="15" height="15"><use href="#i-chart"/></svg></span><span>Live reports<small>always up to date</small></span></div>
-    </div>
-  </div>
-</header>
-<section id="map" style="padding-top:clamp(40px,6vw,70px)">
-  <div class="wrap">
-    <div class="head c rv"><span class="eyebrow">Where our systems run</span><h2>From London <span class="acc">to the world.</span></h2><p class="lede">Our systems run every day in 34 institutions across four countries, all built and supported from our London studio.</p></div>
-    <div class="mapw rv"><svg class="wmap" viewBox="0 30 1000 380" role="img" aria-label="Map: 34 institutions in London, New York, Montreal, Bnei Brak, Jerusalem and Ashdod"><path class="land" d="M193.5 31.5h0M256.5 31.5h0M265.5 31.5h0M274.5 31.5h0M283.5 31.5h0M301.5 31.5h0M310.5 31.5h0M319.5 31.5h0M328.5 31.5h0M337.5 31.5h0M346.5 31.5h0M355.5 31.5h0M364.5 31.5h0M373.5 31.5h0M382.5 31.5h0M391.5 31.5h0M400.5 31.5h0M409.5 31.5h0M418.5 31.5h0M427.5 31.5h0M436.5 31.5h0M544.5 31.5h0M562.5 31.5h0M184.5 40.5h0M238.5 40.5h0M256.5 40.5h0M265.5 40.5h0M274.5 40.5h0M346.5 40.5h0M355.5 40.5h0M364.5 40.5h0M373.5 40.5h0M382.5 40.5h0M391.5 40.5h0M400.5 40.5h0M409.5 40.5h0M418.5 40.5h0M427.5 40.5h0M436.5 40.5h0M661.5 40.5h0M742.5 40.5h0M751.5 40.5h0M760.5 40.5h0M769.5 40.5h0M778.5 40.5h0M787.5 40.5h0M796.5 40.5h0M805.5 40.5h0M4.5 49.5h0M157.5 49.5h0M175.5 49.5h0M184.5 49.5h0M193.5 49.5h0M202.5 49.5h0M238.5 49.5h0M256.5 49.5h0M265.5 49.5h0M274.5 49.5h0M283.5 49.5h0M292.5 49.5h0M355.5 49.5h0M364.5 49.5h0M373.5 49.5h0M382.5 49.5h0M391.5 49.5h0M400.5 49.5h0M409.5 49.5h0M418.5 49.5h0M427.5 49.5h0M436.5 49.5h0M652.5 49.5h0M688.5 49.5h0M697.5 49.5h0M706.5 49.5h0M715.5 49.5h0M724.5 49.5h0M733.5 49.5h0M742.5 49.5h0M751.5 49.5h0M760.5 49.5h0M769.5 49.5h0M778.5 49.5h0M787.5 49.5h0M796.5 49.5h0M805.5 49.5h0M814.5 49.5h0M823.5 49.5h0M832.5 49.5h0M841.5 49.5h0M850.5 49.5h0M859.5 49.5h0M868.5 49.5h0M877.5 49.5h0M886.5 49.5h0M895.5 49.5h0M904.5 49.5h0M913.5 49.5h0M4.5 58.5h0M40.5 58.5h0M49.5 58.5h0M58.5 58.5h0M67.5 58.5h0M76.5 58.5h0M85.5 58.5h0M94.5 58.5h0M103.5 58.5h0M112.5 58.5h0M121.5 58.5h0M130.5 58.5h0M139.5 58.5h0M148.5 58.5h0M157.5 58.5h0M166.5 58.5h0M175.5 58.5h0M202.5 58.5h0M229.5 58.5h0M238.5 58.5h0M247.5 58.5h0M265.5 58.5h0M301.5 58.5h0M310.5 58.5h0M355.5 58.5h0M364.5 58.5h0M373.5 58.5h0M382.5 58.5h0M391.5 58.5h0M400.5 58.5h0M409.5 58.5h0M544.5 58.5h0M553.5 58.5h0M562.5 58.5h0M571.5 58.5h0M580.5 58.5h0M589.5 58.5h0M598.5 58.5h0M607.5 58.5h0M625.5 58.5h0M643.5 58.5h0M652.5 58.5h0M661.5 58.5h0M670.5 58.5h0M679.5 58.5h0M688.5 58.5h0M697.5 58.5h0M715.5 58.5h0M724.5 58.5h0M733.5 58.5h0M742.5 58.5h0M751.5 58.5h0M760.5 58.5h0M769.5 58.5h0M778.5 58.5h0M787.5 58.5h0M796.5 58.5h0M805.5 58.5h0M814.5 58.5h0M823.5 58.5h0M832.5 58.5h0M841.5 58.5h0M850.5 58.5h0M859.5 58.5h0M868.5 58.5h0M877.5 58.5h0M886.5 58.5h0M895.5 58.5h0M904.5 58.5h0M913.5 58.5h0M922.5 58.5h0M931.5 58.5h0M940.5 58.5h0M949.5 58.5h0M958.5 58.5h0M967.5 58.5h0M976.5 58.5h0M985.5 58.5h0M994.5 58.5h0M13.5 67.5h0M40.5 67.5h0M49.5 67.5h0M58.5 67.5h0M67.5 67.5h0M76.5 67.5h0M85.5 67.5h0M94.5 67.5h0M103.5 67.5h0M112.5 67.5h0M121.5 67.5h0M130.5 67.5h0M139.5 67.5h0M148.5 67.5h0M157.5 67.5h0M166.5 67.5h0M175.5 67.5h0M184.5 67.5h0M193.5 67.5h0M202.5 67.5h0M211.5 67.5h0M220.5 67.5h0M229.5 67.5h0M238.5 67.5h0M247.5 67.5h0M256.5 67.5h0M265.5 67.5h0M283.5 67.5h0M292.5 67.5h0M301.5 67.5h0M310.5 67.5h0M355.5 67.5h0M364.5 67.5h0M373.5 67.5h0M382.5 67.5h0M436.5 67.5h0M445.5 67.5h0M454.5 67.5h0M535.5 67.5h0M544.5 67.5h0M553.5 67.5h0M571.5 67.5h0M580.5 67.5h0M589.5 67.5h0M616.5 67.5h0M625.5 67.5h0M634.5 67.5h0M643.5 67.5h0M652.5 67.5h0M661.5 67.5h0M670.5 67.5h0M679.5 67.5h0M688.5 67.5h0M697.5 67.5h0M706.5 67.5h0M715.5 67.5h0M724.5 67.5h0M733.5 67.5h0M742.5 67.5h0M751.5 67.5h0M760.5 67.5h0M769.5 67.5h0M778.5 67.5h0M787.5 67.5h0M796.5 67.5h0M805.5 67.5h0M814.5 67.5h0M823.5 67.5h0M832.5 67.5h0M841.5 67.5h0M850.5 67.5h0M859.5 67.5h0M868.5 67.5h0M877.5 67.5h0M886.5 67.5h0M895.5 67.5h0M904.5 67.5h0M913.5 67.5h0M922.5 67.5h0M931.5 67.5h0M940.5 67.5h0M949.5 67.5h0M958.5 67.5h0M967.5 67.5h0M976.5 67.5h0M985.5 67.5h0M994.5 67.5h0M40.5 76.5h0M49.5 76.5h0M58.5 76.5h0M67.5 76.5h0M76.5 76.5h0M85.5 76.5h0M94.5 76.5h0M103.5 76.5h0M112.5 76.5h0M121.5 76.5h0M130.5 76.5h0M139.5 76.5h0M148.5 76.5h0M157.5 76.5h0M166.5 76.5h0M175.5 76.5h0M184.5 76.5h0M193.5 76.5h0M202.5 76.5h0M211.5 76.5h0M220.5 76.5h0M229.5 76.5h0M238.5 76.5h0M283.5 76.5h0M292.5 76.5h0M364.5 76.5h0M373.5 76.5h0M517.5 76.5h0M526.5 76.5h0M535.5 76.5h0M544.5 76.5h0M562.5 76.5h0M571.5 76.5h0M580.5 76.5h0M589.5 76.5h0M598.5 76.5h0M607.5 76.5h0M616.5 76.5h0M625.5 76.5h0M634.5 76.5h0M643.5 76.5h0M652.5 76.5h0M661.5 76.5h0M670.5 76.5h0M679.5 76.5h0M688.5 76.5h0M697.5 76.5h0M706.5 76.5h0M715.5 76.5h0M724.5 76.5h0M733.5 76.5h0M742.5 76.5h0M751.5 76.5h0M760.5 76.5h0M769.5 76.5h0M778.5 76.5h0M787.5 76.5h0M796.5 76.5h0M805.5 76.5h0M814.5 76.5h0M823.5 76.5h0M832.5 76.5h0M841.5 76.5h0M850.5 76.5h0M859.5 76.5h0M868.5 76.5h0M877.5 76.5h0M886.5 76.5h0M895.5 76.5h0M904.5 76.5h0M913.5 76.5h0M922.5 76.5h0M931.5 76.5h0M949.5 76.5h0M958.5 76.5h0M967.5 76.5h0M976.5 76.5h0M67.5 85.5h0M121.5 85.5h0M130.5 85.5h0M139.5 85.5h0M148.5 85.5h0M157.5 85.5h0M166.5 85.5h0M175.5 85.5h0M184.5 85.5h0M193.5 85.5h0M202.5 85.5h0M211.5 85.5h0M220.5 85.5h0M229.5 85.5h0M238.5 85.5h0M292.5 85.5h0M301.5 85.5h0M310.5 85.5h0M319.5 85.5h0M490.5 85.5h0M517.5 85.5h0M535.5 85.5h0M544.5 85.5h0M571.5 85.5h0M580.5 85.5h0M589.5 85.5h0M598.5 85.5h0M607.5 85.5h0M616.5 85.5h0M625.5 85.5h0M634.5 85.5h0M643.5 85.5h0M652.5 85.5h0M661.5 85.5h0M670.5 85.5h0M679.5 85.5h0M688.5 85.5h0M697.5 85.5h0M706.5 85.5h0M715.5 85.5h0M724.5 85.5h0M733.5 85.5h0M742.5 85.5h0M751.5 85.5h0M760.5 85.5h0M769.5 85.5h0M778.5 85.5h0M787.5 85.5h0M796.5 85.5h0M805.5 85.5h0M814.5 85.5h0M823.5 85.5h0M832.5 85.5h0M841.5 85.5h0M850.5 85.5h0M859.5 85.5h0M868.5 85.5h0M877.5 85.5h0M886.5 85.5h0M949.5 85.5h0M49.5 94.5h0M139.5 94.5h0M148.5 94.5h0M157.5 94.5h0M166.5 94.5h0M175.5 94.5h0M184.5 94.5h0M193.5 94.5h0M202.5 94.5h0M211.5 94.5h0M220.5 94.5h0M229.5 94.5h0M238.5 94.5h0M247.5 94.5h0M256.5 94.5h0M265.5 94.5h0M283.5 94.5h0M292.5 94.5h0M301.5 94.5h0M310.5 94.5h0M319.5 94.5h0M328.5 94.5h0M490.5 94.5h0M526.5 94.5h0M562.5 94.5h0M571.5 94.5h0M580.5 94.5h0M589.5 94.5h0M598.5 94.5h0M607.5 94.5h0M616.5 94.5h0M625.5 94.5h0M634.5 94.5h0M643.5 94.5h0M652.5 94.5h0M661.5 94.5h0M670.5 94.5h0M679.5 94.5h0M688.5 94.5h0M697.5 94.5h0M706.5 94.5h0M715.5 94.5h0M724.5 94.5h0M733.5 94.5h0M742.5 94.5h0M751.5 94.5h0M760.5 94.5h0M769.5 94.5h0M778.5 94.5h0M787.5 94.5h0M796.5 94.5h0M805.5 94.5h0M814.5 94.5h0M823.5 94.5h0M832.5 94.5h0M841.5 94.5h0M850.5 94.5h0M859.5 94.5h0M868.5 94.5h0M940.5 94.5h0M148.5 103.5h0M157.5 103.5h0M166.5 103.5h0M175.5 103.5h0M184.5 103.5h0M193.5 103.5h0M202.5 103.5h0M211.5 103.5h0M220.5 103.5h0M229.5 103.5h0M238.5 103.5h0M247.5 103.5h0M256.5 103.5h0M265.5 103.5h0M274.5 103.5h0M283.5 103.5h0M292.5 103.5h0M301.5 103.5h0M310.5 103.5h0M319.5 103.5h0M328.5 103.5h0M337.5 103.5h0M490.5 103.5h0M499.5 103.5h0M517.5 103.5h0M526.5 103.5h0M535.5 103.5h0M544.5 103.5h0M553.5 103.5h0M562.5 103.5h0M571.5 103.5h0M580.5 103.5h0M589.5 103.5h0M598.5 103.5h0M607.5 103.5h0M616.5 103.5h0M625.5 103.5h0M634.5 103.5h0M643.5 103.5h0M652.5 103.5h0M661.5 103.5h0M670.5 103.5h0M679.5 103.5h0M688.5 103.5h0M697.5 103.5h0M706.5 103.5h0M715.5 103.5h0M724.5 103.5h0M733.5 103.5h0M742.5 103.5h0M751.5 103.5h0M760.5 103.5h0M769.5 103.5h0M778.5 103.5h0M787.5 103.5h0M796.5 103.5h0M805.5 103.5h0M814.5 103.5h0M823.5 103.5h0M832.5 103.5h0M841.5 103.5h0M850.5 103.5h0M859.5 103.5h0M868.5 103.5h0M877.5 103.5h0M886.5 103.5h0M895.5 103.5h0M166.5 112.5h0M175.5 112.5h0M184.5 112.5h0M193.5 112.5h0M202.5 112.5h0M211.5 112.5h0M220.5 112.5h0M229.5 112.5h0M238.5 112.5h0M247.5 112.5h0M256.5 112.5h0M265.5 112.5h0M274.5 112.5h0M283.5 112.5h0M292.5 112.5h0M301.5 112.5h0M319.5 112.5h0M337.5 112.5h0M346.5 112.5h0M490.5 112.5h0M499.5 112.5h0M508.5 112.5h0M517.5 112.5h0M526.5 112.5h0M535.5 112.5h0M544.5 112.5h0M553.5 112.5h0M562.5 112.5h0M571.5 112.5h0M580.5 112.5h0M589.5 112.5h0M598.5 112.5h0M607.5 112.5h0M616.5 112.5h0M625.5 112.5h0M634.5 112.5h0M643.5 112.5h0M652.5 112.5h0M661.5 112.5h0M670.5 112.5h0M679.5 112.5h0M688.5 112.5h0M697.5 112.5h0M706.5 112.5h0M715.5 112.5h0M724.5 112.5h0M733.5 112.5h0M742.5 112.5h0M751.5 112.5h0M760.5 112.5h0M769.5 112.5h0M778.5 112.5h0M787.5 112.5h0M796.5 112.5h0M805.5 112.5h0M814.5 112.5h0M823.5 112.5h0M832.5 112.5h0M841.5 112.5h0M850.5 112.5h0M859.5 112.5h0M868.5 112.5h0M877.5 112.5h0M886.5 112.5h0M895.5 112.5h0M157.5 121.5h0M166.5 121.5h0M175.5 121.5h0M184.5 121.5h0M193.5 121.5h0M202.5 121.5h0M211.5 121.5h0M220.5 121.5h0M229.5 121.5h0M238.5 121.5h0M247.5 121.5h0M256.5 121.5h0M265.5 121.5h0M274.5 121.5h0M283.5 121.5h0M292.5 121.5h0M301.5 121.5h0M310.5 121.5h0M319.5 121.5h0M328.5 121.5h0M499.5 121.5h0M508.5 121.5h0M517.5 121.5h0M526.5 121.5h0M544.5 121.5h0M553.5 121.5h0M562.5 121.5h0M571.5 121.5h0M580.5 121.5h0M607.5 121.5h0M616.5 121.5h0M625.5 121.5h0M652.5 121.5h0M661.5 121.5h0M670.5 121.5h0M679.5 121.5h0M688.5 121.5h0M697.5 121.5h0M706.5 121.5h0M715.5 121.5h0M724.5 121.5h0M733.5 121.5h0M742.5 121.5h0M751.5 121.5h0M760.5 121.5h0M769.5 121.5h0M778.5 121.5h0M787.5 121.5h0M796.5 121.5h0M805.5 121.5h0M814.5 121.5h0M823.5 121.5h0M832.5 121.5h0M841.5 121.5h0M850.5 121.5h0M859.5 121.5h0M868.5 121.5h0M877.5 121.5h0M157.5 130.5h0M166.5 130.5h0M175.5 130.5h0M184.5 130.5h0M193.5 130.5h0M202.5 130.5h0M211.5 130.5h0M220.5 130.5h0M229.5 130.5h0M238.5 130.5h0M247.5 130.5h0M256.5 130.5h0M265.5 130.5h0M274.5 130.5h0M283.5 130.5h0M292.5 130.5h0M301.5 130.5h0M481.5 130.5h0M490.5 130.5h0M499.5 130.5h0M526.5 130.5h0M535.5 130.5h0M553.5 130.5h0M562.5 130.5h0M571.5 130.5h0M616.5 130.5h0M625.5 130.5h0M652.5 130.5h0M661.5 130.5h0M670.5 130.5h0M679.5 130.5h0M688.5 130.5h0M697.5 130.5h0M706.5 130.5h0M715.5 130.5h0M724.5 130.5h0M733.5 130.5h0M742.5 130.5h0M751.5 130.5h0M760.5 130.5h0M769.5 130.5h0M778.5 130.5h0M787.5 130.5h0M796.5 130.5h0M805.5 130.5h0M814.5 130.5h0M823.5 130.5h0M832.5 130.5h0M841.5 130.5h0M850.5 130.5h0M859.5 130.5h0M157.5 139.5h0M166.5 139.5h0M175.5 139.5h0M184.5 139.5h0M193.5 139.5h0M202.5 139.5h0M211.5 139.5h0M220.5 139.5h0M229.5 139.5h0M238.5 139.5h0M247.5 139.5h0M256.5 139.5h0M265.5 139.5h0M274.5 139.5h0M283.5 139.5h0M481.5 139.5h0M490.5 139.5h0M499.5 139.5h0M562.5 139.5h0M580.5 139.5h0M589.5 139.5h0M598.5 139.5h0M607.5 139.5h0M616.5 139.5h0M625.5 139.5h0M634.5 139.5h0M652.5 139.5h0M661.5 139.5h0M670.5 139.5h0M679.5 139.5h0M688.5 139.5h0M697.5 139.5h0M706.5 139.5h0M715.5 139.5h0M724.5 139.5h0M733.5 139.5h0M742.5 139.5h0M751.5 139.5h0M760.5 139.5h0M769.5 139.5h0M778.5 139.5h0M787.5 139.5h0M796.5 139.5h0M805.5 139.5h0M814.5 139.5h0M823.5 139.5h0M850.5 139.5h0M166.5 148.5h0M175.5 148.5h0M184.5 148.5h0M193.5 148.5h0M202.5 148.5h0M211.5 148.5h0M220.5 148.5h0M229.5 148.5h0M238.5 148.5h0M247.5 148.5h0M256.5 148.5h0M265.5 148.5h0M274.5 148.5h0M283.5 148.5h0M499.5 148.5h0M508.5 148.5h0M517.5 148.5h0M526.5 148.5h0M607.5 148.5h0M616.5 148.5h0M625.5 148.5h0M634.5 148.5h0M643.5 148.5h0M652.5 148.5h0M661.5 148.5h0M670.5 148.5h0M679.5 148.5h0M688.5 148.5h0M697.5 148.5h0M706.5 148.5h0M715.5 148.5h0M724.5 148.5h0M733.5 148.5h0M742.5 148.5h0M751.5 148.5h0M760.5 148.5h0M769.5 148.5h0M778.5 148.5h0M787.5 148.5h0M796.5 148.5h0M805.5 148.5h0M814.5 148.5h0M823.5 148.5h0M832.5 148.5h0M859.5 148.5h0M877.5 148.5h0M886.5 148.5h0M175.5 157.5h0M184.5 157.5h0M193.5 157.5h0M202.5 157.5h0M211.5 157.5h0M220.5 157.5h0M229.5 157.5h0M238.5 157.5h0M247.5 157.5h0M256.5 157.5h0M265.5 157.5h0M274.5 157.5h0M481.5 157.5h0M490.5 157.5h0M499.5 157.5h0M508.5 157.5h0M517.5 157.5h0M526.5 157.5h0M535.5 157.5h0M562.5 157.5h0M598.5 157.5h0M607.5 157.5h0M616.5 157.5h0M625.5 157.5h0M634.5 157.5h0M643.5 157.5h0M652.5 157.5h0M661.5 157.5h0M670.5 157.5h0M679.5 157.5h0M688.5 157.5h0M697.5 157.5h0M706.5 157.5h0M715.5 157.5h0M724.5 157.5h0M733.5 157.5h0M742.5 157.5h0M751.5 157.5h0M760.5 157.5h0M769.5 157.5h0M778.5 157.5h0M787.5 157.5h0M796.5 157.5h0M805.5 157.5h0M814.5 157.5h0M823.5 157.5h0M832.5 157.5h0M193.5 166.5h0M202.5 166.5h0M211.5 166.5h0M220.5 166.5h0M229.5 166.5h0M247.5 166.5h0M274.5 166.5h0M472.5 166.5h0M481.5 166.5h0M490.5 166.5h0M499.5 166.5h0M508.5 166.5h0M517.5 166.5h0M526.5 166.5h0M535.5 166.5h0M544.5 166.5h0M553.5 166.5h0M562.5 166.5h0M571.5 166.5h0M580.5 166.5h0M589.5 166.5h0M598.5 166.5h0M607.5 166.5h0M616.5 166.5h0M625.5 166.5h0M643.5 166.5h0M652.5 166.5h0M661.5 166.5h0M670.5 166.5h0M679.5 166.5h0M688.5 166.5h0M697.5 166.5h0M706.5 166.5h0M715.5 166.5h0M724.5 166.5h0M733.5 166.5h0M742.5 166.5h0M751.5 166.5h0M760.5 166.5h0M769.5 166.5h0M778.5 166.5h0M787.5 166.5h0M796.5 166.5h0M805.5 166.5h0M814.5 166.5h0M823.5 166.5h0M832.5 166.5h0M202.5 175.5h0M211.5 175.5h0M220.5 175.5h0M229.5 175.5h0M274.5 175.5h0M463.5 175.5h0M472.5 175.5h0M481.5 175.5h0M490.5 175.5h0M499.5 175.5h0M508.5 175.5h0M517.5 175.5h0M526.5 175.5h0M535.5 175.5h0M544.5 175.5h0M553.5 175.5h0M562.5 175.5h0M571.5 175.5h0M580.5 175.5h0M589.5 175.5h0M607.5 175.5h0M616.5 175.5h0M625.5 175.5h0M634.5 175.5h0M661.5 175.5h0M670.5 175.5h0M679.5 175.5h0M688.5 175.5h0M697.5 175.5h0M706.5 175.5h0M715.5 175.5h0M724.5 175.5h0M733.5 175.5h0M742.5 175.5h0M751.5 175.5h0M760.5 175.5h0M769.5 175.5h0M778.5 175.5h0M787.5 175.5h0M796.5 175.5h0M805.5 175.5h0M814.5 175.5h0M823.5 175.5h0M832.5 175.5h0M211.5 184.5h0M220.5 184.5h0M274.5 184.5h0M463.5 184.5h0M472.5 184.5h0M481.5 184.5h0M490.5 184.5h0M499.5 184.5h0M508.5 184.5h0M517.5 184.5h0M526.5 184.5h0M535.5 184.5h0M544.5 184.5h0M553.5 184.5h0M562.5 184.5h0M571.5 184.5h0M580.5 184.5h0M589.5 184.5h0M598.5 184.5h0M616.5 184.5h0M625.5 184.5h0M634.5 184.5h0M643.5 184.5h0M652.5 184.5h0M661.5 184.5h0M697.5 184.5h0M706.5 184.5h0M715.5 184.5h0M724.5 184.5h0M733.5 184.5h0M742.5 184.5h0M760.5 184.5h0M769.5 184.5h0M778.5 184.5h0M787.5 184.5h0M796.5 184.5h0M805.5 184.5h0M814.5 184.5h0M67.5 193.5h0M211.5 193.5h0M220.5 193.5h0M229.5 193.5h0M256.5 193.5h0M301.5 193.5h0M463.5 193.5h0M472.5 193.5h0M481.5 193.5h0M490.5 193.5h0M499.5 193.5h0M508.5 193.5h0M517.5 193.5h0M526.5 193.5h0M535.5 193.5h0M544.5 193.5h0M553.5 193.5h0M562.5 193.5h0M571.5 193.5h0M580.5 193.5h0M589.5 193.5h0M598.5 193.5h0M616.5 193.5h0M625.5 193.5h0M634.5 193.5h0M643.5 193.5h0M652.5 193.5h0M706.5 193.5h0M715.5 193.5h0M724.5 193.5h0M733.5 193.5h0M760.5 193.5h0M769.5 193.5h0M778.5 193.5h0M787.5 193.5h0M805.5 193.5h0M229.5 202.5h0M238.5 202.5h0M247.5 202.5h0M454.5 202.5h0M463.5 202.5h0M472.5 202.5h0M481.5 202.5h0M490.5 202.5h0M499.5 202.5h0M508.5 202.5h0M517.5 202.5h0M526.5 202.5h0M535.5 202.5h0M544.5 202.5h0M553.5 202.5h0M562.5 202.5h0M571.5 202.5h0M580.5 202.5h0M589.5 202.5h0M598.5 202.5h0M607.5 202.5h0M625.5 202.5h0M634.5 202.5h0M643.5 202.5h0M706.5 202.5h0M715.5 202.5h0M724.5 202.5h0M778.5 202.5h0M787.5 202.5h0M796.5 202.5h0M265.5 211.5h0M454.5 211.5h0M463.5 211.5h0M472.5 211.5h0M481.5 211.5h0M490.5 211.5h0M499.5 211.5h0M508.5 211.5h0M517.5 211.5h0M526.5 211.5h0M535.5 211.5h0M544.5 211.5h0M553.5 211.5h0M562.5 211.5h0M571.5 211.5h0M580.5 211.5h0M589.5 211.5h0M598.5 211.5h0M607.5 211.5h0M616.5 211.5h0M625.5 211.5h0M715.5 211.5h0M787.5 211.5h0M796.5 211.5h0M265.5 220.5h0M292.5 220.5h0M310.5 220.5h0M319.5 220.5h0M328.5 220.5h0M463.5 220.5h0M472.5 220.5h0M481.5 220.5h0M490.5 220.5h0M499.5 220.5h0M508.5 220.5h0M517.5 220.5h0M526.5 220.5h0M535.5 220.5h0M544.5 220.5h0M553.5 220.5h0M562.5 220.5h0M571.5 220.5h0M580.5 220.5h0M589.5 220.5h0M598.5 220.5h0M607.5 220.5h0M616.5 220.5h0M625.5 220.5h0M634.5 220.5h0M715.5 220.5h0M841.5 220.5h0M292.5 229.5h0M301.5 229.5h0M310.5 229.5h0M319.5 229.5h0M328.5 229.5h0M337.5 229.5h0M472.5 229.5h0M481.5 229.5h0M490.5 229.5h0M499.5 229.5h0M508.5 229.5h0M517.5 229.5h0M526.5 229.5h0M535.5 229.5h0M544.5 229.5h0M553.5 229.5h0M562.5 229.5h0M571.5 229.5h0M580.5 229.5h0M589.5 229.5h0M598.5 229.5h0M607.5 229.5h0M616.5 229.5h0M625.5 229.5h0M634.5 229.5h0M724.5 229.5h0M778.5 229.5h0M850.5 229.5h0M292.5 238.5h0M301.5 238.5h0M310.5 238.5h0M319.5 238.5h0M328.5 238.5h0M337.5 238.5h0M346.5 238.5h0M355.5 238.5h0M535.5 238.5h0M544.5 238.5h0M553.5 238.5h0M562.5 238.5h0M571.5 238.5h0M580.5 238.5h0M589.5 238.5h0M598.5 238.5h0M607.5 238.5h0M616.5 238.5h0M625.5 238.5h0M814.5 238.5h0M823.5 238.5h0M283.5 247.5h0M292.5 247.5h0M301.5 247.5h0M310.5 247.5h0M319.5 247.5h0M328.5 247.5h0M337.5 247.5h0M346.5 247.5h0M355.5 247.5h0M526.5 247.5h0M535.5 247.5h0M544.5 247.5h0M553.5 247.5h0M562.5 247.5h0M571.5 247.5h0M580.5 247.5h0M589.5 247.5h0M598.5 247.5h0M607.5 247.5h0M616.5 247.5h0M778.5 247.5h0M787.5 247.5h0M805.5 247.5h0M814.5 247.5h0M823.5 247.5h0M283.5 256.5h0M292.5 256.5h0M301.5 256.5h0M310.5 256.5h0M319.5 256.5h0M328.5 256.5h0M337.5 256.5h0M346.5 256.5h0M355.5 256.5h0M364.5 256.5h0M373.5 256.5h0M382.5 256.5h0M535.5 256.5h0M544.5 256.5h0M553.5 256.5h0M562.5 256.5h0M571.5 256.5h0M580.5 256.5h0M589.5 256.5h0M598.5 256.5h0M607.5 256.5h0M787.5 256.5h0M832.5 256.5h0M859.5 256.5h0M868.5 256.5h0M877.5 256.5h0M886.5 256.5h0M283.5 265.5h0M292.5 265.5h0M301.5 265.5h0M310.5 265.5h0M319.5 265.5h0M328.5 265.5h0M337.5 265.5h0M346.5 265.5h0M355.5 265.5h0M364.5 265.5h0M373.5 265.5h0M382.5 265.5h0M391.5 265.5h0M400.5 265.5h0M535.5 265.5h0M544.5 265.5h0M553.5 265.5h0M562.5 265.5h0M571.5 265.5h0M580.5 265.5h0M589.5 265.5h0M598.5 265.5h0M607.5 265.5h0M796.5 265.5h0M886.5 265.5h0M895.5 265.5h0M904.5 265.5h0M931.5 265.5h0M283.5 274.5h0M292.5 274.5h0M301.5 274.5h0M310.5 274.5h0M319.5 274.5h0M328.5 274.5h0M337.5 274.5h0M346.5 274.5h0M355.5 274.5h0M364.5 274.5h0M373.5 274.5h0M382.5 274.5h0M391.5 274.5h0M400.5 274.5h0M544.5 274.5h0M553.5 274.5h0M562.5 274.5h0M571.5 274.5h0M580.5 274.5h0M589.5 274.5h0M598.5 274.5h0M607.5 274.5h0M832.5 274.5h0M913.5 274.5h0M292.5 283.5h0M301.5 283.5h0M310.5 283.5h0M319.5 283.5h0M328.5 283.5h0M337.5 283.5h0M346.5 283.5h0M355.5 283.5h0M364.5 283.5h0M373.5 283.5h0M382.5 283.5h0M391.5 283.5h0M544.5 283.5h0M553.5 283.5h0M562.5 283.5h0M571.5 283.5h0M580.5 283.5h0M589.5 283.5h0M598.5 283.5h0M607.5 283.5h0M868.5 283.5h0M877.5 283.5h0M895.5 283.5h0M301.5 292.5h0M310.5 292.5h0M319.5 292.5h0M328.5 292.5h0M337.5 292.5h0M346.5 292.5h0M355.5 292.5h0M364.5 292.5h0M373.5 292.5h0M382.5 292.5h0M391.5 292.5h0M535.5 292.5h0M544.5 292.5h0M553.5 292.5h0M562.5 292.5h0M571.5 292.5h0M580.5 292.5h0M589.5 292.5h0M598.5 292.5h0M607.5 292.5h0M625.5 292.5h0M634.5 292.5h0M850.5 292.5h0M859.5 292.5h0M868.5 292.5h0M877.5 292.5h0M895.5 292.5h0M310.5 301.5h0M319.5 301.5h0M328.5 301.5h0M337.5 301.5h0M346.5 301.5h0M355.5 301.5h0M364.5 301.5h0M373.5 301.5h0M382.5 301.5h0M535.5 301.5h0M544.5 301.5h0M553.5 301.5h0M562.5 301.5h0M571.5 301.5h0M580.5 301.5h0M589.5 301.5h0M625.5 301.5h0M634.5 301.5h0M841.5 301.5h0M850.5 301.5h0M859.5 301.5h0M868.5 301.5h0M877.5 301.5h0M886.5 301.5h0M895.5 301.5h0M904.5 301.5h0M310.5 310.5h0M319.5 310.5h0M328.5 310.5h0M337.5 310.5h0M346.5 310.5h0M355.5 310.5h0M364.5 310.5h0M373.5 310.5h0M382.5 310.5h0M544.5 310.5h0M553.5 310.5h0M562.5 310.5h0M571.5 310.5h0M580.5 310.5h0M589.5 310.5h0M598.5 310.5h0M625.5 310.5h0M823.5 310.5h0M832.5 310.5h0M841.5 310.5h0M850.5 310.5h0M859.5 310.5h0M868.5 310.5h0M877.5 310.5h0M886.5 310.5h0M895.5 310.5h0M904.5 310.5h0M913.5 310.5h0M310.5 319.5h0M319.5 319.5h0M328.5 319.5h0M337.5 319.5h0M346.5 319.5h0M355.5 319.5h0M364.5 319.5h0M544.5 319.5h0M553.5 319.5h0M562.5 319.5h0M571.5 319.5h0M580.5 319.5h0M589.5 319.5h0M823.5 319.5h0M832.5 319.5h0M841.5 319.5h0M850.5 319.5h0M859.5 319.5h0M868.5 319.5h0M877.5 319.5h0M886.5 319.5h0M895.5 319.5h0M904.5 319.5h0M913.5 319.5h0M922.5 319.5h0M301.5 328.5h0M310.5 328.5h0M319.5 328.5h0M328.5 328.5h0M337.5 328.5h0M346.5 328.5h0M355.5 328.5h0M553.5 328.5h0M562.5 328.5h0M571.5 328.5h0M580.5 328.5h0M823.5 328.5h0M832.5 328.5h0M841.5 328.5h0M850.5 328.5h0M859.5 328.5h0M868.5 328.5h0M877.5 328.5h0M886.5 328.5h0M895.5 328.5h0M904.5 328.5h0M913.5 328.5h0M922.5 328.5h0M310.5 337.5h0M319.5 337.5h0M328.5 337.5h0M337.5 337.5h0M346.5 337.5h0M553.5 337.5h0M562.5 337.5h0M571.5 337.5h0M823.5 337.5h0M832.5 337.5h0M841.5 337.5h0M877.5 337.5h0M886.5 337.5h0M895.5 337.5h0M904.5 337.5h0M913.5 337.5h0M922.5 337.5h0M301.5 346.5h0M310.5 346.5h0M319.5 346.5h0M328.5 346.5h0M337.5 346.5h0M886.5 346.5h0M895.5 346.5h0M904.5 346.5h0M913.5 346.5h0M301.5 355.5h0M310.5 355.5h0M319.5 355.5h0M328.5 355.5h0M985.5 355.5h0M994.5 355.5h0M301.5 364.5h0M310.5 364.5h0M904.5 364.5h0M976.5 364.5h0M301.5 373.5h0M310.5 373.5h0M967.5 373.5h0M292.5 382.5h0M301.5 382.5h0M310.5 382.5h0M292.5 391.5h0M301.5 391.5h0M337.5 391.5h0M310.5 400.5h0"/><path class="arc" d="M499.6 104.7Q397.6 43.1 295.6 121.4"/><path class="arc a2" d="M499.6 104.7Q397.1 24.8 294.6 134.8"/><path class="arc a3" d="M499.6 104.7Q548.2 91.9 596.9 159.2"/><path class="ld" d="M499.6 104.7L530 62"/><path class="ld" d="M295.6 121.4L250 80"/><path class="ld" d="M294.6 134.8L240 168"/><path class="ld" d="M596.9 159.2L640 206"/><g class="mp hq" transform="translate(499.6 104.7)"><circle class="pl" r="6"/><circle class="pc" r="5.5"/></g><g class="mp " transform="translate(295.6 121.4)"><circle class="pl" r="6"/><circle class="pc" r="5.5"/></g><g class="mp " transform="translate(294.6 134.8)"><circle class="pl" r="6"/><circle class="pc" r="5.5"/></g><g class="mp " transform="translate(596.9 159.2)"><circle class="pl" r="6"/><circle class="pc" r="5.5"/></g></svg><div class="co hq" style="left:53.0%;top:3.2%;width:19.0%"><div class="ch"><b>London</b><small>United Kingdom</small><em>11</em></div><ul><li><b>7</b><span>chadarim</span></li><li><b>2</b><span>schools</span></li><li><b>2</b><span>batei medrash</span></li></ul></div><div class="co " style="left:7.0%;top:5.8%;width:18.0%"><div class="ch"><b>Montreal</b><small>Canada</small><em>1</em></div><ul><li><b>1</b><span>cheder</span></li></ul></div><div class="co " style="left:6.0%;top:36.3%;width:21.5%"><div class="ch"><b>New York</b><small>United States</small><em>8</em></div><ul><li><b>Williamsburg</b><span>6 chadarim</span></li><li><b>Borough Park</b><span>2 chadarim</span></li></ul></div><div class="co " style="left:63.0%;top:43.7%;width:26.5%"><div class="ch"><b>Israel</b><em>14</em></div><ul><li><b>Bnei Brak</b><span>2 chadarim · 1 school · 3 batei medrash</span></li><li><b>Jerusalem</b><span>2 schools · 3 batei medrash</span></li><li><b>Ashdod</b><span>3 chadarim</span></li></ul></div></div>
-    <div class="mapstats rv"><div><b><span class="count" data-to="34">34</span></b><span>institutions</span></div><div><b>4</b><span>countries</span></div><div><b>7</b><span>cities</span></div><div><b>1</b><span>studio in London</span></div></div></div>
-  </div>
+<div class="nums rv"><div class="w">
+ <div class="n"><b>34</b><span>institutions on our systems</span></div>
+ <div class="n"><b>21</b><span>chadarim</span></div>
+ <div class="n"><b>8</b><span>batei medrash</span></div>
+ <div class="n"><b>5</b><span>schools</span></div>
+</div></div>
 </section>
 
-<div class="trusted">
-  <p>Trusted by businesses and institutions</p>
-  <div class="tq"><div class="tr">
-    <span>GoldClean</span><span>Greenberger's</span><span>Fruitable</span><span>HaPundak HaYehudi</span><span>21 Chadarim</span><span>8 Batei Medrash</span><span>5 Schools</span>
-    <span>GoldClean</span><span>Greenberger's</span><span>Fruitable</span><span>HaPundak HaYehudi</span><span>21 Chadarim</span><span>8 Batei Medrash</span><span>5 Schools</span>
-  </div></div>
-</div>
+<section id="map" class="dark globe-sec"><div class="w">
+ <div class="head rv"><div><div class="label">Where it's used</div><h2 style="margin-top:16px">London, New York,<br>Montreal <em>and Israel.</em></h2></div><p>Every one of these institutions was set up from London, and that's where the support comes from too. It moves around each place on its own, or you can drag it.</p></div>
+ <div class="globe-wrap rv"><div class="gcredit">Imagery © Esri</div><div id="globe" aria-label="Globe showing where NC Graphics systems are used: London 11, New York 8, Montreal 1, Israel 14"></div>
+  <noscript><p>London 11 · New York 8 · Montreal 1 · Israel 14</p></noscript></div>
+ <div class="gsum rv"><div><b>11</b><span>London</span><small>7 chadarim · 2 schools · 2 batei medrash</small></div><div><b>8</b><span>New York</span><small>Williamsburg 6 · Borough Park 2</small></div><div><b>1</b><span>Montreal</span><small>1 cheder</small></div><div><b>14</b><span>Israel</span><small>Bnei Brak 6 · Jerusalem 5 · Ashdod 3</small></div></div>
+</div></section>
 
-<section id="numbers" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="nums">
-      <div class="num rv"><b><span class="count" data-to="34">34</span></b><span>institutions run on our systems</span></div>
-      <div class="num rv"><b><span class="count" data-to="21">21</span></b><span>chadarim</span></div>
-      <div class="num rv"><b><span class="count" data-to="8">8</span></b><span>batei medrash</span></div>
-      <div class="num rv"><b><span class="count" data-to="5">5</span></b><span>schools</span></div>
-    </div>
-  </div>
-</section>
+<section id="services" style="padding-top:0"><div class="w">
+ <div class="head rv"><div><div class="label">What I do</div><h2 style="margin-top:16px">What you can <em>order.</em></h2></div><p>Most clients start with one of these. Some end up with all four.</p></div>
+ <div class="svc rv">
+  <a class="r" href="#systems"><span class="no">01</span><h3>Management systems</h3><p>For offices still working from Excel or an old Access database. Students, families, members, payments and reports in one place.</p><span class="go">→</span></a>
+  <a class="r" href="#work"><span class="no">02</span><h3>Websites</h3><p>Business websites that load fast and work properly on a phone, with bookings or orders if you need them. English or Hebrew.</p><span class="go">→</span></a>
+  <a class="r" href="#contact"><span class="no">03</span><h3>Graphic design</h3><p>Logos, ads, banners, fundraising prospectuses and status videos.</p><span class="go">→</span></a>
+  <a class="r" href="#process"><span class="no">04</span><h3>Support</h3><p>After launch I stay on hand for maintenance and support, so you're not left on your own with it.</p><span class="go">→</span></a>
+ </div>
+</div></section>
 
-<section id="services">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">What we do</span><h2>Everything your organisation needs online, <span class="acc">in one place.</span></h2><p class="lede">A website brings people in, a system runs the day-to-day, and good design makes both feel like yours.</p></div>
-    <div class="cards">
-      <article class="card rv"><span class="ic"><svg><use href="#i-sys"/></svg></span><h3>Management systems</h3><p>Custom software built around how you already work: students, members, payments, donations, reports. Replaces Access databases and spreadsheets.</p><ul><li>Finance &amp; payments</li><li>Students, members &amp; families</li><li>Reports &amp; PDF statements</li></ul></article>
-      <article class="card rv"><span class="ic"><svg><use href="#i-web"/></svg></span><h3>Websites</h3><p>Fast, mobile-friendly websites that explain what you do and turn visitors into enquiries, orders and bookings.</p><ul><li>Business websites</li><li>Online ordering &amp; bookings</li><li>English &amp; Hebrew (RTL)</li></ul><a href="/web-design-london/" style="color:var(--acc);font-weight:700;text-decoration:none">Web design in London →</a></article>
-      <article class="card rv"><span class="ic"><svg><use href="#i-pen"/></svg></span><h3>Brand design</h3><p>Logos, brand identity, print and digital graphics, from a business logo to a full fundraising prospectus.</p><ul><li>Logos &amp; identity</li><li>Prospectuses &amp; print</li><li>Event &amp; social graphics</li></ul></article>
-    </div>
-  </div>
-</section>
+<section id="systems" class="dark"><div class="w">
+ <div class="head rv"><div><div class="label">The systems</div><h2 style="margin-top:16px">Already running in<br><em>34 institutions.</em></h2></div><p>Each one is set up for that institution, with its own logo, colours and the things it actually uses. The demos use made-up names and numbers.</p></div>
+ <div class="sys rv"><div><div class="k">Cheder system · Hebrew</div><h3>Cheder management</h3><div class="cnt"><b>21</b>chadarim already use it</div><p>Students, tests, attendance and behaviour, a Hebrew calendar, and reports for parents that are ready to print.</p><div class="tags"><span>Students</span><span>Tests</span><span>Attendance</span><span>Parent reports</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/cheder/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/cheder-management-system/">About</a></div></div><a class="img" href="/demo/cheder/"><img src="img/cheder.webp" alt="Cheder system" loading="lazy"></a></div>
+ <div class="sys flip rv"><div><div class="k">Finance system · Hebrew</div><h3>Beis Medrash finance</h3><div class="cnt"><b>8</b>batei medrash already use it</div><p>Aliyos, member balances, payments, expenses, suppliers and simchas. Made to replace the old Access database and the Excel sheets.</p><div class="tags"><span>Member balances</span><span>Payments</span><span>Expenses</span><span>Simchas</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/beis-medrash/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/synagogue-finance-system/">About</a></div></div><a class="img" href="/demo/beis-medrash/"><img src="img/beismedrash.webp" alt="Beis Medrash finance system" loading="lazy"></a></div>
+ <div class="sys rv"><div><div class="k">Finance system · English</div><h3>School finance</h3><div class="cnt"><b>5</b>schools already use it</div><p>Families and fees, with each payment split between tuition, transport and refunds. Plus staff, payroll and donations.</p><div class="tags"><span>Families</span><span>Fees &amp; billing</span><span>Payroll</span><span>Donations</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/school/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/school-finance-system/">About</a></div></div><a class="img" href="/demo/school/"><img src="img/finance.webp" alt="School finance system" loading="lazy"></a></div>
+</div></section>
 
-<section id="systems" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Management systems</span><h2>Systems that institutions <span class="acc">use every day.</span></h2><p class="lede">Private systems with secure login. Each one is set up and designed around the needs of the institution using it.</p></div>
-    <div>
-      <article class="sys">
-        <div class="shot rv"><div class="scr"><div class="bar"><i></i><i></i><i></i><em>Cheder management system</em><span class="priv">Private</span></div><a href="/demo/cheder/" aria-label="Open the cheder system demo"><img loading="lazy" decoding="async" src="img/cheder.webp" width="1600" height="1000" alt="Cheder management dashboard"></a></div><div class="chip k1"><span class="d"><svg width="15" height="15"><use href="#i-check"/></svg></span><span>Personal design<small>for every cheder</small></span></div><div class="chip k2"><span class="d"><svg width="15" height="15"><use href="#i-lock"/></svg></span><span>Staff login only</span></div></div>
-        <div class="rv"><span class="tag">Cheder system · Hebrew</span><h3>Cheder management</h3><p>Students, tests, attendance, behaviour and reports for parents, all in one place. Every cheder gets its own personal design, shaped around its needs.</p><div class="big"><b><span class="count" data-to="21">21</span></b><span>chadarim already use this system</span></div><div class="pills"><span class="pill">Students</span><span class="pill">Tests &amp; marks</span><span class="pill">Attendance</span><span class="pill">Parent reports</span><span class="pill">Hebrew calendar</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-p" style="min-height:44px" href="/demo/cheder/">Try the live demo <span class="ar">→</span></a><a class="btn btn-g" style="min-height:44px" href="/cheder-management-system/">About the cheder system</a></div></div>
-      </article>
-      <article class="sys">
-        <div class="shot rv"><div class="scr"><div class="bar"><i></i><i></i><i></i><em>Beis Medrash finance system</em><span class="priv">Private</span></div><a href="/demo/beis-medrash/" aria-label="Open the demo"><img loading="lazy" decoding="async" src="img/beismedrash.webp" width="1600" height="1000" alt="Beis Medrash finance dashboard"></a></div><div class="chip k1"><span class="d"><svg width="15" height="15"><use href="#i-chart"/></svg></span><span>Charts &amp; reports</span></div><div class="chip k2"><span class="d"><svg width="15" height="15"><use href="#i-check"/></svg></span><span>Replaces Access</span></div></div>
-        <div class="rv"><span class="tag">Finance system · Hebrew</span><h3>Beis Medrash finance</h3><p>Members and balances, payments, expenses, suppliers, simchas and reports, replacing old Access databases and spreadsheets.</p><div class="big"><b><span class="count" data-to="8">8</span></b><span>batei medrash already use this system</span></div><div class="pills"><span class="pill">Member balances</span><span class="pill">Payments</span><span class="pill">Expenses</span><span class="pill">Simchas</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-p" style="min-height:44px" href="/demo/beis-medrash/">Try the live demo <span class="ar">→</span></a><a class="btn btn-g" style="min-height:44px" href="/synagogue-finance-system/">About the shul finance system</a></div></div>
-      </article>
-      <article class="sys">
-        <div class="shot rv"><div class="scr"><div class="bar"><i></i><i></i><i></i><em>School finance system</em><span class="priv">Private</span></div><a href="/demo/school/" aria-label="Open the demo"><img loading="lazy" decoding="async" src="img/finance.webp" width="1600" height="1000" alt="School finance dashboard"></a></div><div class="chip k1"><span class="d"><svg width="15" height="15"><use href="#i-check"/></svg></span><span>Payment splitting</span></div><div class="chip k2"><span class="d"><svg width="15" height="15"><use href="#i-lock"/></svg></span><span>Admin only</span></div></div>
-        <div class="rv"><span class="tag">Finance system · English</span><h3>School finance</h3><p>Families, fees and payments split between tuition, transport and refunds, plus staff, donations and reports.</p><div class="big"><b><span class="count" data-to="5">5</span></b><span>schools already use this system</span></div><div class="pills"><span class="pill">Families</span><span class="pill">Fees &amp; billing</span><span class="pill">Payroll</span><span class="pill">Donations</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-p" style="min-height:44px" href="/demo/school/">Try the live demo <span class="ar">→</span></a><a class="btn btn-g" style="min-height:44px" href="/school-finance-system/">About the school finance system</a></div></div>
-      </article>
-    </div>
-  </div>
-</section>
+<section id="work"><div class="w">
+ <div class="head rv"><div><div class="label">Websites</div><h2 style="margin-top:16px">A couple of sites<br><em>I've built.</em></h2></div></div>
+ <div class="sites rv">
+  <a class="site" href="https://goldclean.uk" target="_blank" rel="noopener"><div class="im"><img src="img/goldclean.webp" alt="GoldClean website" loading="lazy"></div><div class="t"><h3>GoldClean</h3><span>Laundry service · Bookings ↗</span></div></a>
+  <a class="site" href="https://nachmancohen.com" target="_blank" rel="noopener"><div class="im"><img src="img/nachmancohen.webp" alt="Nachman Cohen website" loading="lazy"></div><div class="t"><h3>Nachman Cohen</h3><span>Artist website · Hebrew ↗</span></div></a>
+ </div>
+ <div class="logos rv"><span class="label">Also worked with</span><img src="img/logos/greenbergers.webp" alt="Greenberger's"><img src="img/logos/fruitable.webp" alt="Fruitable"><img src="img/logos/pundak.webp" alt="HaPundak HaYehudi"><img src="img/logos/siyum.webp" alt="Siyum"><img class="tall" src="img/logos/bnos-leah-esther.webp" alt="Bnos Leah Esther"><img class="tall" src="img/logos/tt-vizhnitz.webp" alt="Talmud Torah Vizhnitz"><img class="tall" src="img/logos/bm-vizhnitz-london.webp" alt="Beis Hamedrash Vizhnitz London"><img class="tall" src="img/logos/vizhnitz-eretz-yisrael.webp" alt="Vizhnitz Eretz Yisrael"><img class="tall" src="img/logos/vizhnitz-world.webp" alt="Vizhnitz World Center"><img class="tall" src="img/logos/tt-montreal.webp" alt="Talmud Torah Montreal"></div>
+</div></section>
 
-<section id="clients" style="padding-bottom:0"><div class="wrap"><div class="head rv"><span class="eyebrow">What clients say</span><h2>In their <span class="acc">own words.</span></h2></div><div class="deck rv" id="deck" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
-<div class="dk-stage" id="dkStage" aria-live="polite"><figure class="quote"><blockquote><p class="main">“NC Graphics has made a huge difference to our business. Since launching our website, we’ve gained around 50 additional orders per week. Google brings local customers directly to us, and the website makes ordering incredibly easy. We’re extremely happy with the results and highly recommend NC Graphics!”</p></blockquote><figcaption class="by"><span class="av">G</span><span><b>GoldClean</b><small>Laundry service, Stamford Hill · <a href="https://goldclean.uk" style="color:var(--acc);text-decoration:none">goldclean.uk</a></small></span></figcaption></figure><figure class="quote"><blockquote><p class="he" lang="he">״האתר עשה לנו סדר אמיתי בכל המערכת. ההורים מקבלים דו״ח מסודר, ברור ויפה על הילד, וזה בדיוק היופי שבמערכת. השירות של NC Graphics הוא 10/10, אנחנו מרוצים מאוד וממליצים בחום!״</p><p class="en">“The system brought real order to everything we do. Parents receive a clear, organised and beautiful report on their child, and that is exactly the beauty of the system. NC Graphics' service is 10/10. We are very happy and warmly recommend them!”</p></blockquote><figcaption class="by"><span class="av">ח</span><span><b>Cheder · London</b><small>Uses our Cheder management system</small></span></figcaption></figure><figure class="quote"><blockquote><p class="he" lang="he">״מאז שעברנו לעבוד עם האתר של NC Graphics, הכול הפך להרבה יותר פשוט ומסודר. נחסך לנו המון זמן והתעסקות, והכול נמצא במקום אחד ונגיש לצוות ולהורים. שירות מקצועי, מהיר ואמין. בהחלט ממליצים!״</p><p class="en">“Since we started working with the NC Graphics system, everything has become much simpler and more organised. It has saved us a huge amount of time and hassle, and everything is in one place, accessible to staff and parents. Professional, fast and reliable service. Highly recommended!”</p></blockquote><figcaption class="by"><span class="av">ח</span><span><b>Cheder · Montreal, Canada</b><small>Uses our Cheder management system</small></span></figcaption></figure><figure class="quote"><blockquote><p class="main">“The new finance system has made a huge difference to the way we manage our institution. Payments, expenses and accounts are now organised in one place, making everything much easier to track and manage. It saves us valuable time and gives us much better control over our finances. Excellent system and outstanding service from NC Graphics. Highly recommended!”</p></blockquote><figcaption class="by"><span class="av">S</span><span><b>Girls' School · London</b><small>Uses our School finance system</small></span></figcaption></figure><figure class="quote"><blockquote><p class="he" lang="he">״אני מאוד מאוד נהנה. לדוגמא, אני לא צריך לשבת במחשב הרבה זמן לעדכן דברים. אני יודע בדיוק את כל ההכנסות וכל ההוצאות, הכל ברור וכולם נהנים מזה.״</p><p class="en">“I really enjoy it. I don't need to sit at the computer for hours to update things, I know exactly where all the income and expenses stand, everything is clear, and everyone is happy with it.”</p></blockquote><figcaption class="by"><span class="av">ב</span><span><b>Gabbai · Beis Medrash, London</b><small>Uses our Beis Medrash finance system</small></span></figcaption></figure></div>
-<div class="dk-nav"><button class="dk-btn" id="dkPrev" type="button" aria-label="Previous testimonial">←</button><div class="dk-dots" id="dkDots"></div><button class="dk-btn" id="dkNext" type="button" aria-label="Next testimonial">→</button></div>
-</div></div></section>
+<section id="clients" style="padding-top:0"><div class="w">
+ <div class="head rv"><div><div class="label">From clients</div><h2 style="margin-top:16px">What they <em>told us.</em></h2></div></div>
+ <div class="quotes rv">
+  <div class="q"><blockquote>“Since launching our website, we’ve gained around 50 additional orders per week. Google brings local customers directly to us, and the website makes ordering incredibly easy.”</blockquote><div class="by"><b>GoldClean</b> · Laundry service, Stamford Hill</div></div>
+  <div class="q"><blockquote>“The system brought real order to everything we do. Parents receive a clear, organised and beautiful report on their child. NC Graphics' service is 10/10.”</blockquote><div class="by"><b>Cheder · London</b> · Uses our cheder management system</div></div>
+ </div>
+</div></section>
 
-<section id="websites">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Websites</span><h2>Live websites. <span class="acc">Open them and try.</span></h2></div>
-    <div class="webs">
-      <a class="web rv" href="https://goldclean.uk"><div class="im"><img loading="lazy" decoding="async" src="img/goldclean.webp" width="1600" height="1000" alt="GoldClean website"></div><div class="t"><div><b>GoldClean</b><small>Laundry service · Bookings</small></div><span class="go">↗</span></div></a>
-      <a class="web rv" href="https://nachmancohen.com"><div class="im"><img loading="lazy" decoding="async" src="img/nachmancohen.webp" width="1600" height="1000" alt="Nachman Cohen website"></div><div class="t"><div><b>Nachman Cohen</b><small>Artist website · Hebrew</small></div><span class="go">↗</span></div></a>
-    </div>
-  </div>
-</section>
+<section id="process" style="background:var(--paper2)"><div class="w">
+ <div class="head rv"><div><div class="label">How it works</div><h2 style="margin-top:16px">How a project <em>goes.</em></h2></div></div>
+ <div class="three rv">
+  <div><div class="no">01</div><h3>We talk</h3><p>You tell me what you need. I come back with a plan and a fixed price.</p></div>
+  <div><div class="no">02</div><h3>I build it</h3><p>You see it early, and we change things as we go until it fits.</p></div>
+  <div><div class="no">03</div><h3>It goes live</h3><p>I show your team how to use it and stay on hand afterwards.</p></div>
+ </div>
+ <div class="label rv" style="margin-top:70px">Your data</div><div class="sec rv" style="margin-top:18px">
+  <div><b>Encrypted</b><span>Every site and system runs on HTTPS.</span></div>
+  <div><b>Only their part</b><span>Access rules decide who sees what.</span></div>
+  <div><b>Protected logins</b><span>Passwords never stored in plain text.</span></div>
+  <div><b>Backed up</b><span>Automatic backups keep your records safe.</span></div>
+  <div><b>GDPR in mind</b><span>We collect only what you need.</span></div>
+  <div><b>Private by default</b><span>Internal systems are never public.</span></div>
+ </div>
+</div></section>
 
-<section id="security" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Secure by design</span><h2>Your data, <span class="acc">properly protected.</span></h2><p class="lede">Our systems handle payments, donations and family records, so security is part of the plan from day one.</p></div>
-    <div class="secg">
-      <div class="sec rv"><span class="ic"><svg><use href="#i-lock"/></svg></span><div><h3>Encrypted</h3><p>Every site and system runs on HTTPS.</p></div></div>
-      <div class="sec rv"><span class="ic"><svg><use href="#i-eye"/></svg></span><div><h3>Only their part</h3><p>Access rules decide who sees what.</p></div></div>
-      <div class="sec rv"><span class="ic"><svg><use href="#i-key"/></svg></span><div><h3>Protected logins</h3><p>Passwords never stored in plain text; two-step login available.</p></div></div>
-      <div class="sec rv"><span class="ic"><svg><use href="#i-cloud"/></svg></span><div><h3>Backed up</h3><p>Automatic backups keep your records safe.</p></div></div>
-      <div class="sec rv"><span class="ic"><svg><use href="#i-shield"/></svg></span><div><h3>GDPR in mind</h3><p>We collect only what you need.</p></div></div>
-      <div class="sec rv"><span class="ic"><svg><use href="#i-sys"/></svg></span><div><h3>Private by default</h3><p>Internal systems are never public.</p></div></div>
-    </div>
-  </div>
-</section>
+<section id="pricing"><div class="w">
+ <div class="head rv"><div><div class="label">Pricing</div><h2 style="margin-top:16px">Prices, <em>starting from.</em></h2></div><p>These are starting prices. You get an exact quote after we talk.</p></div>
+ <div class="plans rv">
+  <div class="plan"><h3>Essentials</h3><div class="from">From</div><div class="pr">£1,590</div><ul><li>Up to 5 pages</li><li>Mobile-friendly design</li><li>Contact &amp; WhatsApp links</li><li>Domain guidance</li><li>Basic SEO</li></ul><a class="btn b-line" href="https://wa.me/447435952083?text=Hi%20Nachman%2C%20I%27d%20like%20a%20quote%20for%20the%20Essentials%20package%20%28from%20%C2%A31%2C590%29.%0A%0AMy%20business%20/%20organisation%3A%0AWhat%20I%20need%3A%0A%0AThanks" target="_blank" rel="noopener">Get a quote</a></div>
+  <div class="plan hi"><h3>Business Presence</h3><div class="from">From</div><div class="pr">£2,500</div><ul><li>Everything in Essentials</li><li>Custom sections</li><li>Booking or enquiry flow</li><li>Business email</li><li>Basic admin</li></ul><a class="btn b-coral" href="https://wa.me/447435952083?text=Hi%20Nachman%2C%20I%27d%20like%20a%20quote%20for%20the%20Business%20Presence%20package%20%28from%20%C2%A32%2C500%29.%0A%0AMy%20business%20/%20organisation%3A%0AWhat%20I%20need%3A%0A%0AThanks" target="_blank" rel="noopener">Get a quote</a></div>
+  <div class="plan"><h3>Custom Systems</h3><div class="from">From</div><div class="pr">£4,000</div><ul><li>Bespoke website &amp; system</li><li>Orders or bookings workflow</li><li>Management dashboard</li><li>Invoices &amp; PDFs</li><li>Payment integration</li></ul><a class="btn b-line" href="https://wa.me/447435952083?text=Hi%20Nachman%2C%20I%27d%20like%20a%20quote%20for%20the%20Custom%20Systems%20package%20%28from%20%C2%A34%2C000%29.%0A%0AMy%20business%20/%20organisation%3A%0AWhat%20I%20need%3A%0A%0AThanks" target="_blank" rel="noopener">Get a quote</a></div>
+ </div>
+ <p class="pnote rv">Maintenance and support from £30 a month. Hosting, subscriptions and extra features are quoted separately.</p>
+</div></section>
 
-<section id="process">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">How we work</span><h2>Simple process. <span class="acc">Serious detail.</span></h2></div>
-    <div class="steps">
-      <div class="step rv"><span class="n">01</span><h3>Discover</h3><p>We listen and map out what you need. You get a clear plan and a fixed quote.</p></div>
-      <div class="step rv"><span class="n">02</span><h3>Design &amp; build</h3><p>You see real progress early and often, and every change is made with you.</p></div>
-      <div class="step rv"><span class="n">03</span><h3>Launch &amp; support</h3><p>We put it live, show your team how it works and stay on hand with monthly support.</p></div>
-    </div>
-  </div>
-</section>
+<section id="faq" style="padding-top:0"><div class="w">
+ <div class="head rv"><div><div class="label">Questions</div><h2 style="margin-top:16px">Common <em>questions.</em></h2></div></div>
+ <div class="faq rv"><details><summary>How much does it cost?</summary><p>Websites start from £1,590 for up to five pages, business websites from £2,500, and bespoke websites and management systems from £4,000. Every project gets a fixed quote after our first conversation.</p></details><details><summary>What does the £30 a month cover?</summary><p>Maintenance and support: keeping your website or system running, fixing problems and helping your team. New features after the build are quoted in advance and only built once you approve.</p></details><details><summary>Can you move our data from Access or Excel?</summary><p>Yes. Our systems are designed to replace old Access databases and Excel sheets, so your existing records come with you.</p></details><details><summary>Is our data secure?</summary><p>Yes. Systems are private by default, run on HTTPS, and only people with a login can see them. Access rules decide who sees what, so staff only see what they need.</p></details><details><summary>Will the system look and work the way we need?</summary><p>Yes. Every institution gets its own setup and its own design, shaped around how you already work.</p></details><details><summary>Hebrew or English?</summary><p>Both. We build in English, in Hebrew with full right-to-left support and the Hebrew calendar, or in both languages.</p></details><details><summary>Can we try a system before we decide?</summary><p>Yes. Open the live demo of the cheder, beis medrash or school finance system and click around. All names and numbers in the demos are examples.</p></details><details><summary>Can we add features later?</summary><p>Yes. Any addition is priced in advance, so there are no surprises, and it is built only after you approve the quote.</p></details><details><summary>How do we start?</summary><p>Send us a message on WhatsApp or by email and tell us what you need. We will come back with a plan and a fixed quote.</p></details></div>
+</div></section>
+</main>
 
-<section id="pricing">
-  <div class="wrap">
-    <div class="head c rv"><span class="eyebrow">Pricing</span><h2>Clear prices. <span class="acc">No surprises.</span></h2><p class="lede">Starting prices to help you plan. Every project gets its own fixed quote after our first conversation.</p></div>
-    <div class="packs">
-      <div class="pack rv"><h3>Essentials</h3><div><div class="from">From</div><div class="price">£1,590</div></div><ul><li>Up to 5 pages</li><li>Mobile-friendly design</li><li>Contact &amp; WhatsApp links</li><li>Domain guidance</li><li>Basic SEO</li></ul><a class="btn btn-g" href="https://wa.me/447435952083?text=Hi%20Nachman%2C%20I%27d%20like%20a%20quote%20for%20the%20Essentials%20package%20%28from%20%C2%A31%2C590%29.%0A%0AMy%20business%20/%20organisation%3A%0AWhat%20I%20need%3A%0A%0AThanks" target="_blank" rel="noopener">Get a quote</a></div>
-      <div class="pack lead rv"><h3>Business Presence</h3><div><div class="from">From</div><div class="price">£2,500</div></div><ul><li>Everything in Essentials</li><li>Custom sections</li><li>Booking or enquiry flow</li><li>Business email</li><li>Basic admin</li></ul><a class="btn btn-p" href="https://wa.me/447435952083?text=Hi%20Nachman%2C%20I%27d%20like%20a%20quote%20for%20the%20Business%20Presence%20package%20%28from%20%C2%A32%2C500%29.%0A%0AMy%20business%20/%20organisation%3A%0AWhat%20I%20need%3A%0A%0AThanks" target="_blank" rel="noopener">Get a quote</a></div>
-      <div class="pack rv"><h3>Custom Systems</h3><div><div class="from">From</div><div class="price">£4,000</div></div><ul><li>Bespoke website &amp; system</li><li>Orders or bookings workflow</li><li>Management dashboard</li><li>Invoices &amp; PDFs</li><li>Payment integration</li></ul><a class="btn btn-g" href="https://wa.me/447435952083?text=Hi%20Nachman%2C%20I%27d%20like%20a%20quote%20for%20the%20Custom%20Systems%20package%20%28from%20%C2%A34%2C000%29.%0A%0AMy%20business%20/%20organisation%3A%0AWhat%20I%20need%3A%0A%0AThanks" target="_blank" rel="noopener">Get a quote</a></div>
-    </div>
-    <p class="note rv">Maintenance and support from £30 a month. Hosting, subscriptions and extra features are quoted separately.</p>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="head c rv"><span class="eyebrow">Questions</span><h2>Good questions, <span class="acc">straight answers.</span></h2></div>
-    <div class="faq rv"><details><summary>How much does it cost?</summary><p>Websites start from £1,590 for up to five pages, business websites from £2,500, and bespoke websites and management systems from £4,000. Every project gets a fixed quote after our first conversation.</p></details><details><summary>What does the £30 a month cover?</summary><p>Maintenance and support: keeping your website or system running, fixing problems and helping your team. New features after the build are quoted in advance and only built once you approve.</p></details><details><summary>Can you move our data from Access or Excel?</summary><p>Yes. Our systems are designed to replace old Access databases and Excel sheets, so your existing records come with you.</p></details><details><summary>Is our data secure?</summary><p>Yes. Systems are private by default, run on HTTPS, and only people with a login can see them. Access rules decide who sees what, so staff only see what they need.</p></details><details><summary>Will the system look and work the way we need?</summary><p>Yes. Every institution gets its own setup and its own design, shaped around how you already work.</p></details><details><summary>Hebrew or English?</summary><p>Both. We build in English, in Hebrew with full right-to-left support and the Hebrew calendar, or in both languages.</p></details><details><summary>Can we try a system before we decide?</summary><p>Yes. Open the live demo of the cheder, beis medrash or school finance system and click around. All names and numbers in the demos are examples.</p></details><details><summary>Can we add features later?</summary><p>Yes. Any addition is priced in advance, so there are no surprises, and it is built only after you approve the quote.</p></details><details><summary>How do we start?</summary><p>Send us a message on WhatsApp or by email and tell us what you need. We will come back with a plan and a fixed quote.</p></details></div>
-  </div>
-</section>
-<section class="contact" id="contact" style="padding-top:0">
-  <div class="wrap">
-    <div class="cbox rv">
-      <div><span class="eyebrow">Let's talk</span><h2 style="margin-top:18px">Ready to start your project?</h2><p class="lede" style="margin-top:14px">Leave your details and we'll get back to you with a clear plan and a fixed quote. Or message us directly:</p>
-        <div class="cdet"><a href="tel:+447435952083">+44 7435 952083</a><a href="mailto:ncgraphics2023@gmail.com">ncgraphics2023@gmail.com</a><span>@ncgraphics.design</span></div>
-        <div class="cta" style="margin-top:22px;flex-direction:row;flex-wrap:wrap"><a class="btn btn-g" style="width:auto" href="https://wa.me/447435952083" target="_blank" rel="noopener">WhatsApp us <span class="ar">→</span></a><a class="btn btn-g" style="width:auto" href="https://instagram.com/ncgraphics.design" target="_blank" rel="noopener">Instagram</a></div></div>
-      <form class="lead" id="leadForm" novalidate>
-        <h3>Leave your details</h3>
-        <div class="lf2"><label>Name *<input name="name" required autocomplete="name" maxlength="100"></label><label>Organisation<input name="org" autocomplete="organization" maxlength="150"></label></div>
-        <div class="lf2"><label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="150"></label></div>
-        <label>I'm interested in<select name="need"><option>A new website</option><option>Cheder management system</option><option>Beis Medrash finance system</option><option>School finance system</option><option>A custom system</option><option>Logo &amp; graphic design</option><option>Something else</option></select></label>
-        <label>Message<textarea name="message" rows="3" maxlength="3000" placeholder="Tell us a little about what you need"></textarea></label>
-        <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-        <button class="btn btn-p" type="submit">Send my details <span class="ar">→</span></button>
-        <p class="lmsg" id="leadMsg" role="status"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap"><a class="logo" href="#top"><img src="img/nc-logo.svg" alt="NC Graphics – Design &amp; Digital" width="990" height="232"></a><div class="flinks" style="display:flex;gap:18px;flex-wrap:wrap"><a style="text-decoration:none" href="/web-design-london/">Web design London</a><a style="text-decoration:none" href="/cheder-management-system/">Cheder management system</a><a style="text-decoration:none" href="/synagogue-finance-system/">Synagogue finance system</a><a style="text-decoration:none" href="/school-finance-system/">School finance system</a></div><span>© 2026 NC Graphics · Websites, systems &amp; design · London</span></div>
-</footer>
+<section class="contact" id="contact"><div class="w">
+ <div class="big rv">Let's <em>talk.</em></div>
+ <div class="cgrid">
+  <div class="cinfo rv"><p>Send me your details and I'll get back to you within 3 business days. Or just send a WhatsApp.</p>
+   <div class="lnk"><a href="https://wa.me/447435952083" target="_blank" rel="noopener">WhatsApp · +44 7435 952083 <span>↗</span></a><a href="mailto:ncgraphics2023@gmail.com">ncgraphics2023@gmail.com <span>↗</span></a><a href="https://instagram.com/ncgraphics.design" target="_blank" rel="noopener">Instagram · @ncgraphics.design <span>↗</span></a></div></div>
+  <form class="lead rv" id="leadForm" novalidate>
+   <div class="two"><label>Name *<input name="name" required autocomplete="name" maxlength="100"></label><label>Organisation<input name="org" autocomplete="organization" maxlength="150"></label></div>
+   <div class="two"><label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="150"></label></div>
+   <label>I'm interested in<select name="need"><option>A new website</option><option>Cheder management system</option><option>Beis Medrash finance system</option><option>School finance system</option><option>A custom system</option><option>Logo &amp; graphic design</option><option>Something else</option></select></label>
+   <label>Message<textarea name="message" rows="3" maxlength="3000" placeholder="Tell us a little about what you need"></textarea></label>
+   <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+   <button class="btn b-coral" type="submit">Send <span class="arr">→</span></button>
+   <p class="lmsg" id="leadMsg" role="status"></p>
+  </form>
+ </div>
+</div></section>
+<footer><div class="w"><img src="img/nc-logo.svg" alt="NC Graphics"><nav><a href="/web-design-london/">Web design London</a><a href="/cheder-management-system/">Cheder system</a><a href="/synagogue-finance-system/">Synagogue finance</a><a href="/school-finance-system/">School finance</a></nav><span>© 2026 NC Graphics · London</span></div></footer>
 
 <script>
-(function(){
-  var root=document.documentElement;root.classList.add('js');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
-
-
-  /* reveal */
-  var rv=[].slice.call(document.querySelectorAll('.rv'));
-  if('IntersectionObserver' in window&&!reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px 25% 0px'});
-    rv.forEach(function(el){io.observe(el);});
-  }else rv.forEach(function(el){el.classList.add('in');});
-
-  /* counters */
-  [].forEach.call(document.querySelectorAll('.count'),function(c){var to=+c.dataset.to;if(reduce||!('IntersectionObserver' in window))return;
-    var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);},{threshold:.5});o.observe(c);});
-
-
-  /* 3D tilt + glare on cards */
-  if(fine&&!reduce)[].forEach.call(document.querySelectorAll('.card,.sec,.pack,.web,.num,.step'),function(el){
-    el.classList.add('t3d');if(getComputedStyle(el).position==='static')el.style.position='relative';
-    var g=document.createElement('span');g.className='glare';el.appendChild(g);var raf=0,ev=null;
-    el.addEventListener('mousemove',function(e){ev=e;if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
-      el.classList.add('tilting');el.style.transform='perspective(900px) rotateX('+((.5-y)*14)+'deg) rotateY('+((x-.5)*16)+'deg) translateY(-6px)';el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%');});});
-    el.addEventListener('mouseleave',function(){el.classList.remove('tilting');el.style.transform='';});
-  });
-
-  /* 3D particle wave behind the hero (plain WebGL, starts after load, pauses off-screen) */
-  (function(){var cv=document.getElementById('wave');if(!cv)return;
-    function init(){var gl=cv.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power'});if(!gl)return;
-      var small=innerWidth<760,NX=small?60:110,NZ=small?34:55,pts=new Float32Array(NX*NZ*2),k=0;
-      for(var i=0;i<NX;i++)for(var j=0;j<NZ;j++){pts[k++]=i/(NX-1)*2-1;pts[k++]=j/(NZ-1);}
-      var vs='attribute vec2 p;uniform float t;uniform vec2 m;uniform float asp;uniform float ps;varying float a;varying float h;'+
-        'void main(){float x=p.x*7.0;float z=p.y*9.0+1.2;'+
-        'float y=sin(x*0.9+t*0.9)*0.28+cos(z*1.1-t*0.7)*0.22+sin((x+z)*0.6+t*0.5)*0.18;h=y;'+
-        'vec3 q=vec3(x-m.x*0.8,y-0.95+m.y*0.25,z);'+
-        'float c=cos(0.32),s=sin(0.32);q=vec3(q.x,q.y*c-q.z*s,q.y*s+q.z*c);'+
-        'float zz=q.z+2.2;gl_Position=vec4(q.x/(zz*asp)*1.6,q.y/zz*1.6+0.05,0.0,1.0);'+
-        'gl_PointSize=ps*(3.2/zz);a=clamp(1.0-p.y,0.0,1.0)*smoothstep(0.0,0.25,p.y)*smoothstep(1.0,0.75,abs(p.x));}';
-      var fs='precision mediump float;varying float a;varying float h;uniform vec2 rs;uniform float mob;void main(){vec2 d=gl_PointCoord-0.5;float r=dot(d,d);if(r>0.25)discard;'+
-        'float fd=mob>0.5?smoothstep(0.44,0.26,gl_FragCoord.y/rs.y):smoothstep(0.36,0.62,gl_FragCoord.x/rs.x);'+
-        'vec3 c=mix(vec3(0.23,0.35,1.0),vec3(0.18,0.77,0.95),clamp(h*1.4+0.5,0.0,1.0));gl_FragColor=vec4(c,a*(1.0-r*4.0)*fd);}';
-      function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;}
-      var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
-      if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
-      var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,pts,gl.STATIC_DRAW);
-      var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-      var uR=gl.getUniformLocation(pr,'rs'),uMo=gl.getUniformLocation(pr,'mob'),uT=gl.getUniformLocation(pr,'t'),uM=gl.getUniformLocation(pr,'m'),uA=gl.getUniformLocation(pr,'asp'),uP=gl.getUniformLocation(pr,'ps');
-      gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-      var dpr=.6,W,H;
-      function rs(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uMo,innerWidth<=980?1:0);gl.uniform1f(uA,W/H);gl.uniform1f(uP,(small?3.0:4.0)*dpr);}
-      rs();addEventListener('resize',rs);
-      var mx=0,my=0,tx=0,ty=0;if(fine)addEventListener('mousemove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
-      var vis=true,t0=performance.now(),run=false;
-      var last=0;function frame(now){if(!vis||document.hidden){run=false;return;}if(now-last<32){requestAnimationFrame(frame);return;}last=now;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-        gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.POINTS,0,NX*NZ);
-        requestAnimationFrame(frame);}
-      function start(){if(!run&&vis&&!document.hidden){run=true;requestAnimationFrame(frame);}}
-      if(reduce){gl.uniform1f(uT,2.0);gl.uniform2f(uM,0,0);gl.drawArrays(gl.POINTS,0,NX*NZ);}
-      else{new IntersectionObserver(function(es){vis=es[0].isIntersecting;start();}).observe(cv);document.addEventListener('visibilitychange',start);start();}
-      cv.classList.add('on');}
-    if(document.readyState==='complete')setTimeout(init,50);else addEventListener('load',function(){setTimeout(init,50);});
-  })();
-  /* card spotlight follows the mouse */
-  if(fine)[].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
-
-  /* hero screens react gently to the mouse */
-  var st=document.getElementById('stage');
-  if(fine&&!reduce&&st){var s1=st.querySelector('.s1'),s2=st.querySelector('.s2'),raf=0,mx=0,my=0;
-    addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(raf)return;raf=requestAnimationFrame(function(){raf=0;
-      s1.style.transform='rotateY('+(-20+mx*14)+'deg) rotateX('+(6-my*10)+'deg)';s2.style.transform='rotateY('+(-14+mx*18)+'deg) rotateX('+(5-my*12)+'deg) translateZ(90px)';});},{passive:true});}
-
-
-  /* testimonial deck */
-  (function(){var st=document.getElementById('dkStage');if(!st)return;var cards=[].slice.call(st.children),n=cards.length,cur=0,dots=document.getElementById('dkDots'),deck=document.getElementById('deck');
-    cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Testimonial '+(i+1)+' of '+n);b.addEventListener('click',function(){go(i,i>cur?1:-1);});dots.appendChild(b);});
-    function size(){var h=0;cards.forEach(function(c){c.style.height='';});cards.forEach(function(c){h=Math.max(h,c.offsetHeight);});cards.forEach(function(c){c.style.height=h+'px';});st.style.height=(h+70)+'px';deck.style.setProperty('--dkh',h+'px');}
-    function paint(dir){cards.forEach(function(c,i){var k=(i-cur+n)%n;c.className='quote'+(k<3?' p'+k:'');c.setAttribute('aria-hidden',k!==0);});
-      [].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',i===cur);});}
-    function go(i,dir){if(i===cur)return;var old=cards[cur];cur=(i+n)%n;paint();old.classList.add(dir>0?'out-l':'out-r');setTimeout(function(){old.classList.remove('out-l','out-r');paint();},450);}
-    document.getElementById('dkNext').addEventListener('click',function(){go(cur+1,1);});
-    document.getElementById('dkPrev').addEventListener('click',function(){go(cur-1,-1);});
-    deck.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1);});
-    var x0=null;st.addEventListener('pointerdown',function(e){x0=e.clientX;});st.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1),dx<0?1:-1);});
-    paint();size();addEventListener('resize',size);if(document.fonts)document.fonts.ready.then(size);addEventListener('load',size);
-  })();
-
-  /* scroll story: screens fly and assemble in 3D as you scroll */
-  (function(){var sec=document.getElementById('story');if(!sec||reduce)return;
-    var scr=[].slice.call(sec.querySelectorAll('.st-scr')),caps=[].slice.call(sec.querySelectorAll('.st-cap')),bar=document.getElementById('stProg'),raf=0,lastCap=-1;
-    function cl(v){return v<0?0:v>1?1:v;}function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}function L(a,b,t){return a+(b-a)*t;}
-    function seg(p,a,b){return ease(cl((p-a)/(b-a)));}
-    function T(el,x,y,z,rx,ry,rz,sc,op){el.style.transform='translate3d('+x+'%,'+y+'%,'+z+'px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ('+rz+'deg) scale('+sc+')';el.style.opacity=op;}
-    function draw(){raf=0;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight,p=cl(-r.top/span);
-      if(r.bottom<0||r.top>innerHeight)return;
-      var a=seg(p,0,.22),b=seg(p,.28,.5),c=seg(p,.56,.76),d=seg(p,.8,.97);
-      // screen 0: rises from the floor, flips up, then steps back-left
-      T(scr[0],L(0,-34,b)+L(0,4,d),L(70,0,a)+L(0,4,b),L(-600,0,a)+L(0,-260,b)+L(0,80,d),L(75,0,a)+L(0,4,b),L(0,24,b)+L(0,-6,d),L(-8,0,a),L(.7,1,a)-L(0,.08,b)+L(0,.02,d),a);
-      // screen 1: swings in from the right, then steps back-right
-      T(scr[1],L(120,0,b)+L(0,34,c)+L(0,-4,d),L(0,4,c),L(-200,0,b)+L(0,-260,c)+L(0,80,d),L(0,4,c),L(-70,0,b)+L(0,-24,c)+L(0,6,d),0,L(.9,1,b)-L(0,.08,c)+L(0,.02,d),b);
-      // screen 2: drops from above to the front, then joins the fan
-      T(scr[2],0,L(30,0,c)+L(0,10,d),L(700,0,c)+L(0,-40,d),L(-20,0,c)+L(0,4,d),0,L(6,0,c),L(1,1,c)-L(0,.12,d),c);
-      scr[0].style.zIndex=1;scr[1].style.zIndex=2;scr[2].style.zIndex=3;
-      var k=p<.27?0:p<.55?1:p<.79?2:3;if(k!==lastCap){caps.forEach(function(e,i){e.classList.toggle('on',i===k);});lastCap=k;}
-      bar.style.width=(p*100)+'%';}
-    function q(){if(!raf)raf=requestAnimationFrame(draw);}
-    addEventListener('scroll',q,{passive:true});addEventListener('resize',q);draw();
-  })();
-  /* mobile menu */
-  var b=document.getElementById('burger'),m=document.getElementById('mmenu');
-  function set(o){root.classList.toggle('open',o);b.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o);}
-  b.addEventListener('click',function(){set(!root.classList.contains('open'));});
-  [].forEach.call(m.querySelectorAll('a'),function(a){a.addEventListener('click',function(){set(false);});});
-  addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-})();
-</script>
-<script>
-(function(){var f=document.getElementById('leadForm');if(!f)return;var m=document.getElementById('leadMsg'),b=f.querySelector('button');
+(function(){var n=document.getElementById('nav');addEventListener('scroll',function(){n.classList.toggle('s',scrollY>10)},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var f=document.getElementById('leadForm'),m=document.getElementById('leadMsg'),b=f.querySelector('button');
 f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
- m.className='lmsg';if(!d.name){m.className='lmsg err';m.textContent='Please add your name.';f.name.focus();return}
- if(!d.phone&&!d.email){m.className='lmsg err';m.textContent='Please add a phone number or an email so we can get back to you.';f.phone.focus();return}
+ m.className='lmsg';if(!d.name){m.className='lmsg err';m.textContent='Please add your name.';return}
+ if(!d.phone&&!d.email){m.className='lmsg err';m.textContent='Please add a phone number or an email so we can get back to you.';return}
  b.disabled=true;m.textContent='Sending…';
  fetch('https://idvtjblsebcgqqljsvhr.supabase.co/functions/v1/contact-mail',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_iUzbDRUpPXhoB63c-v5prA_TaHTNIhj'},body:JSON.stringify(d)})
- .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j;})})
- .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thank you! Your details were sent. We will get back to you within 3 business days.'})
- .catch(function(){m.className='lmsg err';m.innerHTML='Sorry, that did not go through. Please <a href="https://wa.me/447435952083" target="_blank" rel="noopener" style="color:inherit">message us on WhatsApp</a>.'})
- .finally(function(){b.disabled=false});});})();
+ .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j})})
+ .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thanks, got it. I\'ll get back to you within 3 business days.'})
+ .catch(function(){m.className='lmsg err';m.innerHTML='Sorry, that did not go through. Please <a href="https://wa.me/447435952083" target="_blank" rel="noopener" style="text-decoration:underline">message us on WhatsApp</a>.'})
+ .finally(function(){b.disabled=false})});})();
 </script>
-</body>
-</html>
+<script>
+(function(){
+ var el=document.getElementById('globe'); if(!el) return;
+ var started=false;
+ function start(){ if(started) return; started=true;
+  var sc=document.createElement('script'); sc.src='vendor/globe.gl.min.js'; sc.onload=init; document.head.appendChild(sc); }
+ new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ start(); o.disconnect(); } },{rootMargin:'400px'}).observe(el);
+ function init(){
+  var HQ=[51.5074,-0.1278];
+  var regions=[
+   {n:'London',c:'11',lat:51.5074,lng:-0.1278,hq:1},
+   {n:'New York',k:'ny',c:'8',lat:40.7081,lng:-73.9571},
+   {n:'Montreal',k:'mtl',c:'1',lat:45.5019,lng:-73.5674},
+   {n:'Israel',k:'il',c:'14',lat:31.7683,lng:35.2137}];
+  var cities={
+   london:[{n:'London',hq:1,lat:51.5074,lng:-0.1278,k:'r',l:['7 chadarim','2 schools','2 batei medrash']}],
+   ny:[{n:'Williamsburg',lat:40.7081,lng:-73.9571,k:'ru',l:['6 chadarim']},{n:'Borough Park',lat:40.6340,lng:-73.9900,k:'ld',l:['2 chadarim']}],
+   mtl:[{n:'Montreal',lat:45.5019,lng:-73.5674,k:'r',l:['1 cheder']}],
+   il:[{n:'Bnei Brak',lat:32.0809,lng:34.8338,k:'lu',l:['2 chadarim','1 school','3 batei medrash']},{n:'Jerusalem',lat:31.7683,lng:35.2137,k:'r',l:['2 schools','3 batei medrash']},{n:'Ashdod',lat:31.8014,lng:34.6435,k:'ld',l:['3 chadarim']}]};
+  var pts=[[51.5074,-0.1278,1],[40.7081,-73.9571],[40.6340,-73.9900],[45.5019,-73.5674],[32.0809,34.8338],[31.7683,35.2137],[31.8014,34.6435]].map(function(p){return{lat:p[0],lng:p[1],hq:!!p[2]}});
+  var arcs=regions.slice(1).map(function(c){return{startLat:HQ[0],startLng:HQ[1],endLat:c.lat,endLng:c.lng}});
+  var pr=0.6;
+  function lab(d){var e=document.createElement('div');
+   if(d.l){e.className='glab city '+d.k+(d.hq?' hq':'');e.innerHTML='<b>'+d.n+'</b><ul>'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';}
+   else{e.className='glab'+(d.hq?' hq':'')+(d.k?' '+d.k:'');e.innerHTML='<div class="t"><b>'+d.n+'</b><i>'+d.c+'</i></div>';}
+   return e}
+  var g=Globe({animateIn:true})(el)
+   .backgroundColor('rgba(0,0,0,0)')
+   .globeImageUrl('img/earth.jpg')
+   .globeTileEngineUrl(function(x,y,l){return 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+l+'/'+y+'/'+x})
+   .globeTileEngineMaxLevel(13)
+   .showAtmosphere(true).atmosphereColor('#2BB3B8').atmosphereAltitude(0.17)
+   .pointsData(pts).pointAltitude(0.004).pointRadius(function(d){return d.hq?pr*1.3:pr}).pointColor(function(d){return d.hq?'#2BB3B8':'#EE4A3F'})
+   .ringsData(pts).ringColor(function(d){var c=d.hq?'43,179,184':'238,74,63';return function(t){return 'rgba('+c+','+(1-t)+')'}}).ringMaxRadius(3.2).ringPropagationSpeed(1.6).ringRepeatPeriod(1400)
+   .arcsData(arcs).arcColor(function(){return['rgba(43,179,184,.9)','rgba(238,74,63,.9)']}).arcStroke(0.9).arcDashLength(0.35).arcDashGap(0.18).arcDashAnimateTime(2600).arcAltitudeAutoScale(0.35)
+   .htmlElementsData(regions).htmlAltitude(0.005).htmlElementVisibilityModifier(function(e,v){e.style.opacity=v?1:0}).htmlElement(lab);
+  var ctl=g.controls(); ctl.autoRotate=false; ctl.enableZoom=false;
+  function size(){g.width(el.clientWidth).height(el.clientHeight)} size(); addEventListener('resize',size);
+  var OV=2.15;
+  var steps=[
+   {pov:{lat:38,lng:-25,altitude:OV},ms:0,hold:3500},
+   {pov:{lat:51.2,lng:-0.13,altitude:0.32},ms:2600,hold:4500,r:'london'},
+   {pov:{lat:44,lng:-40,altitude:1.6},ms:2600,hold:600},
+   {pov:{lat:40.67,lng:-73.97,altitude:0.018},ms:3400,hold:4500,r:'ny'},
+   {pov:{lat:45.4,lng:-73.57,altitude:0.3},ms:2200,hold:3500,r:'mtl'},
+   {pov:{lat:38,lng:-15,altitude:OV},ms:3000,hold:1200},
+   {pov:{lat:31.93,lng:34.92,altitude:0.028},ms:3600,hold:5500,r:'il'},
+   {pov:{lat:38,lng:5,altitude:OV},ms:3000,hold:1500}];
+  var i=0,timer=null,paused=false;
+  function setStage(r,alt){
+   pr=r?alt*0.9:0.6;
+   g.pointRadius(function(d){return d.hq?pr*1.3:pr}).ringMaxRadius(r?pr*2.2:3.2).arcsData(r?[]:arcs).htmlElementsData(r?cities[r]:regions);
+  }
+  function go(){
+   if(paused) return; var st=steps[i];
+   var cur=steps[(i+steps.length-1)%steps.length];
+   if(cur.r&&!st.r) setStage(null);
+   g.pointOfView(st.pov,st.ms);
+   timer=setTimeout(function(){ if(st.r) setStage(st.r,st.pov.altitude); timer=setTimeout(function(){i=(i+1)%steps.length;go()},st.hold)},st.ms);
+  }
+  g.pointOfView(steps[0].pov,0); go();
+  var rs=null;
+  el.addEventListener('pointerdown',function(){paused=true;clearTimeout(timer);clearTimeout(rs)});
+  el.addEventListener('pointerup',function(){clearTimeout(rs);rs=setTimeout(function(){paused=false;go()},5000)});
+ }
+})();
+</script>
+</body></html>
