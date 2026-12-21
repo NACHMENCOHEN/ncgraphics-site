@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/(.*)", "destination": "https://ncgraphics.site/", "permanent": false }
+  ]
+}
