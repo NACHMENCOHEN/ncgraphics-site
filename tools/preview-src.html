@@ -333,7 +333,7 @@ __LD__
 <section class="contact" id="contact"><div class="w">
  <div class="big rv">Let's <em>talk.</em></div>
  <div class="cgrid">
-  <div class="cinfo rv"><p>Send me your details and I'll get back to you within 3 business days. Or just send a WhatsApp.</p>
+  <div class="cinfo rv"><p>Send me your details. We reply within 3 working days. Or just send a WhatsApp.</p>
    <div class="lnk"><a href="https://wa.me/447435952083" target="_blank" rel="noopener">WhatsApp · +44 7435 952083 <span>↗</span></a><a href="mailto:ncgraphics2023@gmail.com">ncgraphics2023@gmail.com <span>↗</span></a><a href="https://instagram.com/ncgraphics.design" target="_blank" rel="noopener">Instagram · @ncgraphics.design <span>↗</span></a></div></div>
   <form class="lead rv" id="leadForm" novalidate>
    <div class="two"><label>Name *<input name="name" required autocomplete="name" maxlength="100"></label><label>Organisation<input name="org" autocomplete="organization" maxlength="150"></label></div>
@@ -359,7 +359,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData
  b.disabled=true;m.textContent='Sending…';
  fetch('https://idvtjblsebcgqqljsvhr.supabase.co/functions/v1/contact-mail',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_iUzbDRUpPXhoB63c-v5prA_TaHTNIhj'},body:JSON.stringify(d)})
  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j})})
- .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thanks, got it. I\'ll get back to you within 3 business days.'})
+ .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thanks, got it. We reply within 3 working days.'})
  .catch(function(){m.className='lmsg err';m.innerHTML='Sorry, that did not go through. Please <a href="https://wa.me/447435952083" target="_blank" rel="noopener" style="text-decoration:underline">message us on WhatsApp</a>.'})
  .finally(function(){b.disabled=false})});})();
 </script>
