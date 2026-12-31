@@ -369,12 +369,42 @@ section[id]{scroll-margin-top:88px}
 @media (max-width:900px){.svc a.r{row-gap:14px}.svc a.r p{grid-column:2/4}}
 @media (max-width:860px){.cy>div,.cy>div+div{padding:26px 0;border-bottom:0}}
 @media (max-width:600px){#map h2 br{display:none}.nav .w{height:72px}.nav img{height:62px;margin-left:-12px}.nav .btn{padding:12px 18px;font-size:14px}section[id]{scroll-margin-top:72px}}
+/* small headings: darker and larger */
+:root{--soft:#566173}
+.label{font-size:14.5px;letter-spacing:.12em;color:var(--ink2)}
+.dark .label{color:rgba(243,241,236,.82)}
+.sys .k{font-size:14.5px;letter-spacing:.1em}
+.lead label{font-size:14px;letter-spacing:.08em;color:rgba(243,241,236,.82)}
+.lead [aria-invalid]{border-bottom-color:#ff8a80}
+/* phone menu */
+.mbtn{display:none}
+@media (max-width:900px){
+ .mbtn{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:46px;height:46px;margin-left:10px;padding:0;border:1.5px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;flex:none}
+ .mbtn i{width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+ .nav.open .mbtn i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .nav.open .mbtn i:nth-child(2){opacity:0}
+ .nav.open .mbtn i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .nav .w>.btn{margin-left:auto}
+ .nav.open ul{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(11,18,32,.14);padding:6px 0 14px;max-height:calc(100vh - 72px);overflow:auto}
+ .nav.open li a{display:block;padding:15px clamp(20px,5vw,128px);font-size:18px;color:var(--ink)}
+ .nav.open li+li a{border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+ .nav img{height:54px;margin-left:-10px}
+ .nav .btn{padding:12px 15px}
+ /* system pictures: an enlarged part in a simple frame */
+ .lap .scr{margin:0;padding:7px;border-radius:22px}
+ .lap .scr img{border-radius:15px}
+ .lap .base{display:none}
+}
+@media (max-width:380px){.nav img{height:47px}.nav .btn{padding:12px;font-size:13px}.mbtn{margin-left:8px}}
 </style></head>
 <body>
 <header class="nav" id="nav"><div class="w">
  <a href="/"><img src="/img/nc-logo-light.svg?v=2" alt="NC Graphics"></a>
- <ul><li><a href="#services">Services</a></li><li><a href="#systems">Systems</a></li><li><a href="#security">Security</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li></ul>
+ <ul id="menu"><li><a href="#services">Services</a></li><li><a href="#systems">Systems</a></li><li><a href="#security">Security</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li></ul>
  <a class="btn b-ink" href="#contact">Get in touch</a>
+ <button class="mbtn" id="mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div></header>
 
 <main>
@@ -387,7 +417,7 @@ section[id]{scroll-margin-top:88px}
    <p class="short">Management systems, websites and<br>cyber security for institutions.</p>
    <div class="cta"><a class="btn b-ink" href="#contact">Get in touch <span class="arr">→</span></a><a class="btn b-line" href="/demo/cheder/">Open a live demo</a></div>
   </div>
-  <div class="hshot rv"><a class="lap" href="/demo/cheder/"><span class="scr"><img src="/img/system-cheder.webp" srcset="/img/system-cheder-1440.webp 1440w, /img/system-cheder.webp 2880w" sizes="(max-width:1000px) 92vw, 54vw" alt="Cheder management system dashboard" width="2880" height="1800" loading="eager" fetchpriority="high" decoding="async"></span><span class="base"></span></a>
+  <div class="hshot rv"><a class="lap" href="/demo/cheder/"><span class="scr"><picture><source media="(max-width:600px)" srcset="/img/system-cheder-phone-hero.webp" width="1080" height="1116"><img src="/img/system-cheder.webp" srcset="/img/system-cheder-1440.webp 1440w, /img/system-cheder.webp 2880w" sizes="(max-width:1000px) 92vw, 54vw" alt="Cheder management system dashboard" width="2880" height="1800" loading="eager" fetchpriority="high" decoding="async"></picture></span><span class="base"></span></a>
    <div class="cap"><span><b>The cheder system.</b> Example names and numbers.</span></div></div>
  </div>
 </div>
@@ -443,9 +473,9 @@ section[id]{scroll-margin-top:88px}
 
 <section id="systems" class="dark"><div class="w">
  <div class="head rv"><div><div class="label">The systems</div><h2>Already running in<br><em>34 institutions</em></h2></div><p>Each institution gets its own setup, with its own logo, its own colours and only the parts it uses. The demos use made-up names and numbers.</p></div>
- <div class="sys rv"><div><div class="k">Cheder system · Hebrew</div><h3>Cheder management</h3><div class="cnt"><b>21</b>chadarim already use it</div><p>Students, tests, attendance and behaviour, a Hebrew calendar, and reports for parents that are ready to print.</p><div class="tags"><span>Students</span><span>Tests</span><span>Attendance</span><span>Parent reports</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/cheder/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/cheder-management-system/">About</a></div></div><a class="lap" href="/demo/cheder/"><span class="scr"><img src="/img/system-cheder.webp" srcset="/img/system-cheder-1440.webp 1440w, /img/system-cheder.webp 2880w" sizes="(max-width:1000px) 92vw, 54vw" alt="Cheder system" width="2880" height="1800" loading="lazy" decoding="async"></span><span class="base"></span></a></div>
- <div class="sys flip rv"><div><div class="k">Finance system · Hebrew</div><h3>Beis Medrash finance</h3><div class="cnt"><b>8</b>batei medrash already use it</div><p>Aliyos, member balances, payments, expenses, suppliers and simchas. Made to replace the old Access database and the Excel sheets.</p><div class="tags"><span>Member balances</span><span>Payments</span><span>Expenses</span><span>Simchas</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/beis-medrash/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/synagogue-finance-system/">About</a></div></div><a class="lap" href="/demo/beis-medrash/"><span class="scr"><img src="/img/system-beis-medrash.webp" srcset="/img/system-beis-medrash-1440.webp 1440w, /img/system-beis-medrash.webp 2880w" sizes="(max-width:1000px) 92vw, 54vw" alt="Beis Medrash finance system" width="2880" height="1800" loading="lazy" decoding="async"></span><span class="base"></span></a></div>
- <div class="sys rv"><div><div class="k">Finance system · English</div><h3>School finance</h3><div class="cnt"><b>5</b>schools already use it</div><p>Families and fees, with each payment split between tuition, transport and refunds. Plus staff, payroll and donations.</p><div class="tags"><span>Families</span><span>Fees &amp; billing</span><span>Payroll</span><span>Donations</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/school/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/school-finance-system/">About</a></div></div><a class="lap" href="/demo/school/"><span class="scr"><img src="/img/system-school.webp" srcset="/img/system-school-1440.webp 1440w, /img/system-school.webp 2880w" sizes="(max-width:1000px) 92vw, 54vw" alt="School finance system" width="2880" height="1800" loading="lazy" decoding="async"></span><span class="base"></span></a></div>
+ <div class="sys rv"><div><div class="k">Cheder system · Hebrew</div><h3>Cheder management</h3><div class="cnt"><b>21</b>chadarim already use it</div><p>Students, tests, attendance and behaviour, a Hebrew calendar, and reports for parents that are ready to print.</p><div class="tags"><span>Students</span><span>Tests</span><span>Attendance</span><span>Parent reports</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/cheder/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/cheder-management-system/">About</a></div></div><a class="lap" href="/demo/cheder/"><span class="scr"><picture><source media="(max-width:600px)" srcset="/img/system-cheder-phone.webp" width="1080" height="1116"><img src="/img/system-cheder.webp" srcset="/img/system-cheder-1440.webp 1440w, /img/system-cheder.webp 2880w" sizes="(max-width:1000px) 92vw, 54vw" alt="Cheder system" width="2880" height="1800" loading="lazy" decoding="async"></picture></span><span class="base"></span></a></div>
+ <div class="sys flip rv"><div><div class="k">Finance system · Hebrew</div><h3>Beis Medrash finance</h3><div class="cnt"><b>8</b>batei medrash already use it</div><p>Aliyos, member balances, payments, expenses, suppliers and simchas. Made to replace the old Access database and the Excel sheets.</p><div class="tags"><span>Member balances</span><span>Payments</span><span>Expenses</span><span>Simchas</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/beis-medrash/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/synagogue-finance-system/">About</a></div></div><a class="lap" href="/demo/beis-medrash/"><span class="scr"><picture><source media="(max-width:600px)" srcset="/img/system-beis-medrash-phone.webp" width="1080" height="1116"><img src="/img/system-beis-medrash.webp" srcset="/img/system-beis-medrash-1440.webp 1440w, /img/system-beis-medrash.webp 2880w" sizes="(max-width:1000px) 92vw, 54vw" alt="Beis Medrash finance system" width="2880" height="1800" loading="lazy" decoding="async"></picture></span><span class="base"></span></a></div>
+ <div class="sys rv"><div><div class="k">Finance system · English</div><h3>School finance</h3><div class="cnt"><b>5</b>schools already use it</div><p>Families and fees, with each payment split between tuition, transport and refunds. Plus staff, payroll and donations.</p><div class="tags"><span>Families</span><span>Fees &amp; billing</span><span>Payroll</span><span>Donations</span></div><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-ink" href="/demo/school/">Try the live demo <span class="arr">→</span></a><a class="btn b-line" href="/school-finance-system/">About</a></div></div><a class="lap" href="/demo/school/"><span class="scr"><picture><source media="(max-width:600px)" srcset="/img/system-school-phone.webp" width="1080" height="1116"><img src="/img/system-school.webp" srcset="/img/system-school-1440.webp 1440w, /img/system-school.webp 2880w" sizes="(max-width:1000px) 92vw, 54vw" alt="School finance system" width="2880" height="1800" loading="lazy" decoding="async"></picture></span><span class="base"></span></a></div>
 </div></section>
 
 <section id="clients"><div class="w">
@@ -501,15 +531,26 @@ section[id]{scroll-margin-top:88px}
 (function(){var n=document.getElementById('nav');addEventListener('scroll',function(){n.classList.toggle('s',scrollY>10)},{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var mb=document.getElementById('mbtn');
+function menu(o){n.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)}
+mb.addEventListener('click',function(){menu(!n.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!n.contains(e.target)||e.target.closest('.nav a'))menu(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){menu(false);mb.focus()}});
 var f=document.getElementById('leadForm'),m=document.getElementById('leadMsg'),b=f.querySelector('button');
+var MSG={name:'Please add your name.',contact:'Please add a phone number or an email so I can get back to you.',email:'This email address does not look right. Please check it, for example name@example.com.',busy:'Too many messages were sent from here in the last hour. Please try again later'};
+var WA='<a href="https://wa.me/447435952083" target="_blank" rel="noopener" style="text-decoration:underline">message me on WhatsApp</a>.';
+function bad(k){var i=f.elements[k==='contact'?'phone':k];m.className='lmsg err';m.textContent=MSG[k];i.setAttribute('aria-invalid','true');i.focus()}
 f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
- m.className='lmsg';if(!d.name){m.className='lmsg err';m.textContent='Please add your name.';return}
- if(!d.phone&&!d.email){m.className='lmsg err';m.textContent='Please add a phone number or an email so we can get back to you.';return}
+ m.className='lmsg';['name','phone','email'].forEach(function(k){f.elements[k].removeAttribute('aria-invalid')});
+ if(!d.name)return bad('name');
+ if(!d.phone&&!d.email)return bad('contact');
+ if(d.email&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email))return bad('email');
  b.disabled=true;m.textContent='Sending…';
  fetch('https://idvtjblsebcgqqljsvhr.supabase.co/functions/v1/contact-mail',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_iUzbDRUpPXhoB63c-v5prA_TaHTNIhj'},body:JSON.stringify(d)})
  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j})})
  .then(function(){f.reset();m.className='lmsg ok';m.textContent='Thanks, got it. I\'ll get back to you within 3 business days.'})
- .catch(function(){m.className='lmsg err';m.innerHTML='Sorry, that did not go through. Please <a href="https://wa.me/447435952083" target="_blank" rel="noopener" style="text-decoration:underline">message us on WhatsApp</a>.'})
+ .catch(function(j){var k=j&&j.error;if(k==='name'||k==='contact'||k==='email')return bad(k);
+  m.className='lmsg err';m.innerHTML=(k==='busy'?MSG.busy+', or ':'Sorry, that did not go through. Please ')+WA})
  .finally(function(){b.disabled=false})});})();
 </script>
 <script>
